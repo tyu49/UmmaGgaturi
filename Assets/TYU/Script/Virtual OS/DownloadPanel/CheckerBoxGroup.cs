@@ -36,7 +36,7 @@ namespace TYU.Script.Virtual_OS.DownloadPanel
         {
             foreach (var checker in _checkersInGroup)
             {
-                if (!checker.currentState)
+                if (!checker.CurrentState)
                 {
                     ChangeState(false);
                     return;

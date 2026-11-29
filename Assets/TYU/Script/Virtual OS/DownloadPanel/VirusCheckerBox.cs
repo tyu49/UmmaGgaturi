@@ -9,36 +9,43 @@ namespace TYU.Script.Virtual_OS.DownloadPanel
     public class VirusCheckerBox : MonoBehaviour, IPointerClickHandler
     {
         [SerializeField] private bool isVirusWhenActivate;
-        [SerializeField] private bool isVirusWhenDisable;
         [SerializeField] private bool isEssential;
         [SerializeField] private Image checkImage;
         [SerializeField] private VirusEnum virusType;
-        public bool currentState { get; private set; } //true = 활성화, false = 비활성화
+        [SerializeField] private DownloadLoaderData downloadData;
+        
+        public bool CurrentState { get; private set; } //true = 활성화, false = 비활성화
         public event Action OnClicked;
 
         private void Start()
         {
-            ChangeState(isEssential);
+            ChangeState(CurrentState);
         }
 
         public VirusEnum GetVirusState()
         {
-            if (isVirusWhenActivate && currentState)
+            if (isVirusWhenActivate && CurrentState)
                 return virusType;
             return VirusEnum.None;
         }
-        public bool EssentialCheck() => isEssential == currentState;
+        public bool EssentialCheck() => isEssential == CurrentState;
         public void OnPointerClick(PointerEventData eventData)
         {
-            if (isEssential) return;
-            ChangeState(!currentState);
+            ChangeState(!CurrentState);
             OnClicked?.Invoke();
         }
 
         public void ChangeState(bool stateValue)
         {
-            currentState = stateValue;
-            checkImage.enabled = currentState;
+            if(isEssential) stateValue = true;
+            CurrentState = stateValue;
+            checkImage.enabled = CurrentState;
+        }
+
+        public bool GetDownloadLoaderData(out DownloadLoaderData data)
+        {
+            data = downloadData;
+            return data.IsUsing;
         }
         
         

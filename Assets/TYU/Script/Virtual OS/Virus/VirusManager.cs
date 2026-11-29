@@ -8,26 +8,56 @@ namespace TYU.Script.Virtual_OS.Virus
     {
         [SerializeField] private List<AbstractVirus> viruses;
         
-        private Dictionary<VirusEnum, int> _virusDangerCount = new();
+        private Dictionary<VirusEnum, float> _virusDangerCount = new();
         
         private void Awake()
         {
+            
             if (!MakeSingleton()) return;
             foreach (VirusEnum type in Enum.GetValues(typeof(VirusEnum)))
             {
                 _virusDangerCount.TryAdd(type, 0);
             }
+            EventBus<ChangeVirusDanger>.Subscribe(IncreaseVirusDanger);
         }
 
-        public void IncreaseVirusDanger(VirusEnum type)
+        private void IncreaseVirusDanger(ChangeVirusDanger data)
         {
-            if (!_virusDangerCount.TryGetValue(type, out var virus)) return;
-            Debug.LogError("이거 없데");
-            virus++;
+            if (!_virusDangerCount.ContainsKey(data.Key)) return;
+            _virusDangerCount[data.Key] += data.Value;
         }
-        public int GetVirusDanger(VirusEnum type)
+
+        private void IncreaseVirusDangerPercentage(ChangeVirusDangerPercentage data)
         {
-            return _virusDangerCount.GetValueOrDefault(type, 0);
+            if (!_virusDangerCount.ContainsKey(data.Key)) return;
+            _virusDangerCount[data.Key] += _virusDangerCount[data.Key] * (data.Value / 100);
         }
+        public float GetVirusDanger(VirusEnum type)
+        {
+            return _virusDangerCount.GetValueOrDefault(type, 0f);
+        }
+        
+        
+    }
+
+    public class ChangeVirusDangerPercentage
+    {
+        public ChangeVirusDangerPercentage(VirusEnum key, float value)
+        {
+            Key = key;
+            Value = value;
+        }
+        public VirusEnum Key { get; private set; }
+        public float Value { get; private set; }
+    }
+    public class ChangeVirusDanger
+    {
+        public ChangeVirusDanger(VirusEnum key, float value)
+        {
+            Key = key;
+            Value = value;
+        }
+        public VirusEnum Key { get; private set; }
+        public float Value { get; private set; }
     }
 }

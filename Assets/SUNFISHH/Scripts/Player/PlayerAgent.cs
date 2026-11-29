@@ -71,6 +71,7 @@ namespace SUNFISHH.Scripts.Player
             
             _curAttackCool += Time.deltaTime;
         }
+        
 
         protected override void Move()
         {
