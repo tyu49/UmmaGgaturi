@@ -17,7 +17,7 @@ namespace SUNFISHH.Scripts.Enemy
         [Header("Scene Test")]
         [SerializeField] private bool initOnStart;
 
-        public int Hp { get; private set; }
+        public float Hp { get; private set; }
         public bool IsDead { get; private set; }
         public Transform TargetTrm { get; private set; }
         public BoxCollider2D Range { get; private set; }
@@ -274,7 +274,7 @@ namespace SUNFISHH.Scripts.Enemy
         }
 
         // 플레이어 공격 쪽에서 호출
-        public virtual void TakeDamage(int damage, Vector2 hitFrom)
+        public virtual void TakeDamage(float damage, Vector2 hitFrom)
         {
             if (IsDead || StateMachine == null) return;
 

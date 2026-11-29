@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using PrimeTween;
 using SUNFISHH.Scripts.Enemy;
+using SUNFISHH.Scripts.Player.Weapon;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -26,25 +27,43 @@ namespace SUNFISHH.Scripts.Player
         [SerializeField] private int _attackPower;
         [SerializeField] private float _attackCool;
         private float _curAttackCool;
-        [SerializeField] private GameObject _attackVisual;
-        [SerializeField] private float _attackVisualDur;
-        private int _curWeaponIndex;
-        
+        private AbstractWeapon _curWeapon;
+        [SerializeField] private List<AbstractWeapon> _weaponPrefabs = new();
+        private readonly List<AbstractWeapon> _weaponCompo = new List<AbstractWeapon>();
+        [SerializeField] private Transform _weaponParent;
+        private readonly Key[] _weaponKeys = { Key.Digit1, Key.Digit2, Key.Digit3, Key.Digit4 };
 
         private void OnEnable()
         {
             transform.position = _moveRange[0].transform.position;
             _curAttackCool = 0;
-            _attackVisual.SetActive(false);
-            _curWeaponIndex = 1;
+            
+            foreach (var item in _weaponPrefabs)
+            {
+                var obj = Instantiate(item, _weaponParent);
+                _weaponCompo.Add(obj);
+                obj.gameObject.SetActive(false);
+            }
+            
+            _curWeapon = _weaponCompo[0];
+            _curWeapon.gameObject.SetActive(true);
         }
 
         private void Update()
         {
             Move();
             KeyBoardValue();
-            ChangeWeapon();
 
+            for (int i = 0; i < _weaponKeys.Length; i++)
+            {
+                if (Keyboard.current[_weaponKeys[i]].wasPressedThisFrame)
+                {
+                    ChangeWeapon(i);
+                    Debug.Log($"Weapon Changed: {i}");
+                    return;
+                }
+            }
+            
             if (Mouse.current.leftButton.isPressed)
             {
                 TryAttackEnemy();
@@ -99,7 +118,7 @@ namespace SUNFISHH.Scripts.Player
         }       
         
         // 수정 필요
-        protected void TryChangeRange(Vector2 dir)
+        private void TryChangeRange(Vector2 dir)
         {
             if (_curRange == null) return;
 
@@ -140,90 +159,40 @@ namespace SUNFISHH.Scripts.Player
             }
         }
 
-        private void ChangeWeapon()
+        private void ChangeWeapon(int index)
         {
-            if (Keyboard.current.numpad1Key.wasPressedThisFrame)
-            {
-                _curWeaponIndex = 1;
-            }
-
-            if (Keyboard.current.numpad2Key.wasPressedThisFrame)
-            {
-                _curWeaponIndex = 2;
-            }
-
-            if (Keyboard.current.numpad3Key.wasPressedThisFrame)
-            {
-                _curWeaponIndex = 3;
-            } 
+            if (_curWeapon == _weaponCompo[index]) return;
+            
+            _curWeapon.gameObject.SetActive(false);
+            _curWeapon = _weaponCompo[index];
+            _curWeapon.gameObject.SetActive(true);
         }
 
-        #region 공격 로직
+        #region 공격 로직 
 
+        // 무기 분리 필요
         private void TryAttackEnemy()
         {
+            if (_curWeapon == null) return;
             if (_curAttackCool < _attackCool) return;
-            StartCoroutine(Attack1Routine());
-            if (!CheckEnemy()) return;
+            
+            _curAttackCool = 0;
+            if (!CheckEnemy())
+            {
+                StartCoroutine(_curWeapon.AttackRoutine());
+            }
         }
 
         private bool CheckEnemy()
         {
             var enemies = Physics2D.OverlapCircleAll(transform.position, _canAttackRange, _whatIsEnemy);
+            Debug.Log(enemies);
             if (enemies.Length > 0)
             {
-                switch (_curWeaponIndex)
-                {
-                    case 1: 
-                        AttackWeapon1Enemy(enemies);
-                        break;
-                    case 2:
-                        AttackWeapon2Enemy(enemies);
-                        break;
-                    case 3:
-                        AttackWeapon3Enemy(enemies);
-                        break;
-                    default:
-                        AttackWeapon1Enemy(enemies);
-                        break;
-                }
+                _curWeapon.AttackEnemy(enemies, _attackPower);
                 return true;
             }
             return false;
-        }
-
-        private void AttackWeapon1Enemy(Collider2D[] enemies)
-        {
-            foreach (var item in enemies)
-            {
-                item.gameObject.GetComponent<AbstractEnemy>().TakeDamage(_attackPower, transform.position);
-            }
-            _curAttackCool = 0;
-        }
-
-        private IEnumerator Attack1Routine()
-        {
-            _attackVisual.SetActive(true);
-            yield return new WaitForSeconds(_attackVisualDur);
-            _attackVisual.SetActive(false);
-        }
-        
-        private void AttackWeapon2Enemy(Collider2D[] enemies)
-        {
-            foreach (var item in enemies)
-            {
-                item.gameObject.GetComponent<AbstractEnemy>().TakeDamage(_attackPower, transform.position);
-            }
-            _curAttackCool = 0;
-        }
-        
-        private void AttackWeapon3Enemy(Collider2D[] enemies)
-        {
-            foreach (var item in enemies)
-            {
-                item.gameObject.GetComponent<AbstractEnemy>().TakeDamage(_attackPower, transform.position);
-            }
-            _curAttackCool = 0;
         }
 
         private void OnDrawGizmos()
