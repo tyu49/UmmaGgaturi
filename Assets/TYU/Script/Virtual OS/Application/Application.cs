@@ -17,7 +17,6 @@ namespace TYU.Script.Virtual_OS.Application
         [SerializeField] private TextMeshProUGUI text;
         [SerializeField] private Color selectColor;
         [SerializeField] private Color clickColor;
-        [SerializeField] private bool isNull;
         
         private AppPoint _curPoint;
         private ApplicationManager _manager;
@@ -45,7 +44,8 @@ namespace TYU.Script.Virtual_OS.Application
             gameObject.name = data.Name;
             point.Put(this);
             _curPoint = point;
-            _manager.clickAction += ClickServer;
+            IndividualEventBus<ApplicationSO>.Subscribe(myData, ClickEvent);
+            EventBus<ClickServerEvent>.Subscribe(ClickServer);
             EventSystem.current.pixelDragThreshold = 2;
             if (myData.LockInTaskBar)
                 LockInTaskBar();
@@ -69,29 +69,36 @@ namespace TYU.Script.Virtual_OS.Application
             if (myData == null) return;
             if(_lastClickTime + _clickDelay > Time.time)
             {
-                if (!_openedOnce)
-                {
-                    var window = Instantiate(myData.Window, _manager.WindowCanvas.transform);
-                    _myWindow = window;
-                    var tb = _manager.MakeTbApp(myData, _myWindow);
-                    _myWindow.Init(tb);
-                    _openedOnce = true;
-                }
-                if (!_manager.CheckTbApp(myData))
-                {
-                    var tb = _manager.MakeTbApp(myData, _myWindow);
-                    _myWindow.Commit(tb);
-                }
-                _myWindow.OpenWindow();
+                ClickEvent();
             }
             
             //이때 _myWindow에서 창 호출하는거 하면 됌
             _lastClickTime = Time.time;
         }
 
-        private void ClickServer(Application data)
+        private void ClickEvent()
         {
-            _isClicked = data == this;
+            if (!_openedOnce)
+            {
+                var window = Instantiate(myData.Window, _manager.WindowCanvas.transform);
+                _myWindow = window;
+                var tb = _manager.MakeTbApp(myData, _myWindow);
+                _myWindow.Init(tb);
+                _openedOnce = true;
+            }
+
+            if (!_manager.CheckTbApp(myData))
+            {
+                var tb = _manager.MakeTbApp(myData, _myWindow);
+                _myWindow.Commit(tb);
+            }
+
+            _myWindow.OpenWindow();
+        }
+
+        private void ClickServer(ClickServerEvent data)
+        {
+            _isClicked = data.Data == myData;
             if (!_isClicked)
                 backGround.color = new Color(1, 1, 1, 0);
         }
@@ -106,7 +113,8 @@ namespace TYU.Script.Virtual_OS.Application
         private void OnDestroy()
         {
             if (_manager == null) return;
-            _manager.clickAction -= ClickServer;
+            EventBus<ClickServerEvent>.Unsubscribe(ClickServer);
+            IndividualEventBus<ApplicationSO>.UnSubscribe(myData, ClickEvent);
         }
 
         public void OnPointerUp(PointerEventData eventData)
@@ -135,11 +143,20 @@ namespace TYU.Script.Virtual_OS.Application
 
         public void OnPointerDown(PointerEventData eventData)
         {
-            if (!isNull && eventData.button == PointerEventData.InputButton.Left)
-            {
-                _manager.ClickAction(this);
-                _isDown = true;
-            }
+                
+            if (eventData.button != PointerEventData.InputButton.Left) return;
+            EventBus<ClickServerEvent>.Publish(new ClickServerEvent(myData));
+            _isDown = true;
         }
+    }
+
+    public class ClickServerEvent
+    {
+        public ClickServerEvent(ApplicationSO data = null)
+        {
+            Data = data;
+        }
+
+        public ApplicationSO Data { get; private set; } = null;
     }
 }

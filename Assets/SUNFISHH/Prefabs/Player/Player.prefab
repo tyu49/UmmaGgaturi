@@ -227,7 +227,7 @@ MonoBehaviour:
   _rangeSearchDistance: 700
   _whatIsEnemy:
     serializedVersion: 2
-    m_Bits: 4096
+    m_Bits: 0
   _canAttackRange: 50
   _attackPower: 5
   _attackCool: 0.3

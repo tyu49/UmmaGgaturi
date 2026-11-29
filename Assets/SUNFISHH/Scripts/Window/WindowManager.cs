@@ -17,12 +17,14 @@ public class WindowManager : MonoSingleton<WindowManager>
     {
         if (!MakeSingleton()) return;
         EventBus<MakeNewDownLoadPanel>.Subscribe(MakeNewWindow);
+        EventBus<MakeNewErrorMessage>.Subscribe(MakeNewErrorMessage);
     }
 
     protected override void OnDestroy()
     {
         base.OnDestroy();
         EventBus<MakeNewDownLoadPanel>.Unsubscribe(MakeNewWindow);
+        EventBus<MakeNewErrorMessage>.Unsubscribe(MakeNewErrorMessage);
     }
 
     private void MakeNewWindow(MakeNewDownLoadPanel data)
@@ -38,8 +40,20 @@ public class WindowManager : MonoSingleton<WindowManager>
                 return;
             }
         }
-        _downloadDict[data] = Instantiate(data.data, windowParent);
+
+        _downloadDict[data] = Instantiate(data.Data, windowParent);
         _downloadDict[data].OpenCheck(true);
     }
+
+    private void MakeNewErrorMessage(MakeNewErrorMessage data)
+    {
+
+    }
+}
+
+
+//이벤트용
+public class MakeNewErrorMessage
+{
     
 }

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using SUNFISHH.Scripts;
 using TYU.Script.Virtual_OS.Application;
 using TYU.Script.Virtual_OS.Virus;
+using UnityEditor;
 using UnityEngine;
 
 namespace TYU.Script.Virtual_OS.DownloadPanel
@@ -28,9 +29,20 @@ namespace TYU.Script.Virtual_OS.DownloadPanel
                 OnEssentialDidntCheck?.Invoke();
             }
         }
+
+        public List<VirusCheckerBox> GetEnabledCheckers()
+        {
+            var data = new List<VirusCheckerBox>();
+            foreach (var checker in checkers)
+            {
+                if(checker.CurrentState)
+                    data.Add(checker);
+            }
+            return data;
+        }
         public virtual void StartDownload()
         {
-            ApplicationManager.Instance.TryMakeApplication(downloadApp);
+            EventBus<MakeNewApp>.Publish(new MakeNewApp(downloadApp));
         }
     }
 }

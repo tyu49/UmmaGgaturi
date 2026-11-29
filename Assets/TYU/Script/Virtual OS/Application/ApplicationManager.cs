@@ -19,9 +19,6 @@ namespace TYU.Script.Virtual_OS.Application
         [SerializeField] private TaskBarManager tBManager;
         [SerializeField]private PointMaker _pointMaker;
         private List<AppPoint> _points;
-
-        public event Action<Application> clickAction;
-        
         private void Awake()
         {
             if (!MakeSingleton()) return;
@@ -29,10 +26,17 @@ namespace TYU.Script.Virtual_OS.Application
             appMover.Initialize(applicationCanvas);
             tBManager.Initialize();
             foreach (var app in defaultApps)
-                TryMakeApplication(app);
+                TryMakeApplication(new MakeNewApp(app));
+            EventBus<MakeNewApp>.Subscribe(TryMakeApplication);
         }
 
-        public void TryMakeApplication(ApplicationSO data)
+        protected override void OnDestroy()
+        {
+            base.OnDestroy();
+            EventBus<MakeNewApp>.Unsubscribe(TryMakeApplication);
+        }
+
+        public void TryMakeApplication(MakeNewApp data)
         {
             for (int x = 0; x < 18; ++x)
             {
@@ -44,7 +48,7 @@ namespace TYU.Script.Virtual_OS.Application
                     {
                         
                         var newApp = Instantiate(appBase, applicationCanvas.transform);
-                        newApp.Initialize(data, point, this);
+                        newApp.Initialize(data.Data, point, this);
                         isEnd = true;
                         break;
                     }
@@ -58,11 +62,15 @@ namespace TYU.Script.Virtual_OS.Application
         public TaskBarApplication MakeTbApp(ApplicationSO data, AbstractWindow window) => tBManager.MakeNewApp(data, window);
 
         [ContextMenu("test")]
-        public void tets() => TryMakeApplication(testSo);
+        public void tets() => TryMakeApplication(new MakeNewApp(testSo));
+    }
 
-        public void ClickAction(Application caller = null)
+    public class MakeNewApp
+    {
+        public MakeNewApp(ApplicationSO data)
         {
-            clickAction?.Invoke(caller);
+            Data = data;
         }
+        public ApplicationSO Data { get; private set; }
     }
 }

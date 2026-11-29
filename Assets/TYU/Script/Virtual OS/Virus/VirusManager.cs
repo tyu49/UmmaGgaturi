@@ -12,21 +12,52 @@ namespace TYU.Script.Virtual_OS.Virus
         
         private void Awake()
         {
+            
             if (!MakeSingleton()) return;
             foreach (VirusEnum type in Enum.GetValues(typeof(VirusEnum)))
             {
                 _virusDangerCount.TryAdd(type, 0);
             }
+            EventBus<ChangeVirusDanger>.Subscribe(IncreaseVirusDanger);
         }
 
-        public void IncreaseVirusDanger(VirusEnum type)
+        private void IncreaseVirusDanger(ChangeVirusDanger data)
         {
-            if (!_virusDangerCount.TryGetValue(type, out var virus)) return;
-            virus+=15;
+            if (!_virusDangerCount.ContainsKey(data.Key)) return;
+            _virusDangerCount[data.Key] += data.Value;
+        }
+
+        private void IncreaseVirusDangerPercentage(ChangeVirusDangerPercentage data)
+        {
+            if (!_virusDangerCount.ContainsKey(data.Key)) return;
+            _virusDangerCount[data.Key] += _virusDangerCount[data.Key] * (data.Value / 100);
         }
         public float GetVirusDanger(VirusEnum type)
         {
             return _virusDangerCount.GetValueOrDefault(type, 0f);
         }
+        
+        
+    }
+
+    public class ChangeVirusDangerPercentage
+    {
+        public ChangeVirusDangerPercentage(VirusEnum key, float value)
+        {
+            Key = key;
+            Value = value;
+        }
+        public VirusEnum Key { get; private set; }
+        public float Value { get; private set; }
+    }
+    public class ChangeVirusDanger
+    {
+        public ChangeVirusDanger(VirusEnum key, float value)
+        {
+            Key = key;
+            Value = value;
+        }
+        public VirusEnum Key { get; private set; }
+        public float Value { get; private set; }
     }
 }

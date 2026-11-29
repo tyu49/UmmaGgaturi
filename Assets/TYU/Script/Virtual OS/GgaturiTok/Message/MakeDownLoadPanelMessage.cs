@@ -18,9 +18,6 @@ namespace TYU.Script.Virtual_OS.GgaturiTok
             base.MakeNewEvent();
             
         }
-        public void MakeDownloadPanel() => EventBus<MakeNewDownLoadPanel>.Publish(new  MakeNewDownLoadPanel()
-        {
-            data = prefab
-        });
+        public void MakeDownloadPanel() => EventBus<MakeNewDownLoadPanel>.Publish(new  MakeNewDownLoadPanel(prefab));
     }
 }
