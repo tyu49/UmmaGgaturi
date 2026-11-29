@@ -12,7 +12,6 @@ namespace TYU.Script.Virtual_OS.DownloadPanel
         [SerializeField] private bool isEssential;
         [SerializeField] private Image checkImage;
         [SerializeField] private VirusEnum virusType;
-        [SerializeField] private bool hasDownload;
         [SerializeField] private DownloadLoaderData downloadData;
         
         public bool CurrentState { get; private set; } //true = 활성화, false = 비활성화
@@ -46,7 +45,7 @@ namespace TYU.Script.Virtual_OS.DownloadPanel
         public bool GetDownloadLoaderData(out DownloadLoaderData data)
         {
             data = downloadData;
-            return hasDownload;
+            return data.IsUsing;
         }
         
         

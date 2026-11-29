@@ -132,7 +132,7 @@ namespace SUNFISHH.Scripts
 
         private void CheckCanDrag(bool isClick)
         {
-            if(!isClick)
+            if (!isClick || !CanDrag)
             {
                 _dragMovementModule.StopMove();
                 return;
@@ -300,7 +300,10 @@ namespace SUNFISHH.Scripts
 
         public void OnDrag(PointerEventData eventData)
         {
-            _dragMovementModule.UseModule();
+            if (CanDrag)
+                _dragMovementModule.UseModule();
+            else
+                _dragMovementModule.StopMove();
         }
 
         public void OnEndDrag(PointerEventData eventData)
