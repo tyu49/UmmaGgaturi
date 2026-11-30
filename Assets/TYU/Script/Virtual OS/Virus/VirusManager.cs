@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -19,6 +19,12 @@ namespace TYU.Script.Virtual_OS.Virus
                 _virusDangerCount.TryAdd(type, 0);
             }
             EventBus<ChangeVirusDanger>.Subscribe(IncreaseVirusDanger);
+        }
+
+        protected override void OnDestroy()
+        {
+            EventBus<ChangeVirusDanger>.Unsubscribe(IncreaseVirusDanger);
+            base.OnDestroy();
         }
 
         private void IncreaseVirusDanger(ChangeVirusDanger data)

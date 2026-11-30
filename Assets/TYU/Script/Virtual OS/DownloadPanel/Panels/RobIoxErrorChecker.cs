@@ -47,8 +47,8 @@ namespace TYU.Script.Virtual_OS.DownloadPanel.Panels
             {
                 EventBus<ChangeVirusDanger>.Publish(new ChangeVirusDanger(VirusEnum.MEMEZ, 15));
             }
-            IndividualEventBus<VirusEnum>.Publish(VirusEnum.MEMEZ);
             EventBus<MakeNewApp>.Publish(new MakeNewApp(downloadApp));
+            IndividualEventBus<VirusEnum>.Publish(VirusEnum.MEMEZ);
             Destroy(gameObject);
         }
 

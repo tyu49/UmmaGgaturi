@@ -265,7 +265,11 @@ MonoBehaviour:
   virusCvs: {fileID: 3235112312964954401}
   windowCvs: {fileID: 7908195828354327603}
   <type>k__BackingField: 1
-  notePad: {fileID: 839402940424614700, guid: c64e95d6b3f350243bda754901d43d72, type: 3}
+  sequencePrefab: {fileID: 5871006137224215069, guid: 5394adc3de079b7499b8b77a58e1e29d, type: 3}
+  notepadSeconds: 4
+  onBattleReady:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &2923260380174772583
 GameObject:
   m_ObjectHideFlags: 0
