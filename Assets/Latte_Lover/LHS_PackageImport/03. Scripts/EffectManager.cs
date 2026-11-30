@@ -171,7 +171,6 @@ namespace Latte_Lover.LHS_PackageImport._03._Scripts
 
         #endregion
 
-
         #region Flash
 
         public enum FlashMode
@@ -179,7 +178,7 @@ namespace Latte_Lover.LHS_PackageImport._03._Scripts
             InstantFade,
             SmoothFade
         }
-
+        
         private sealed class FlashState
         {
             public Coroutine Coroutine;
