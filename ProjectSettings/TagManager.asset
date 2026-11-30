@@ -17,6 +17,7 @@ TagManager:
   - Window
   - Range
   - Player
+  - Enemy
   - PixelEffect
   - 
   - 
@@ -38,17 +39,8 @@ TagManager:
   - 
   - 
   m_SortingLayers:
-  - name: EffectUnderSprite
-    uniqueID: 3368375099
-    locked: 0
-  - name: Sprite
-    uniqueID: 3603637105
-    locked: 0
   - name: Default
     uniqueID: 0
-    locked: 0
-  - name: Effect
-    uniqueID: 739446697
     locked: 0
   m_RenderingLayers:
   - Default

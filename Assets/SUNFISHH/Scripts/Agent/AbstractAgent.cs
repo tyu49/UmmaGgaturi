@@ -5,7 +5,7 @@ using UnityEngine.Analytics;
 
 namespace SUNFISHH.Scripts.Player
 {
-    public class AbstractAgent : MonoBehaviour
+    public abstract class AbstractAgent : MonoBehaviour
     {
         [Header("Settings")] 
         protected AgentMover moveCompo;
