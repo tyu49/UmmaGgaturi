@@ -19,11 +19,13 @@ namespace TYU.Script.Virtual_OS.Virus
                 _virusDangerCount.TryAdd(type, 0);
             }
             EventBus<ChangeVirusDanger>.Subscribe(IncreaseVirusDanger);
+            EventBus<ChangeVirusDangerPercentage>.Subscribe(IncreaseVirusDangerPercentage);
         }
 
         protected override void OnDestroy()
         {
             EventBus<ChangeVirusDanger>.Unsubscribe(IncreaseVirusDanger);
+            EventBus<ChangeVirusDangerPercentage>.Unsubscribe(IncreaseVirusDangerPercentage);
             base.OnDestroy();
         }
 
