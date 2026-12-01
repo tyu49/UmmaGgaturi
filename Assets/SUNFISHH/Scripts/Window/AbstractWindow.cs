@@ -19,6 +19,7 @@ namespace SUNFISHH.Scripts
         private bool _isMin;
         
         public bool IsOpen => _isOpen;
+        public bool IsMax => _isMaxClick;
         // protected RectTransform WindowRect => _rectTransform;
         
         [Header("Drag Settings")]

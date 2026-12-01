@@ -31,6 +31,7 @@ namespace SUNFISHH.Scripts.Enemy
         private readonly Dictionary<AbstractEnemy, PoolManager<AbstractEnemy>> _pools = new();
         private readonly List<AbstractEnemy> _alive = new();
         private float _nextSpawnTime;
+        private PlayerAgent _player;
 
         private int RangeMask => rangeLayer.value != 0 ? rangeLayer.value : LayerMask.GetMask("Range");
 
@@ -45,6 +46,7 @@ namespace SUNFISHH.Scripts.Enemy
 
         private void Update()
         {
+            if (_player != null && _player.IsDead) return;
             if (spawnInterval <= 0f || Time.time < _nextSpawnTime) return;
             _nextSpawnTime = Time.time + spawnInterval;
             SpawnRandom();
@@ -70,6 +72,8 @@ namespace SUNFISHH.Scripts.Enemy
                 var player = FindAnyObjectByType<PlayerAgent>();
                 if (player != null) target = player.transform;
             }
+
+            if (target != null) _player = target.GetComponent<PlayerAgent>();
         }
         
         private void CreatePools()
@@ -129,6 +133,7 @@ namespace SUNFISHH.Scripts.Enemy
             enemy.Init(windowRange, target);
             enemy.SetPosition(enemy.RandomPointInRange());
 
+            enemy.BindTarget(_player);
             enemy.Died += OnEnemyDied;
             _alive.Add(enemy);
             return enemy;
@@ -162,6 +167,7 @@ namespace SUNFISHH.Scripts.Enemy
         private void OnEnemyDied(AbstractEnemy enemy)
         {
             enemy.Died -= OnEnemyDied;
+            enemy.UnbindTarget(_player);
             _alive.Remove(enemy);
         }
     }

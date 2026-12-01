@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using PrimeTween;
 using SUNFISHH.Scripts.Enemy;
+using SUNFISHH.Scripts.Feedback;
 using SUNFISHH.Scripts.Player.Weapon;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -22,22 +23,43 @@ namespace SUNFISHH.Scripts.Player
         [SerializeField] private float _rangeSearchDistance;
 
         [Header("Attack")] 
-        [SerializeField] private LayerMask _whatIsEnemy;
-        [SerializeField] private float _canAttackRange;
         [SerializeField] private int _attackPower;
-        [SerializeField] private float _attackCool;
-        private float _curAttackCool;
         private AbstractWeapon _curWeapon;
         [SerializeField] private List<AbstractWeapon> _weaponPrefabs = new();
         private readonly List<AbstractWeapon> _weaponCompo = new List<AbstractWeapon>();
         [SerializeField] private Transform _weaponParent;
         private readonly Key[] _weaponKeys = { Key.Digit1, Key.Digit2, Key.Digit3, Key.Digit4 };
 
+        [Header("Hit")]
+        [SerializeField] private float _knockbackDistance = 40f;
+        [SerializeField] private float _knockbackDuration = 0.12f;
+        [SerializeField] private FeedbackPlayer _hitFeedback;
+
+        private StabilityModule _stability;
+        public StabilityModule Stability => _stability;
+        public bool IsDead => _stability != null && _stability.IsDead;
+
+        public event Action Defeated;
+
+        protected override void Awake()
+        {
+            base.Awake();
+            if (!TryGetComponent(out moveCompo)) moveCompo = gameObject.AddComponent<AgentMover>();
+            if (!TryGetComponent(out _stability)) _stability = gameObject.AddComponent<StabilityModule>();
+            _stability.OnDead += HandleDead;
+            if (_hitFeedback == null) _hitFeedback = GetComponentInChildren<FeedbackPlayer>();
+        }
+
+        private void OnDestroy()
+        {
+            if (_stability != null) _stability.OnDead -= HandleDead;
+        }
+
         private void OnEnable()
         {
             transform.position = _moveRange[0].transform.position;
-            _curAttackCool = 0;
-            
+            _curRange = _moveRange[0];
+
             foreach (var item in _weaponPrefabs)
             {
                 var obj = Instantiate(item, _weaponParent);
@@ -51,6 +73,8 @@ namespace SUNFISHH.Scripts.Player
 
         private void Update()
         {
+            if (IsDead || Time.timeScale <= 0f) return;
+
             Move();
             KeyBoardValue();
 
@@ -64,22 +88,25 @@ namespace SUNFISHH.Scripts.Player
                 }
             }
             
-            if (Mouse.current.leftButton.isPressed)
+            if (Mouse.current.leftButton.isPressed && _curWeapon != null)
             {
-                TryAttackEnemy();
+                _curWeapon.TryAttack(_attackPower);
             }
-            
-            _curAttackCool += Time.deltaTime;
         }
         
 
         protected override void Move()
         {
+            if (moveCompo.IsKnockback)
+            {
+                base.Move();
+                return;
+            }
+
             _mousePos = Mouse.current.position.ReadValue();
             //Tween.Position(transform, _mousePos, _followDur);
-            
-            Vector2 next = Vector2.Lerp(transform.position, ClampRange(_mousePos), _followDur);
-            transform.position = next;
+
+            moveCompo.Follow(ClampRange(_mousePos), _followDur);
         }
         
         
@@ -118,23 +145,34 @@ namespace SUNFISHH.Scripts.Player
             return pos;
         }       
         
-        // 수정 필요
+        // 현재 창 기준 dir 방향(±60도)에서 가장 가까운 창으로 이동
         private void TryChangeRange(Vector2 dir)
         {
             if (_curRange == null) return;
 
-            Vector2 origin = transform.position;
-            RaycastHit2D[] hits = Physics2D.RaycastAll(origin, dir, _rangeSearchDistance, _windowLayer);
-            Debug.DrawRay(origin, dir * _rangeSearchDistance, Color.red, 0.3f);
+            Vector2 origin = GetWorldRect(_curRange).center;
+            BoxCollider2D next = null;
+            float best = float.MaxValue;
 
-            foreach (var hit in hits)
+            foreach (var col in Physics2D.OverlapCircleAll(origin, _rangeSearchDistance, _windowLayer))
             {
-                if (hit.collider != _curRange)
+                if (col == _curRange || col is not BoxCollider2D box) continue;
+
+                Vector2 toCenter = GetWorldRect(box).center - origin;
+                if (toCenter.sqrMagnitude < 0.0001f || Vector2.Dot(toCenter.normalized, dir) < 0.5f) continue;
+
+                if (toCenter.sqrMagnitude < best)
                 {
-                    _curRange = hit.collider.gameObject.GetComponent<BoxCollider2D>();
+                    best = toCenter.sqrMagnitude;
+                    next = box;
                 }
             }
 
+            if (next == null) return;
+
+            _curRange = next;
+            moveCompo.StopKnockback();
+            moveCompo.SetPosition(ClampInRect(GetWorldRect(next), transform.position));
         }
 
         private void KeyBoardValue()
@@ -160,48 +198,43 @@ namespace SUNFISHH.Scripts.Player
             }
         }
 
+        #region 전투 관련
+
+        public void OnEnemyAttacked(AbstractEnemy enemy, int damage)
+        {
+            TakeDamage(damage, enemy.transform.position);
+        }
+
+        public void TakeDamage(int damage, Vector2 hitFrom)
+        {
+            if (!_stability.TakeDamage(damage)) return;
+
+            Vector2 dir = (Vector2)transform.position - hitFrom;
+            dir = dir.sqrMagnitude > 0.0001f ? dir.normalized : Vector2.up;
+            Vector2 to = (Vector2)transform.position + dir * _knockbackDistance;
+            if (_curRange != null) to = ClampInRect(GetWorldRect(_curRange), to);
+            moveCompo.Knockback(to, _knockbackDuration);
+
+            if (_hitFeedback != null) _hitFeedback.PlayAllFeedback(damage);
+        }
+
+        private void HandleDead()
+        {
+            moveCompo.StopKnockback();
+            if (_hitFeedback != null) _hitFeedback.StopAllFeedback();
+            if (_curWeapon != null) _curWeapon.gameObject.SetActive(false);
+            Defeated?.Invoke();
+        }
+
+        #endregion
+
         private void ChangeWeapon(int index)
         {
-            if (_curWeapon == _weaponCompo[index]) return;
+            if (index >= _weaponCompo.Count || _curWeapon == _weaponCompo[index]) return;
             
             _curWeapon.gameObject.SetActive(false);
             _curWeapon = _weaponCompo[index];
             _curWeapon.gameObject.SetActive(true);
         }
-
-        #region 공격 로직 
-
-        // 무기 분리 필요
-        private void TryAttackEnemy()
-        {
-            if (_curWeapon == null) return;
-            if (_curAttackCool < _attackCool) return;
-            
-            _curAttackCool = 0;
-            if (!CheckEnemy())
-            {
-                StartCoroutine(_curWeapon.AttackRoutine());
-            }
-        }
-
-        private bool CheckEnemy()
-        {
-            var enemies = Physics2D.OverlapCircleAll(transform.position, _canAttackRange, _whatIsEnemy);
-            Debug.Log(enemies);
-            if (enemies.Length > 0)
-            {
-                _curWeapon.AttackEnemy(enemies, _attackPower);
-                return true;
-            }
-            return false;
-        }
-
-        private void OnDrawGizmos()
-        {
-            Gizmos.color = Color.orangeRed;
-            Gizmos.DrawWireSphere(transform.position, _canAttackRange);
-        }
-
-        #endregion
     }
 }

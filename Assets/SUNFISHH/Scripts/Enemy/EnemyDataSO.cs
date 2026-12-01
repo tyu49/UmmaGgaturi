@@ -10,7 +10,7 @@ namespace SUNFISHH.Scripts.Enemy
 
         [field: Header("Stat")]
         [field: SerializeField, Min(1)] public int MaxHp { get; private set; } = 3;
-        public float MoveSpeed { get; private set; } = 150f;
+        [field: SerializeField] public float MoveSpeed { get; private set; } = 150f;
         [field: SerializeField] public float DetectRange { get; private set; } = 400f;
         [field: SerializeField] public float AttackRange { get; private set; } = 60f;
         [field: SerializeField] public float AttackCoolTime { get; private set; } = 1f;
@@ -31,6 +31,6 @@ namespace SUNFISHH.Scripts.Enemy
         [field: SerializeField] public float WanderWaitMax { get; private set; } = 1.5f;
 
         [field: Header("Window Range")]
-        public float ArriveDistance { get; private set; } = 2f;
+        [field: SerializeField] public float ArriveDistance { get; private set; } = 2f;
     }
 }
