@@ -37,10 +37,15 @@ TagManager:
   - 
   - 
   - 
-  - 
   m_SortingLayers:
+  - name: UnderEffect
+    uniqueID: 3412381427
+    locked: 0
   - name: Default
     uniqueID: 0
+    locked: 0
+  - name: Effect
+    uniqueID: 2298235137
     locked: 0
   m_RenderingLayers:
   - Default
