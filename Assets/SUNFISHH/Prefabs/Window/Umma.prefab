@@ -595,7 +595,7 @@ MonoBehaviour:
     startValue: 0
     endValue: 0
     settings:
-      duration: 0
+      duration: 1
       ease: 0
       customEase:
         serializedVersion: 2
@@ -603,7 +603,7 @@ MonoBehaviour:
         m_PreInfinity: 2
         m_PostInfinity: 2
         m_RotationOrder: 4
-      cycles: 0
+      cycles: 1
       cycleMode: 0
       startDelay: 0
       endDelay: 0
@@ -892,9 +892,16 @@ MonoBehaviour:
   rangeLayer:
     serializedVersion: 2
     m_Bits: 1024
+  dangerSource: -1
+  maxDanger: 100
+  testDanger01: 0
   startCount: 1
-  maxCount: 3
+  maxCount: 30
+  minTargetCount: 1
+  maxTargetCount: 8
   spawnInterval: 3
+  minSpawnInterval: 0.8
+  proliferateOffset: 30
 --- !u!1 &7484949461188064652
 GameObject:
   m_ObjectHideFlags: 0

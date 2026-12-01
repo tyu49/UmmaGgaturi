@@ -30,6 +30,12 @@ namespace SUNFISHH.Scripts.Enemy
         [field: SerializeField] public float WanderWaitMin { get; private set; } = 0.5f;
         [field: SerializeField] public float WanderWaitMax { get; private set; } = 1.5f;
 
+        [field: Header("Proliferate")]
+        [field: SerializeField] public bool CanProliferate { get; private set; }
+        [field: SerializeField] public float ProliferateTime { get; private set; } = 10f;
+        [field: SerializeField, Range(0f, 1f)] public float DeathSplitChance { get; private set; }
+        [field: SerializeField, Min(0)] public int MaxCount { get; private set; } // 0 = 제한 없음
+
         [field: Header("Window Range")]
         [field: SerializeField] public float ArriveDistance { get; private set; } = 2f;
     }

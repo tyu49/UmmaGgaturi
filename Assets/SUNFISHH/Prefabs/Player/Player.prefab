@@ -198,8 +198,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SUNFISHH.Scripts.Feedback.DamageTextFeedback
   textPrefab: {fileID: 8439815491513469396}
-  textColor: {r: 1, g: 1, b: 1, a: 1}
-  fontSize: 36
   rise: 60
   duration: 0.6
   randomX: 20
@@ -248,7 +246,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &5441952459560093566
 RectTransform:
   m_ObjectHideFlags: 0
@@ -305,8 +303,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
-  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+    rgba: 4278190335
+  m_fontColor: {r: 1, g: 0, b: 0, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -323,8 +321,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 15
-  m_fontSizeBase: 15
+  m_fontSize: 30
+  m_fontSizeBase: 30
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -403,8 +401,8 @@ RectTransform:
   - {fileID: 845916400423590018}
   - {fileID: 5950562311500480698}
   - {fileID: 261178067317575314}
-  - {fileID: 5441952459560093566}
   - {fileID: 4726187845520051811}
+  - {fileID: 5441952459560093566}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}

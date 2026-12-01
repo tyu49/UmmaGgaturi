@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using SUNFISHH.Scripts.Feedback;
 using SUNFISHH.Scripts.Player;
+using SUNFISHH.Scripts.Status;
 using UnityEngine;
 
 namespace SUNFISHH.Scripts.Enemy
@@ -29,11 +30,16 @@ namespace SUNFISHH.Scripts.Enemy
         public EnemyStateMachine StateMachine { get; private set; }
         public float LastAttackTime { get; set; } = float.NegativeInfinity;
         public Vector2 LastHitDir { get; private set; }
+        public StatusEffectModule Status { get; private set; }
+        public float SpawnTime { get; private set; }
 
         public bool CanAttack => Time.time >= LastAttackTime + data.AttackCoolTime;
 
         public event Action<AbstractEnemy, int> Attacked;   // 공격 판정 순간 (적, 데미지)
-        public event Action<AbstractEnemy> Died;       
+        public event Action<AbstractEnemy> Died;
+        public event Action<AbstractEnemy> ProliferateRequested; // 같은 종류 1마리 추가 요청
+
+        private bool _proliferated;
 
         private Action<AbstractEnemy> _despawnHandler;
         private readonly HashSet<int> _animBoolParams = new();
@@ -47,7 +53,17 @@ namespace SUNFISHH.Scripts.Enemy
         {
             base.Awake();
             if (hitFeedback == null) hitFeedback = GetComponentInChildren<FeedbackPlayer>();
+            if (!TryGetComponent(out StatusEffectModule status)) status = gameObject.AddComponent<StatusEffectModule>();
+            Status = status;
+            Status.OnBurnTick += HandleBurnTick;
         }
+
+        private void OnDestroy()
+        {
+            if (Status != null) Status.OnBurnTick -= HandleBurnTick;
+        }
+
+        private void HandleBurnTick(float damage) => TakeDamage(damage, transform.position, false);
 
         public void Init(BoxCollider2D range, Transform target)
         {
@@ -62,6 +78,9 @@ namespace SUNFISHH.Scripts.Enemy
             Hp = data.MaxHp;
             IsDead = false;
             LastAttackTime = float.NegativeInfinity;
+            SpawnTime = Time.time;
+            _proliferated = false;
+            Status.Clear();
 
             CacheAnimator();
 
@@ -128,7 +147,10 @@ namespace SUNFISHH.Scripts.Enemy
             if (StateMachine == null) return;
             if (Range == null) return; // 창이 사라짐
 
+            if (!IsDead && Status.IsStunned) return;
+
             StateMachine.CurrentState.UpdateState();
+            CheckProliferate();
             
             SetPosition(ClampInRange(transform.position));
         }
@@ -234,7 +256,7 @@ namespace SUNFISHH.Scripts.Enemy
             if (diff.sqrMagnitude <= arrive * arrive) return true;
 
             FaceTo(dest);
-            SetPosition(Vector2.MoveTowards(cur, dest, data.MoveSpeed * Time.deltaTime));
+            SetPosition(Vector2.MoveTowards(cur, dest, data.MoveSpeed * Status.SpeedMultiplier * Time.deltaTime));
             return ((Vector2)transform.position - dest).sqrMagnitude <= arrive * arrive;
         }
         
@@ -275,18 +297,27 @@ namespace SUNFISHH.Scripts.Enemy
         #region 공격 / 피격 / 사망
 
         // EnemyAttackState에서 호출
-        public virtual void PerformAttack()
+        public virtual bool PerformAttack()
         {
-            if (TargetTrm == null || !IsInMyWindow(TargetTrm.position)) return;
-            if (DistanceToTarget() > data.AttackRange * 1.1f) return;
-
-            Attacked?.Invoke(this, data.AttackDamage);
+            return TryAttackTarget(data.AttackRange * 1.1f);
         }
 
-        // 플레이어 공격 쪽에서 호출
-        public virtual void TakeDamage(float damage, Vector2 hitFrom)
+        protected bool TryAttackTarget(float range)
+        {
+            if (TargetTrm == null || !IsInMyWindow(TargetTrm.position)) return false;
+            if (DistanceToTarget() > range) return false;
+
+            Attacked?.Invoke(this, data.AttackDamage);
+            return true;
+        }
+
+        // 플레이어 공격 쪽에서 호출. interrupt=false면 피격 경직 없음 (화상)
+        public virtual void TakeDamage(float damage, Vector2 hitFrom, bool interrupt = true)
         {
             if (IsDead || StateMachine == null) return;
+
+            damage = Status.AbsorbDamage(damage);
+            if (damage <= 0f) return;
 
             Hp -= damage;
             Vector2 dir = (Vector2)transform.position - hitFrom;
@@ -295,10 +326,13 @@ namespace SUNFISHH.Scripts.Enemy
             if (Hp <= 0)
             {
                 IsDead = true;
+                Status.Clear();
                 StateMachine.ChangeState(EnemyStateType.Dead);
+                if (data.DeathSplitChance > 0f && UnityEngine.Random.value < data.DeathSplitChance)
+                    ProliferateRequested?.Invoke(this);
                 Died?.Invoke(this);
             }
-            else
+            else if (interrupt)
             {
                 StateMachine.ChangeState(EnemyStateType.Hit);
             }
@@ -308,6 +342,15 @@ namespace SUNFISHH.Scripts.Enemy
             Debug.Log($"{Data.EnemyName} HP -{damage}");
         }
         
+        private void CheckProliferate()
+        {
+            if (_proliferated || IsDead || !data.CanProliferate) return;
+            if (Time.time < SpawnTime + data.ProliferateTime) return;
+
+            _proliferated = true;
+            ProliferateRequested?.Invoke(this);
+        }
+
         public void SetDespawnHandler(Action<AbstractEnemy> handler)
         {
             _despawnHandler = handler;

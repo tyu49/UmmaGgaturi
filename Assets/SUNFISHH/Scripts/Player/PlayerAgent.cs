@@ -5,6 +5,7 @@ using PrimeTween;
 using SUNFISHH.Scripts.Enemy;
 using SUNFISHH.Scripts.Feedback;
 using SUNFISHH.Scripts.Player.Weapon;
+using SUNFISHH.Scripts.Status;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -39,6 +40,9 @@ namespace SUNFISHH.Scripts.Player
         public StabilityModule Stability => _stability;
         public bool IsDead => _stability != null && _stability.IsDead;
 
+        private StatusEffectModule _status;
+        public StatusEffectModule Status => _status;
+
         public event Action Defeated;
 
         protected override void Awake()
@@ -46,13 +50,16 @@ namespace SUNFISHH.Scripts.Player
             base.Awake();
             if (!TryGetComponent(out moveCompo)) moveCompo = gameObject.AddComponent<AgentMover>();
             if (!TryGetComponent(out _stability)) _stability = gameObject.AddComponent<StabilityModule>();
+            if (!TryGetComponent(out _status)) _status = gameObject.AddComponent<StatusEffectModule>();
             _stability.OnDead += HandleDead;
+            _status.OnBurnTick += HandleBurnTick;
             if (_hitFeedback == null) _hitFeedback = GetComponentInChildren<FeedbackPlayer>();
         }
 
         private void OnDestroy()
         {
             if (_stability != null) _stability.OnDead -= HandleDead;
+            if (_status != null) _status.OnBurnTick -= HandleBurnTick;
         }
 
         private void OnEnable()
@@ -74,6 +81,12 @@ namespace SUNFISHH.Scripts.Player
         private void Update()
         {
             if (IsDead || Time.timeScale <= 0f) return;
+
+            if (_status.IsStunned)
+            {
+                if (moveCompo.IsKnockback) base.Move();
+                return;
+            }
 
             Move();
             KeyBoardValue();
@@ -106,7 +119,7 @@ namespace SUNFISHH.Scripts.Player
             _mousePos = Mouse.current.position.ReadValue();
             //Tween.Position(transform, _mousePos, _followDur);
 
-            moveCompo.Follow(ClampRange(_mousePos), _followDur);
+            moveCompo.Follow(ClampRange(_mousePos), _followDur * _status.SpeedMultiplier);
         }
         
         
@@ -207,7 +220,7 @@ namespace SUNFISHH.Scripts.Player
 
         public void TakeDamage(int damage, Vector2 hitFrom)
         {
-            if (!_stability.TakeDamage(damage)) return;
+            if (!ApplyDamage(damage)) return;
 
             Vector2 dir = (Vector2)transform.position - hitFrom;
             dir = dir.sqrMagnitude > 0.0001f ? dir.normalized : Vector2.up;
@@ -218,8 +231,23 @@ namespace SUNFISHH.Scripts.Player
             if (_hitFeedback != null) _hitFeedback.PlayAllFeedback(damage);
         }
 
+        // 보호막 흡수 후 안정성 감소
+        private bool ApplyDamage(float damage)
+        {
+            if (IsDead || _stability.IsInvincible) return false;
+
+            int remain = Mathf.CeilToInt(_status.AbsorbDamage(damage));
+            return _stability.TakeDamage(remain);
+        }
+
+        private void HandleBurnTick(float damage)
+        {
+            if (ApplyDamage(damage) && _hitFeedback != null) _hitFeedback.PlayAllFeedback(damage);
+        }
+
         private void HandleDead()
         {
+            _status.Clear();
             moveCompo.StopKnockback();
             if (_hitFeedback != null) _hitFeedback.StopAllFeedback();
             if (_curWeapon != null) _curWeapon.gameObject.SetActive(false);

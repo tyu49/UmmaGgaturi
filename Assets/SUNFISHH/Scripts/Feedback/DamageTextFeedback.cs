@@ -8,14 +8,13 @@ namespace SUNFISHH.Scripts.Feedback
     public class DamageTextFeedback : AbstractFeedback
     {
         [SerializeField] private TextMeshProUGUI textPrefab;
-        [SerializeField] private Color textColor = Color.white;
-        [SerializeField] private float fontSize = 36f;
         [SerializeField] private float rise = 60f;
         [SerializeField] private float duration = 0.6f;
         [SerializeField] private float randomX = 20f;
 
-        private static PoolManager<TextMeshProUGUI> _pool;
-        private static Canvas _poolCanvas;
+        private PoolManager<TextMeshProUGUI> _pool;
+        private Canvas _poolCanvas;
+        private Color _color;
 
         private FeedbackPlayer _feedbackPlayer;
 
@@ -32,8 +31,7 @@ namespace SUNFISHH.Scripts.Feedback
             text.transform.SetParent(_poolCanvas.transform, false);
             text.transform.SetAsLastSibling();
             text.text = _feedbackPlayer.LastDamage.ToString("0.#");
-            text.color = textColor;
-            text.alpha = 1f;
+            text.color = _color;
 
             Vector3 start = transform.position + new Vector3(Random.Range(-randomX, randomX), 0f, 0f);
             text.transform.position = start;
@@ -53,29 +51,22 @@ namespace SUNFISHH.Scripts.Feedback
         {
             if (_pool != null && _poolCanvas != null) return true;
 
+            if (textPrefab == null)
+            {
+                Debug.LogWarning($"[{name}] DamageTextFeedback: textPrefab이 비어있음");
+                return false;
+            }
+
             var canvas = GetComponentInParent<Canvas>();
             if (canvas == null) return false;
             _poolCanvas = canvas.rootCanvas;
 
+            _color = textPrefab.color;
+            _color.a = 1f;
+
             _pool = new PoolManager<TextMeshProUGUI>();
-            _pool.SetPool(textPrefab != null ? textPrefab : CreateTemplate(), 5, _poolCanvas.transform);
+            _pool.SetPool(textPrefab, 2, _poolCanvas.transform);
             return true;
-        }
-
-        private TextMeshProUGUI CreateTemplate()
-        {
-            var go = new GameObject("DamageText", typeof(RectTransform));
-            go.SetActive(false);
-            go.transform.SetParent(_poolCanvas.transform, false);
-
-            var text = go.AddComponent<TextMeshProUGUI>();
-            text.fontSize = fontSize;
-            text.fontStyle = FontStyles.Bold;
-            text.alignment = TextAlignmentOptions.Center;
-            text.raycastTarget = false;
-            text.textWrappingMode = TextWrappingModes.NoWrap;
-            text.rectTransform.sizeDelta = new Vector2(200f, 60f);
-            return text;
         }
     }
 }

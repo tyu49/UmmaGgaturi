@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using SUNFISHH.Scripts.Player;
 using SUNFISHH.Scripts.System;
+using TYU.Script.Virtual_OS.Virus;
 using UnityEngine;
 
 namespace SUNFISHH.Scripts.Enemy
@@ -23,17 +24,39 @@ namespace SUNFISHH.Scripts.Enemy
         [SerializeField] private Transform target;
         [SerializeField] private LayerMask rangeLayer;
 
+        [Header("Danger")]
+        [SerializeField] private VirusEnum dangerSource = VirusEnum.MEMEZ;
+        [SerializeField] private float maxDanger = 100f;
+        [SerializeField, Range(0f, 1f)] private float testDanger01; // VirusManager 없을 때 사용
+
         [Header("Spawn")]
         [SerializeField] private int startCount = 1;
-        [SerializeField] private int maxCount = 3; // 모든 종류 합쳐서 동시에 살아있을 최대 수
-        [SerializeField] private float spawnInterval = 3f;     
-        
+        [SerializeField] private int maxCount = 20; // 증식 포함 모든 종류 합친 최대 수
+        [SerializeField] private int minTargetCount = 1; // 위험도 0일 때 유지할 수
+        [SerializeField] private int maxTargetCount = 8; // 위험도 최대일 때 유지할 수
+        [SerializeField] private float spawnInterval = 3f; // 위험도 0일 때 간격
+        [SerializeField] private float minSpawnInterval = 0.8f; // 위험도 최대일 때 간격
+        [SerializeField] private float proliferateOffset = 30f;
+
         private readonly Dictionary<AbstractEnemy, PoolManager<AbstractEnemy>> _pools = new();
         private readonly List<AbstractEnemy> _alive = new();
+        private readonly Dictionary<AbstractEnemy, int> _entryIndex = new();
         private float _nextSpawnTime;
         private PlayerAgent _player;
+        private VirusManager _virusManager;
 
         private int RangeMask => rangeLayer.value != 0 ? rangeLayer.value : LayerMask.GetMask("Range");
+
+        public float Danger01
+        {
+            get
+            {
+                if (_virusManager == null) return testDanger01;
+                return maxDanger <= 0f ? 0f : Mathf.Clamp01(_virusManager.GetVirusDanger(dangerSource) / maxDanger);
+            }
+        }
+
+        public int TargetCount => Mathf.Min(maxCount, Mathf.RoundToInt(Mathf.Lerp(minTargetCount, maxTargetCount, Danger01)));
 
         private void Start()
         {
@@ -48,8 +71,10 @@ namespace SUNFISHH.Scripts.Enemy
         {
             if (_player != null && _player.IsDead) return;
             if (spawnInterval <= 0f || Time.time < _nextSpawnTime) return;
-            _nextSpawnTime = Time.time + spawnInterval;
-            SpawnRandom();
+
+            _nextSpawnTime = Time.time + Mathf.Lerp(spawnInterval, minSpawnInterval, Danger01);
+            _alive.RemoveAll(e => e == null);
+            if (_alive.Count < TargetCount) SpawnRandom();
         }
 
         private void Resolve()
@@ -74,6 +99,8 @@ namespace SUNFISHH.Scripts.Enemy
             }
 
             if (target != null) _player = target.GetComponent<PlayerAgent>();
+
+            _virusManager = FindAnyObjectByType<VirusManager>();
         }
         
         private void CreatePools()
@@ -111,6 +138,7 @@ namespace SUNFISHH.Scripts.Enemy
 
             _alive.RemoveAll(e => e == null);
             if (_alive.Count >= maxCount) return null;
+            if (entry.prefab.Data.MaxCount > 0 && CountAlive(entry.prefab.Data) >= entry.prefab.Data.MaxCount) return null;
 
             if (windowRange == null || spawnParent == null)
             {
@@ -134,9 +162,35 @@ namespace SUNFISHH.Scripts.Enemy
             enemy.SetPosition(enemy.RandomPointInRange());
 
             enemy.BindTarget(_player);
+            enemy.Died -= OnEnemyDied;
             enemy.Died += OnEnemyDied;
+            enemy.ProliferateRequested -= OnProliferateRequested;
+            enemy.ProliferateRequested += OnProliferateRequested;
             _alive.Add(enemy);
+            _entryIndex[enemy] = index;
             return enemy;
+        }
+
+        private int CountAlive(EnemyDataSO data)
+        {
+            int count = 0;
+            foreach (var e in _alive)
+                if (e != null && e.Data == data) count++;
+            return count;
+        }
+
+        // 같은 종류를 원본 근처에 1마리 추가
+        private void OnProliferateRequested(AbstractEnemy origin)
+        {
+            if (_player != null && _player.IsDead) return;
+            if (!_entryIndex.TryGetValue(origin, out int index)) return;
+            if (origin.IsDead) _alive.Remove(origin); // 사망 분열은 자기 자리 비우고 계산
+
+            var clone = SpawnByIndex(index);
+            if (clone == null) return;
+
+            Vector2 pos = (Vector2)origin.transform.position + UnityEngine.Random.insideUnitCircle * proliferateOffset;
+            clone.SetPosition(clone.ClampInRange(pos));
         }
 
         private int PickRandomIndex()
@@ -167,8 +221,10 @@ namespace SUNFISHH.Scripts.Enemy
         private void OnEnemyDied(AbstractEnemy enemy)
         {
             enemy.Died -= OnEnemyDied;
+            enemy.ProliferateRequested -= OnProliferateRequested;
             enemy.UnbindTarget(_player);
             _alive.Remove(enemy);
+            _entryIndex.Remove(enemy);
         }
     }
 }

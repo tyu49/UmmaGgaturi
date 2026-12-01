@@ -51,7 +51,7 @@ Material:
     - _UIMaskSoftnessX: 1
     - _UIMaskSoftnessY: 1
     m_Colors:
-    - _BlinkColor: {r: 0.5943395, g: 0.6519465, b: 1, a: 1}
+    - _BlinkColor: {r: 1, g: 0.0033299765, b: 0, a: 1}
     - _ClipRect: {r: 0, g: 0, b: 0, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
