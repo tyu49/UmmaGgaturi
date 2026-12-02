@@ -595,7 +595,7 @@ MonoBehaviour:
     startValue: 0
     endValue: 0
     settings:
-      duration: 0
+      duration: 1
       ease: 0
       customEase:
         serializedVersion: 2
@@ -603,7 +603,7 @@ MonoBehaviour:
         m_PreInfinity: 2
         m_PostInfinity: 2
         m_RotationOrder: 4
-      cycles: 0
+      cycles: 1
       cycleMode: 0
       startDelay: 0
       endDelay: 0
@@ -883,8 +883,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SUNFISHH.Scripts.Enemy.EnemySpawner
   enemies:
-  - prefab: {fileID: 4170558140205477966, guid: dd414aadb22d76545937d23cb2898687, type: 3}
-    weight: 1
+  - prefab: {fileID: 535727940326143668, guid: 268805bdead61cb4c9c4833aa9bfdfd7, type: 3}
+    weight: 0.7
+    prewarm: 10
+  - prefab: {fileID: 535727940326143668, guid: 7c685459df398394b872de2035c79dc3, type: 3}
+    weight: 0.3
     prewarm: 10
   windowRange: {fileID: 2310369982785574230}
   spawnParent: {fileID: 8988126678180633818}
@@ -892,9 +895,16 @@ MonoBehaviour:
   rangeLayer:
     serializedVersion: 2
     m_Bits: 1024
+  dangerSource: -1
+  maxDanger: 100
+  testDanger01: 0
   startCount: 1
-  maxCount: 3
+  maxCount: 30
+  minTargetCount: 1
+  maxTargetCount: 8
   spawnInterval: 3
+  minSpawnInterval: 0.8
+  proliferateOffset: 30
 --- !u!1 &7484949461188064652
 GameObject:
   m_ObjectHideFlags: 0

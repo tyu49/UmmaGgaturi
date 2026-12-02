@@ -113,4 +113,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f26c088749934f018b49b2687d67a542, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SUNFISHH.Scripts.Player.Weapon.CloneWeapon
-  _bonusAttackPower: 0
+  _bonusAttackPower: 0.5
+  _clonePrefab: {fileID: 1100000000000000005, guid: 5a1c0f0e7b2d4c6e9f1a2b3c4d5e6f71, type: 3}
+  _shotPrefab: {fileID: 1200000000000000005, guid: 6b2d1e0f8c3e4d7f0a2b3c4d5e6f7182, type: 3}

@@ -119,6 +119,33 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &49200502 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1094, guid: d5df454cfceb5032bd6445c17529bdfa, type: 3}
+  m_PrefabInstance: {fileID: 190370789}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &49200506
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 49200502}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: cc0749833d85f334ba4e26c4069195f1, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &122709797
 GameObject:
   m_ObjectHideFlags: 0
@@ -178,6 +205,10 @@ PrefabInstance:
     - target: {fileID: 1001, guid: d5df454cfceb5032bd6445c17529bdfa, type: 3}
       propertyPath: m_Name
       value: KKaturiTalk_Layout
+      objectReference: {fileID: 0}
+    - target: {fileID: 1001, guid: d5df454cfceb5032bd6445c17529bdfa, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1002, guid: d5df454cfceb5032bd6445c17529bdfa, type: 3}
       propertyPath: m_Pivot.x
@@ -241,11 +272,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1002, guid: d5df454cfceb5032bd6445c17529bdfa, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -957.2211
+      value: 450
       objectReference: {fileID: 0}
     - target: {fileID: 1002, guid: d5df454cfceb5032bd6445c17529bdfa, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -538.53687
+      value: 130
       objectReference: {fileID: 0}
     - target: {fileID: 1002, guid: d5df454cfceb5032bd6445c17529bdfa, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -270,7 +301,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1094, guid: d5df454cfceb5032bd6445c17529bdfa, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 49200506}
   m_SourcePrefab: {fileID: 100100000, guid: d5df454cfceb5032bd6445c17529bdfa, type: 3}
 --- !u!224 &190370790 stripped
 RectTransform:
@@ -19591,6 +19625,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1191840571589894127, guid: 2467249236701f944bf728ad98086904, type: 3}
+      propertyPath: m_SortingLayer
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1191840571589894127, guid: 2467249236701f944bf728ad98086904, type: 3}
+      propertyPath: m_SortingLayerID
+      value: -882585869
+      objectReference: {fileID: 0}
     - target: {fileID: 2147523019730363472, guid: 2467249236701f944bf728ad98086904, type: 3}
       propertyPath: m_Name
       value: NyanCat
@@ -19598,8 +19640,38 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2147523019730363472, guid: 2467249236701f944bf728ad98086904, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2902824884897150616}
   m_SourcePrefab: {fileID: 100100000, guid: 2467249236701f944bf728ad98086904, type: 3}
+--- !u!1 &2902824884897150615 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2147523019730363472, guid: 2467249236701f944bf728ad98086904, type: 3}
+  m_PrefabInstance: {fileID: 2902824884897150614}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &2902824884897150616
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2902824884897150615}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 04b55f722c290324ca287ad90a5059cc, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

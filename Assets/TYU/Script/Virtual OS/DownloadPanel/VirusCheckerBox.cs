@@ -8,8 +8,8 @@ namespace TYU.Script.Virtual_OS.DownloadPanel
 {
     public class VirusCheckerBox : MonoBehaviour, IPointerClickHandler
     {
-        [SerializeField] private bool isVirusWhenActivate;
-        [SerializeField] private bool isEssential;
+        [field:SerializeField] public bool IsVirusWhenActivate { get; private set; }
+        [field:SerializeField] public bool IsEssential { get;private set; }
         [SerializeField] private Image checkImage;
         [SerializeField] private VirusEnum virusType;
         [SerializeField] private DownloadLoaderData downloadData;
@@ -24,11 +24,11 @@ namespace TYU.Script.Virtual_OS.DownloadPanel
 
         public VirusEnum GetVirusState()
         {
-            if (isVirusWhenActivate && CurrentState)
+            if (IsVirusWhenActivate && CurrentState)
                 return virusType;
             return VirusEnum.None;
         }
-        public bool EssentialCheck() => isEssential == CurrentState;
+        public bool EssentialCheck() => IsEssential == CurrentState;
         public void OnPointerClick(PointerEventData eventData)
         {
             ChangeState(!CurrentState);
@@ -37,7 +37,7 @@ namespace TYU.Script.Virtual_OS.DownloadPanel
 
         public void ChangeState(bool stateValue)
         {
-            if(isEssential) stateValue = true;
+            if(IsEssential) stateValue = true;
             CurrentState = stateValue;
             checkImage.enabled = CurrentState;
         }

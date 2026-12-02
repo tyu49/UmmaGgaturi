@@ -10,8 +10,6 @@ public class WindowManager : MonoSingleton<WindowManager>
 {
     [SerializeField] private Transform windowParent;
     private Dictionary<MakeNewDownLoadPanel, AbstractWindow> _downloadDict = new();
-    private static WindowManager instance = null;
-    private readonly List<AbstractWindow> _windows;
 
     private void Awake()
     {

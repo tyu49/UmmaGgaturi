@@ -2,7 +2,6 @@
 using SUNFISHH.Scripts.Enemy;
 using UnityEngine;
 using UnityEngine.UI;
-using NotImplementedException = System.NotImplementedException;
 
 namespace SUNFISHH.Scripts.Player.Weapon
 {
@@ -10,22 +9,24 @@ namespace SUNFISHH.Scripts.Player.Weapon
     {
         [SerializeField] private Image _attackVisual;
         [SerializeField] private float _attackVisualDur;
-        
+
+        public override VaccineType Type => VaccineType.Scanner;
+
         private void OnEnable()
         {
             _attackVisual.enabled = false;
         }
 
-        public override void AttackEnemy(Collider2D[] enemies, int _attackPower)
+        protected override void AttackEnemy(Collider2D[] enemies, int attackPower)
         {
-            StartCoroutine(AttackRoutine());
             foreach (var item in enemies)
             {
-                item.gameObject.GetComponent<AbstractEnemy>().TakeDamage(_attackPower * _bonusAttackPower, transform.position);
+                if (item.TryGetComponent(out AbstractEnemy enemy))
+                    DealDamage(enemy, attackPower * _bonusAttackPower, transform.position, Type);
             }
         }
 
-        public override IEnumerator AttackRoutine()
+        protected override IEnumerator AttackRoutine()
         {
             _attackVisual.enabled = true;
             yield return new WaitForSeconds(_attackVisualDur);

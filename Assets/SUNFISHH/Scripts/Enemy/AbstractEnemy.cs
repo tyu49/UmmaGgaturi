@@ -1,6 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
+using SUNFISHH.Scripts.Feedback;
 using SUNFISHH.Scripts.Player;
+using SUNFISHH.Scripts.Player.Weapon;
+using SUNFISHH.Scripts.Status;
 using UnityEngine;
 
 namespace SUNFISHH.Scripts.Enemy
@@ -17,6 +20,9 @@ namespace SUNFISHH.Scripts.Enemy
         [Header("Scene Test")]
         [SerializeField] private bool initOnStart;
 
+        [Header("Feedback")]
+        [SerializeField] private FeedbackPlayer hitFeedback;
+
         public float Hp { get; private set; }
         public bool IsDead { get; private set; }
         public Transform TargetTrm { get; private set; }
@@ -25,19 +31,42 @@ namespace SUNFISHH.Scripts.Enemy
         public EnemyStateMachine StateMachine { get; private set; }
         public float LastAttackTime { get; set; } = float.NegativeInfinity;
         public Vector2 LastHitDir { get; private set; }
+        public StatusEffectModule Status { get; private set; }
+        public float SpawnTime { get; private set; }
 
         public bool CanAttack => Time.time >= LastAttackTime + data.AttackCoolTime;
 
-        public event Action<AbstractEnemy> Attacked;   // 공격 판정 순간 
-        public event Action<AbstractEnemy> Died;       
+        public event Action<AbstractEnemy, int> Attacked;   // 공격 판정 순간 (적, 데미지)
+        public event Action<AbstractEnemy> Died;
+        public event Action<AbstractEnemy> ProliferateRequested; // 같은 종류 1마리 추가 요청
+
+        private bool _proliferated;
+        private Transform _mainTarget; // 플레이어
 
         private Action<AbstractEnemy> _despawnHandler;
         private readonly HashSet<int> _animBoolParams = new();
-        private readonly List<BoxCollider2D> _otherRanges = new();  
+        private readonly List<BoxCollider2D> _otherRanges = new();
+        private readonly List<AbstractWindow> _otherWindows = new();
         private int _cachedSiblingCount = -1;
 
         #region 초기화
-        
+
+        protected override void Awake()
+        {
+            base.Awake();
+            if (hitFeedback == null) hitFeedback = GetComponentInChildren<FeedbackPlayer>();
+            if (!TryGetComponent(out StatusEffectModule status)) status = gameObject.AddComponent<StatusEffectModule>();
+            Status = status;
+            Status.OnBurnTick += HandleBurnTick;
+        }
+
+        private void OnDestroy()
+        {
+            if (Status != null) Status.OnBurnTick -= HandleBurnTick;
+        }
+
+        private void HandleBurnTick(float damage) => TakeDamage(damage, transform.position, false);
+
         public void Init(BoxCollider2D range, Transform target)
         {
             if (data == null)
@@ -47,10 +76,14 @@ namespace SUNFISHH.Scripts.Enemy
             }
 
             Range = range;
+            _mainTarget = target;
             TargetTrm = target;
             Hp = data.MaxHp;
             IsDead = false;
             LastAttackTime = float.NegativeInfinity;
+            SpawnTime = Time.time;
+            _proliferated = false;
+            Status.Clear();
 
             CacheAnimator();
 
@@ -82,6 +115,21 @@ namespace SUNFISHH.Scripts.Enemy
                 return;
             }
             Init(range, player != null ? player.transform : null);
+            BindTarget(player);
+        }
+
+        // Attacked 이벤트를 플레이어 피격으로 연결
+        public void BindTarget(PlayerAgent player)
+        {
+            if (player == null) return;
+            Attacked -= player.OnEnemyAttacked;
+            Attacked += player.OnEnemyAttacked;
+        }
+
+        public void UnbindTarget(PlayerAgent player)
+        {
+            if (player == null) return;
+            Attacked -= player.OnEnemyAttacked;
         }
 
         private void CacheAnimator()
@@ -102,7 +150,11 @@ namespace SUNFISHH.Scripts.Enemy
             if (StateMachine == null) return;
             if (Range == null) return; // 창이 사라짐
 
+            if (!IsDead && Status.IsStunned) return;
+
+            if (!IsDead) RefreshTarget();
             StateMachine.CurrentState.UpdateState();
+            CheckProliferate();
             
             SetPosition(ClampInRange(transform.position));
         }
@@ -111,30 +163,10 @@ namespace SUNFISHH.Scripts.Enemy
 
         public int RangeMask => rangeLayer.value != 0 ? rangeLayer.value : LayerMask.GetMask("Range");
 
-        // 콜라이더의 월드 사각형을 transform에서 바로 계산 (bound 부분 수정?)
-        public static Rect GetWorldRect(BoxCollider2D col)
-        {
-            Transform t = col.transform;
-            Vector2 half = col.size * 0.5f;
-            Vector3 a = t.TransformPoint(col.offset - half);
-            Vector3 b = t.TransformPoint(col.offset + half);
-            return Rect.MinMaxRect(Mathf.Min(a.x, b.x), Mathf.Min(a.y, b.y), Mathf.Max(a.x, b.x), Mathf.Max(a.y, b.y));
-        }
-        
         public Vector2 ClampInRange(Vector2 pos)
         {
             if (Range == null) return pos;
-
-            Rect r = GetWorldRect(Range);
-            Vector2 pad = _rangeOffset;
-            float left = r.xMin + pad.x;
-            float right = r.xMax - pad.x;
-            float bottom = r.yMin + pad.y;
-            float top = r.yMax - pad.y;
-
-            pos.x = left <= right ? Mathf.Clamp(pos.x, left, right) : r.center.x;
-            pos.y = bottom <= top ? Mathf.Clamp(pos.y, bottom, top) : r.center.y;
-            return pos;
+            return ClampInRect(GetWorldRect(Range), pos);
         }
 
         public Vector2 RandomPointInRange()
@@ -156,10 +188,12 @@ namespace SUNFISHH.Scripts.Enemy
             Transform myWindow = WindowOf(Range);
             RefreshOtherRanges(myWindow);
 
-            foreach (var other in _otherRanges)
+            for (int i = 0; i < _otherRanges.Count; ++i)
             {
+                var other = _otherRanges[i];
                 if (other == null || !other.gameObject.activeInHierarchy) continue; // 닫힌 창 무시
                 if (!IsAbove(WindowOf(other), myWindow)) continue;
+                if (_otherWindows[i] != null && _otherWindows[i].IsMax) return false; // 위 창이 최대화됨
                 if (GetWorldRect(other).Contains(point)) return false;
             }
             return true;
@@ -172,6 +206,7 @@ namespace SUNFISHH.Scripts.Enemy
 
             _cachedSiblingCount = parent.childCount;
             _otherRanges.Clear();
+            _otherWindows.Clear();
             int mask = RangeMask;
 
             foreach (Transform sibling in parent)
@@ -181,6 +216,7 @@ namespace SUNFISHH.Scripts.Enemy
                 {
                     if ((mask & (1 << col.gameObject.layer)) == 0) continue;
                     _otherRanges.Add(col);
+                    _otherWindows.Add(sibling.GetComponentInChildren<AbstractWindow>(true));
                     break;
                 }
             }
@@ -224,7 +260,7 @@ namespace SUNFISHH.Scripts.Enemy
             if (diff.sqrMagnitude <= arrive * arrive) return true;
 
             FaceTo(dest);
-            SetPosition(Vector2.MoveTowards(cur, dest, data.MoveSpeed * Time.deltaTime));
+            SetPosition(Vector2.MoveTowards(cur, dest, data.MoveSpeed * Status.SpeedMultiplier * Time.deltaTime));
             return ((Vector2)transform.position - dest).sqrMagnitude <= arrive * arrive;
         }
         
@@ -243,16 +279,36 @@ namespace SUNFISHH.Scripts.Enemy
 
         #region 타겟
 
+        // 플레이어 감지 중이면 플레이어 우선, 아니면 감지된 분신 중 가장 가까운 대상
+        private void RefreshTarget()
+        {
+            TargetTrm = _mainTarget;
+            if (IsDetectable(_mainTarget)) return;
+
+            float best = float.MaxValue;
+            foreach (var clone in CloneUnit.Actives)
+            {
+                if (!clone.IsAlive || !IsDetectable(clone.transform)) continue;
+
+                float sqr = (clone.transform.position - transform.position).sqrMagnitude;
+                if (sqr >= best) continue;
+                best = sqr;
+                TargetTrm = clone.transform;
+            }
+        }
+
         public float DistanceToTarget()
         {
             return TargetTrm == null ? float.MaxValue : Vector2.Distance(transform.position, TargetTrm.position);
         }
 
-        public bool CanDetectTarget()
+        public bool CanDetectTarget() => IsDetectable(TargetTrm);
+
+        private bool IsDetectable(Transform target)
         {
-            return TargetTrm != null
-                   && IsInMyWindow(TargetTrm.position)
-                   && DistanceToTarget() <= data.DetectRange;
+            return target != null
+                   && IsInMyWindow(target.position)
+                   && Vector2.Distance(transform.position, target.position) <= data.DetectRange;
         }
 
         public bool ShouldLoseTarget()
@@ -265,18 +321,33 @@ namespace SUNFISHH.Scripts.Enemy
         #region 공격 / 피격 / 사망
 
         // EnemyAttackState에서 호출
-        public virtual void PerformAttack()
+        public virtual bool PerformAttack()
         {
-            if (TargetTrm == null || !IsInMyWindow(TargetTrm.position)) return;
-            if (DistanceToTarget() > data.AttackRange * 1.1f) return;
-
-            Attacked?.Invoke(this);
+            return TryAttackTarget(data.AttackRange * 1.1f);
         }
 
-        // 플레이어 공격 쪽에서 호출
-        public virtual void TakeDamage(float damage, Vector2 hitFrom)
+        protected bool TryAttackTarget(float range)
+        {
+            if (TargetTrm == null || !IsInMyWindow(TargetTrm.position)) return false;
+            if (DistanceToTarget() > range) return false;
+
+            if (TargetTrm.TryGetComponent(out CloneUnit clone))
+            {
+                clone.TakeDamage(data.AttackDamage);
+                return true;
+            }
+
+            Attacked?.Invoke(this, data.AttackDamage);
+            return true;
+        }
+
+        // 플레이어 공격 쪽에서 호출. interrupt=false면 피격 경직 없음 (화상)
+        public virtual void TakeDamage(float damage, Vector2 hitFrom, bool interrupt = true, bool isCritical = false)
         {
             if (IsDead || StateMachine == null) return;
+
+            damage = Status.AbsorbDamage(damage);
+            if (damage <= 0f) return;
 
             Hp -= damage;
             Vector2 dir = (Vector2)transform.position - hitFrom;
@@ -285,17 +356,31 @@ namespace SUNFISHH.Scripts.Enemy
             if (Hp <= 0)
             {
                 IsDead = true;
+                Status.Clear();
                 StateMachine.ChangeState(EnemyStateType.Dead);
+                if (data.DeathSplitChance > 0f && UnityEngine.Random.value < data.DeathSplitChance)
+                    ProliferateRequested?.Invoke(this);
                 Died?.Invoke(this);
             }
-            else
+            else if (interrupt)
             {
                 StateMachine.ChangeState(EnemyStateType.Hit);
             }
-            
+
+            if (hitFeedback != null) hitFeedback.PlayAllFeedback(damage, isCritical);
+
             Debug.Log($"{Data.EnemyName} HP -{damage}");
         }
         
+        private void CheckProliferate()
+        {
+            if (_proliferated || IsDead || !data.CanProliferate) return;
+            if (Time.time < SpawnTime + data.ProliferateTime) return;
+
+            _proliferated = true;
+            ProliferateRequested?.Invoke(this);
+        }
+
         public void SetDespawnHandler(Action<AbstractEnemy> handler)
         {
             _despawnHandler = handler;

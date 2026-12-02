@@ -3,7 +3,9 @@ using System.Collections;
 using System.Collections.Generic;
 using PrimeTween;
 using SUNFISHH.Scripts.Enemy;
+using SUNFISHH.Scripts.Feedback;
 using SUNFISHH.Scripts.Player.Weapon;
+using SUNFISHH.Scripts.Status;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -18,26 +20,64 @@ namespace SUNFISHH.Scripts.Player
         [Header("Change Range")]
         [SerializeField] private List<BoxCollider2D> _moveRange;
         private BoxCollider2D _curRange;
+        public BoxCollider2D CurRange => _curRange;
         [SerializeField] private LayerMask _windowLayer;
         [SerializeField] private float _rangeSearchDistance;
 
         [Header("Attack")] 
-        [SerializeField] private LayerMask _whatIsEnemy;
-        [SerializeField] private float _canAttackRange;
         [SerializeField] private int _attackPower;
-        [SerializeField] private float _attackCool;
-        private float _curAttackCool;
         private AbstractWeapon _curWeapon;
         [SerializeField] private List<AbstractWeapon> _weaponPrefabs = new();
         private readonly List<AbstractWeapon> _weaponCompo = new List<AbstractWeapon>();
         [SerializeField] private Transform _weaponParent;
         private readonly Key[] _weaponKeys = { Key.Digit1, Key.Digit2, Key.Digit3, Key.Digit4 };
 
+        [Header("Dash")]
+        [SerializeField] private float _dashDistance = 140f;
+        [SerializeField] private float _dashDuration = 0.16f;
+        [SerializeField] private float _dashCool = 1f;
+        [SerializeField] private float _dashStunRadius = 120f;
+        [SerializeField] private float _dashStunTime = 1f;
+        [SerializeField] private LayerMask _whatIsEnemy = 1 << 12;
+        private float _availableDashTime;
+        public bool IsDashing { get; private set; }
+
+        [Header("Hit")]
+        [SerializeField] private float _knockbackDistance = 40f;
+        [SerializeField] private float _knockbackDuration = 0.12f;
+        [SerializeField] private FeedbackPlayer _hitFeedback;
+
+        private StabilityModule _stability;
+        public StabilityModule Stability => _stability;
+        public bool IsDead => _stability != null && _stability.IsDead;
+
+        private StatusEffectModule _status;
+        public StatusEffectModule Status => _status;
+
+        public event Action Defeated;
+
+        protected override void Awake()
+        {
+            base.Awake();
+            if (!TryGetComponent(out moveCompo)) moveCompo = gameObject.AddComponent<AgentMover>();
+            if (!TryGetComponent(out _stability)) _stability = gameObject.AddComponent<StabilityModule>();
+            if (!TryGetComponent(out _status)) _status = gameObject.AddComponent<StatusEffectModule>();
+            _stability.OnDead += HandleDead;
+            _status.OnBurnTick += HandleBurnTick;
+            if (_hitFeedback == null) _hitFeedback = GetComponentInChildren<FeedbackPlayer>();
+        }
+
+        private void OnDestroy()
+        {
+            if (_stability != null) _stability.OnDead -= HandleDead;
+            if (_status != null) _status.OnBurnTick -= HandleBurnTick;
+        }
+
         private void OnEnable()
         {
             transform.position = _moveRange[0].transform.position;
-            _curAttackCool = 0;
-            
+            _curRange = _moveRange[0];
+
             foreach (var item in _weaponPrefabs)
             {
                 var obj = Instantiate(item, _weaponParent);
@@ -51,8 +91,28 @@ namespace SUNFISHH.Scripts.Player
 
         private void Update()
         {
+            if (IsDead || Time.timeScale <= 0f) return;
+
+            if (_status.IsStunned)
+            {
+                if (moveCompo.IsKnockback) base.Move();
+                return;
+            }
+
+            if (IsDashing)
+            {
+                UpdateDash();
+                return;
+            }
+
             Move();
             KeyBoardValue();
+
+            if (IsDashPressed())
+            {
+                TryDash();
+                return;
+            }
 
             for (int i = 0; i < _weaponKeys.Length; i++)
             {
@@ -63,23 +123,73 @@ namespace SUNFISHH.Scripts.Player
                     return;
                 }
             }
-            
-            if (Mouse.current.leftButton.isPressed)
-            {
-                TryAttackEnemy();
-            }
-            
-            _curAttackCool += Time.deltaTime;
+
+            if (_curWeapon == null) return;
+
+            var mouse = Mouse.current;
+            if (mouse.leftButton.wasPressedThisFrame) _curWeapon.OnAttackPressed(_attackPower);
+            if (mouse.leftButton.isPressed) _curWeapon.TryAttack(_attackPower);
+            if (mouse.leftButton.wasReleasedThisFrame) _curWeapon.OnAttackReleased(_attackPower);
         }
+
+        #region 대시
+
+        private bool IsDashPressed()
+        {
+            return Mouse.current.rightButton.wasPressedThisFrame
+                   || Keyboard.current.spaceKey.wasPressedThisFrame
+                   || Keyboard.current.shiftKey.wasPressedThisFrame;
+        }
+
+        private void TryDash()
+        {
+            if (Time.time < _availableDashTime || _curRange == null) return;
+            _availableDashTime = Time.time + _dashCool;
+
+            Vector2 pos = transform.position;
+            Vector2 dir = _curWeapon != null ? _curWeapon.AimDir : Vector2.right;
+            Vector2 to = ClampInRect(GetWorldRect(_curRange), pos + dir * _dashDistance);
+
+            IsDashing = true;
+            _stability.SetInvincible(_dashDuration);
+            moveCompo.Knockback(to, _dashDuration);
+        }
+
+        private void UpdateDash()
+        {
+            base.Move();
+            if (moveCompo.IsKnockback) return;
+
+            IsDashing = false;
+            StunAround();
+        }
+
+        // 대시 끝 지점 주변 적 기절
+        private void StunAround()
+        {
+            foreach (var col in Physics2D.OverlapCircleAll(transform.position, _dashStunRadius, _whatIsEnemy))
+            {
+                if (!col.TryGetComponent(out AbstractEnemy enemy) || enemy.IsDead) continue;
+                if (!enemy.IsInMyWindow(transform.position)) continue;
+                enemy.Status.Apply(StatusType.Stun, _dashStunTime);
+            }
+        }
+
+        #endregion
         
 
         protected override void Move()
         {
+            if (moveCompo.IsKnockback)
+            {
+                base.Move();
+                return;
+            }
+
             _mousePos = Mouse.current.position.ReadValue();
             //Tween.Position(transform, _mousePos, _followDur);
-            
-            Vector2 next = Vector2.Lerp(transform.position, ClampRange(_mousePos), _followDur);
-            transform.position = next;
+
+            moveCompo.Follow(ClampRange(_mousePos), _followDur * _status.SpeedMultiplier);
         }
         
         
@@ -118,23 +228,34 @@ namespace SUNFISHH.Scripts.Player
             return pos;
         }       
         
-        // 수정 필요
+        // 현재 창 기준 dir 방향(±60도)에서 가장 가까운 창으로 이동
         private void TryChangeRange(Vector2 dir)
         {
             if (_curRange == null) return;
 
-            Vector2 origin = transform.position;
-            RaycastHit2D[] hits = Physics2D.RaycastAll(origin, dir, _rangeSearchDistance, _windowLayer);
-            Debug.DrawRay(origin, dir * _rangeSearchDistance, Color.red, 0.3f);
+            Vector2 origin = GetWorldRect(_curRange).center;
+            BoxCollider2D next = null;
+            float best = float.MaxValue;
 
-            foreach (var hit in hits)
+            foreach (var col in Physics2D.OverlapCircleAll(origin, _rangeSearchDistance, _windowLayer))
             {
-                if (hit.collider != _curRange)
+                if (col == _curRange || col is not BoxCollider2D box) continue;
+
+                Vector2 toCenter = GetWorldRect(box).center - origin;
+                if (toCenter.sqrMagnitude < 0.0001f || Vector2.Dot(toCenter.normalized, dir) < 0.5f) continue;
+
+                if (toCenter.sqrMagnitude < best)
                 {
-                    _curRange = hit.collider.gameObject.GetComponent<BoxCollider2D>();
+                    best = toCenter.sqrMagnitude;
+                    next = box;
                 }
             }
 
+            if (next == null) return;
+
+            _curRange = next;
+            moveCompo.StopKnockback();
+            moveCompo.SetPosition(ClampInRect(GetWorldRect(next), transform.position));
         }
 
         private void KeyBoardValue()
@@ -160,48 +281,59 @@ namespace SUNFISHH.Scripts.Player
             }
         }
 
+        #region 전투 관련
+
+        public void OnEnemyAttacked(AbstractEnemy enemy, int damage)
+        {
+            TakeDamage(damage, enemy.transform.position);
+        }
+
+        public void TakeDamage(int damage, Vector2 hitFrom)
+        {
+            if (!ApplyDamage(damage)) return;
+
+            Vector2 dir = (Vector2)transform.position - hitFrom;
+            dir = dir.sqrMagnitude > 0.0001f ? dir.normalized : Vector2.up;
+            Vector2 to = (Vector2)transform.position + dir * _knockbackDistance;
+            if (_curRange != null) to = ClampInRect(GetWorldRect(_curRange), to);
+            moveCompo.Knockback(to, _knockbackDuration);
+
+            if (_hitFeedback != null) _hitFeedback.PlayAllFeedback(damage);
+        }
+
+        // 보호막 흡수 후 안정성 감소
+        private bool ApplyDamage(float damage)
+        {
+            if (IsDead || _stability.IsInvincible) return false;
+
+            int remain = Mathf.CeilToInt(_status.AbsorbDamage(damage));
+            return _stability.TakeDamage(remain);
+        }
+
+        private void HandleBurnTick(float damage)
+        {
+            if (ApplyDamage(damage) && _hitFeedback != null) _hitFeedback.PlayAllFeedback(damage);
+        }
+
+        private void HandleDead()
+        {
+            _status.Clear();
+            IsDashing = false;
+            moveCompo.StopKnockback();
+            if (_hitFeedback != null) _hitFeedback.StopAllFeedback();
+            if (_curWeapon != null) _curWeapon.gameObject.SetActive(false);
+            Defeated?.Invoke();
+        }
+
+        #endregion
+
         private void ChangeWeapon(int index)
         {
-            if (_curWeapon == _weaponCompo[index]) return;
+            if (index >= _weaponCompo.Count || _curWeapon == _weaponCompo[index]) return;
             
             _curWeapon.gameObject.SetActive(false);
             _curWeapon = _weaponCompo[index];
             _curWeapon.gameObject.SetActive(true);
         }
-
-        #region 공격 로직 
-
-        // 무기 분리 필요
-        private void TryAttackEnemy()
-        {
-            if (_curWeapon == null) return;
-            if (_curAttackCool < _attackCool) return;
-            
-            _curAttackCool = 0;
-            if (!CheckEnemy())
-            {
-                StartCoroutine(_curWeapon.AttackRoutine());
-            }
-        }
-
-        private bool CheckEnemy()
-        {
-            var enemies = Physics2D.OverlapCircleAll(transform.position, _canAttackRange, _whatIsEnemy);
-            Debug.Log(enemies);
-            if (enemies.Length > 0)
-            {
-                _curWeapon.AttackEnemy(enemies, _attackPower);
-                return true;
-            }
-            return false;
-        }
-
-        private void OnDrawGizmos()
-        {
-            Gizmos.color = Color.orangeRed;
-            Gizmos.DrawWireSphere(transform.position, _canAttackRange);
-        }
-
-        #endregion
     }
 }
