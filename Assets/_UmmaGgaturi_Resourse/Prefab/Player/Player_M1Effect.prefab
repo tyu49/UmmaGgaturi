@@ -9611,7 +9611,7 @@ ParticleSystem:
       serializedVersion: 2
       minMaxState: 0
       minColor: {r: 1, g: 1, b: 1, a: 1}
-      maxColor: {r: 1, g: 1, b: 1, a: 1}
+      maxColor: {r: 1, g: 1, b: 1, a: 0.48235294}
       maxGradient:
         serializedVersion: 2
         key0: {r: 1, g: 1, b: 1, a: 1}
@@ -10020,24 +10020,15 @@ ParticleSystem:
         - serializedVersion: 3
           time: 0
           value: 0.6576574
-          inSlope: 1.6611153
-          outSlope: 1.6611153
+          inSlope: 15.714332
+          outSlope: 15.714332
           tangentMode: 0
           weightedMode: 0
           inWeight: 0
-          outWeight: 1
+          outWeight: 0.28423235
         - serializedVersion: 3
-          time: 0.083894774
-          value: 0.8231672
-          inSlope: 3.2161324
-          outSlope: 3.2161324
-          tangentMode: 0
-          weightedMode: 0
-          inWeight: 0.33333334
-          outWeight: 0.33333334
-        - serializedVersion: 3
-          time: 0.37618244
-          value: 0.86486506
+          time: 0.12760872
+          value: 1
           inSlope: -0.11815241
           outSlope: -0.11815241
           tangentMode: 0
@@ -10046,7 +10037,7 @@ ParticleSystem:
           outWeight: 0.1914788
         - serializedVersion: 3
           time: 1
-          value: 0.4684677
+          value: 0.44047654
           inSlope: -1.2832206
           outSlope: -1.2832206
           tangentMode: 0
