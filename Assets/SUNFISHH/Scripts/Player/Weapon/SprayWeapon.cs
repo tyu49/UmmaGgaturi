@@ -10,6 +10,8 @@ namespace SUNFISHH.Scripts.Player.Weapon
         [SerializeField] private Image _attackVisual;
         [SerializeField] private float _attackVisualDur;
 
+        public override VaccineType Type => VaccineType.Scanner;
+
         private void OnEnable()
         {
             _attackVisual.enabled = false;
@@ -20,7 +22,7 @@ namespace SUNFISHH.Scripts.Player.Weapon
             foreach (var item in enemies)
             {
                 if (item.TryGetComponent(out AbstractEnemy enemy))
-                    enemy.TakeDamage(attackPower * _bonusAttackPower, transform.position);
+                    DealDamage(enemy, attackPower * _bonusAttackPower, transform.position, Type);
             }
         }
 

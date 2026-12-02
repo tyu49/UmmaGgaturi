@@ -9,15 +9,17 @@ namespace SUNFISHH.Scripts.Feedback
         private List<AbstractFeedback> _feedbackToPlay;
 
         public float LastDamage { get; private set; }
+        public bool IsCritical { get; private set; }
 
         private void Awake()
         {
             _feedbackToPlay = GetComponents<AbstractFeedback>().ToList();
         }
 
-        public void PlayAllFeedback(float damage)
+        public void PlayAllFeedback(float damage, bool isCritical = false)
         {
             LastDamage = damage;
+            IsCritical = isCritical;
             PlayAllFeedback();
         }
 

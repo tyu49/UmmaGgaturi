@@ -20,6 +20,11 @@ namespace SUNFISHH.Scripts
         
         public bool IsOpen => _isOpen;
         public bool IsMax => _isMaxClick;
+
+        // 전체화면 중인 창
+        private static AbstractWindow _maxWindow;
+        protected static bool IsBlockedBy(AbstractWindow self) =>
+            _maxWindow != null && _maxWindow != self && _maxWindow._isOpen && _maxWindow.gameObject.activeInHierarchy;
         // protected RectTransform WindowRect => _rectTransform;
         
         [Header("Drag Settings")]
@@ -128,7 +133,22 @@ namespace SUNFISHH.Scripts
                 _dragMovementModule.UseModule();
             }*/
             
+            if (_maxWindow == this) KeepFront();
             OnWindowUpdate();
+        }
+
+        // 다른 창이 위로 오면 다시 맨 앞으로
+        private void KeepFront()
+        {
+            Transform parent = transform.parent;
+            if (parent == null) return;
+
+            for (int i = transform.GetSiblingIndex() + 1; i < parent.childCount; ++i)
+            {
+                if (!parent.GetChild(i).TryGetComponent<AbstractWindow>(out _)) continue;
+                transform.SetAsLastSibling();
+                return;
+            }
         }
 
         private void CheckCanDrag(bool isClick)
@@ -177,6 +197,7 @@ namespace SUNFISHH.Scripts
 
         public virtual void RtnWindow()
         {
+            if (IsBlockedBy(this)) return;
             _isOpen = true;
             gameObject.SetActive(true);
             OnStateChanged?.Invoke();
@@ -189,6 +210,8 @@ namespace SUNFISHH.Scripts
         public virtual void MaxWindow()
         {
             _isMaxClick = !_isMaxClick;
+            if (_isMaxClick) _maxWindow = this;
+            else if (_maxWindow == this) _maxWindow = null;
             
             if (_isMaxClick)
             {
@@ -241,6 +264,7 @@ namespace SUNFISHH.Scripts
 
         public virtual void OpenWindow()
         {
+            if (IsBlockedBy(this)) return;
             if (_isOpen)
             {
                 // transform.SetAsLastSibling();
@@ -269,6 +293,12 @@ namespace SUNFISHH.Scripts
             if (!_isOpen) return;
             
             _isOpen = false;
+            if (_maxWindow == this)
+            {
+                _maxWindow = null;
+                _isMaxClick = false;
+                dragRange.gameObject.SetActive(true);
+            }
             Vector2 curSize = _rectTransform.sizeDelta;
             
             closeWin.settings.duration = duration;

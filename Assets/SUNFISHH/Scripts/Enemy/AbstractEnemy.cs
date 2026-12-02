@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using SUNFISHH.Scripts.Feedback;
 using SUNFISHH.Scripts.Player;
+using SUNFISHH.Scripts.Player.Weapon;
 using SUNFISHH.Scripts.Status;
 using UnityEngine;
 
@@ -40,6 +41,7 @@ namespace SUNFISHH.Scripts.Enemy
         public event Action<AbstractEnemy> ProliferateRequested; // 같은 종류 1마리 추가 요청
 
         private bool _proliferated;
+        private Transform _mainTarget; // 플레이어
 
         private Action<AbstractEnemy> _despawnHandler;
         private readonly HashSet<int> _animBoolParams = new();
@@ -74,6 +76,7 @@ namespace SUNFISHH.Scripts.Enemy
             }
 
             Range = range;
+            _mainTarget = target;
             TargetTrm = target;
             Hp = data.MaxHp;
             IsDead = false;
@@ -149,6 +152,7 @@ namespace SUNFISHH.Scripts.Enemy
 
             if (!IsDead && Status.IsStunned) return;
 
+            if (!IsDead) RefreshTarget();
             StateMachine.CurrentState.UpdateState();
             CheckProliferate();
             
@@ -275,16 +279,36 @@ namespace SUNFISHH.Scripts.Enemy
 
         #region 타겟
 
+        // 플레이어 감지 중이면 플레이어 우선, 아니면 감지된 분신 중 가장 가까운 대상
+        private void RefreshTarget()
+        {
+            TargetTrm = _mainTarget;
+            if (IsDetectable(_mainTarget)) return;
+
+            float best = float.MaxValue;
+            foreach (var clone in CloneUnit.Actives)
+            {
+                if (!clone.IsAlive || !IsDetectable(clone.transform)) continue;
+
+                float sqr = (clone.transform.position - transform.position).sqrMagnitude;
+                if (sqr >= best) continue;
+                best = sqr;
+                TargetTrm = clone.transform;
+            }
+        }
+
         public float DistanceToTarget()
         {
             return TargetTrm == null ? float.MaxValue : Vector2.Distance(transform.position, TargetTrm.position);
         }
 
-        public bool CanDetectTarget()
+        public bool CanDetectTarget() => IsDetectable(TargetTrm);
+
+        private bool IsDetectable(Transform target)
         {
-            return TargetTrm != null
-                   && IsInMyWindow(TargetTrm.position)
-                   && DistanceToTarget() <= data.DetectRange;
+            return target != null
+                   && IsInMyWindow(target.position)
+                   && Vector2.Distance(transform.position, target.position) <= data.DetectRange;
         }
 
         public bool ShouldLoseTarget()
@@ -307,12 +331,18 @@ namespace SUNFISHH.Scripts.Enemy
             if (TargetTrm == null || !IsInMyWindow(TargetTrm.position)) return false;
             if (DistanceToTarget() > range) return false;
 
+            if (TargetTrm.TryGetComponent(out CloneUnit clone))
+            {
+                clone.TakeDamage(data.AttackDamage);
+                return true;
+            }
+
             Attacked?.Invoke(this, data.AttackDamage);
             return true;
         }
 
         // 플레이어 공격 쪽에서 호출. interrupt=false면 피격 경직 없음 (화상)
-        public virtual void TakeDamage(float damage, Vector2 hitFrom, bool interrupt = true)
+        public virtual void TakeDamage(float damage, Vector2 hitFrom, bool interrupt = true, bool isCritical = false)
         {
             if (IsDead || StateMachine == null) return;
 
@@ -337,7 +367,7 @@ namespace SUNFISHH.Scripts.Enemy
                 StateMachine.ChangeState(EnemyStateType.Hit);
             }
 
-            if (hitFeedback != null) hitFeedback.PlayAllFeedback(damage);
+            if (hitFeedback != null) hitFeedback.PlayAllFeedback(damage, isCritical);
 
             Debug.Log($"{Data.EnemyName} HP -{damage}");
         }

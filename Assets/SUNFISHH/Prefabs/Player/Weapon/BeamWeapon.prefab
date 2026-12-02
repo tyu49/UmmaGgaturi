@@ -113,4 +113,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f874c39776ab4328a5ac65af8c622c7a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SUNFISHH.Scripts.Player.Weapon.BeamWeapon
-  _bonusAttackPower: 0
+  _bonusAttackPower: 1.5
+  _attackCool: 0.55

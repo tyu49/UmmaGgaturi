@@ -32,6 +32,11 @@ namespace SUNFISHH.Scripts.Player
             OnStabilityChanged?.Invoke(CurStability, _maxStability);
         }
 
+        public void SetInvincible(float duration)
+        {
+            _invincibleUntil = Mathf.Max(_invincibleUntil, Time.time + duration);
+        }
+
         public bool TakeDamage(int damage)
         {
             if (IsDead || IsInvincible || damage <= 0) return false;

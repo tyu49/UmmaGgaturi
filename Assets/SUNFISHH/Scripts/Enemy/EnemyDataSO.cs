@@ -1,3 +1,4 @@
+using SUNFISHH.Scripts.Player.Weapon;
 using UnityEngine;
 
 namespace SUNFISHH.Scripts.Enemy
@@ -15,6 +16,9 @@ namespace SUNFISHH.Scripts.Enemy
         [field: SerializeField] public float AttackRange { get; private set; } = 60f;
         [field: SerializeField] public float AttackCoolTime { get; private set; } = 1f;
         [field: SerializeField] public int AttackDamage { get; private set; } = 1;
+
+        [field: Header("Weakness")]
+        [field: SerializeField] public VaccineType Weakness { get; private set; } // 상성 백신 (2배 피해)
 
         [field: Header("Attack")]
         public bool UseAnimationEvents { get; private set; }

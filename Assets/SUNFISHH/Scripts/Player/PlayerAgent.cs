@@ -20,6 +20,7 @@ namespace SUNFISHH.Scripts.Player
         [Header("Change Range")]
         [SerializeField] private List<BoxCollider2D> _moveRange;
         private BoxCollider2D _curRange;
+        public BoxCollider2D CurRange => _curRange;
         [SerializeField] private LayerMask _windowLayer;
         [SerializeField] private float _rangeSearchDistance;
 
@@ -30,6 +31,16 @@ namespace SUNFISHH.Scripts.Player
         private readonly List<AbstractWeapon> _weaponCompo = new List<AbstractWeapon>();
         [SerializeField] private Transform _weaponParent;
         private readonly Key[] _weaponKeys = { Key.Digit1, Key.Digit2, Key.Digit3, Key.Digit4 };
+
+        [Header("Dash")]
+        [SerializeField] private float _dashDistance = 140f;
+        [SerializeField] private float _dashDuration = 0.16f;
+        [SerializeField] private float _dashCool = 1f;
+        [SerializeField] private float _dashStunRadius = 120f;
+        [SerializeField] private float _dashStunTime = 1f;
+        [SerializeField] private LayerMask _whatIsEnemy = 1 << 12;
+        private float _availableDashTime;
+        public bool IsDashing { get; private set; }
 
         [Header("Hit")]
         [SerializeField] private float _knockbackDistance = 40f;
@@ -88,8 +99,20 @@ namespace SUNFISHH.Scripts.Player
                 return;
             }
 
+            if (IsDashing)
+            {
+                UpdateDash();
+                return;
+            }
+
             Move();
             KeyBoardValue();
+
+            if (IsDashPressed())
+            {
+                TryDash();
+                return;
+            }
 
             for (int i = 0; i < _weaponKeys.Length; i++)
             {
@@ -100,12 +123,59 @@ namespace SUNFISHH.Scripts.Player
                     return;
                 }
             }
-            
-            if (Mouse.current.leftButton.isPressed && _curWeapon != null)
+
+            if (_curWeapon == null) return;
+
+            var mouse = Mouse.current;
+            if (mouse.leftButton.wasPressedThisFrame) _curWeapon.OnAttackPressed(_attackPower);
+            if (mouse.leftButton.isPressed) _curWeapon.TryAttack(_attackPower);
+            if (mouse.leftButton.wasReleasedThisFrame) _curWeapon.OnAttackReleased(_attackPower);
+        }
+
+        #region 대시
+
+        private bool IsDashPressed()
+        {
+            return Mouse.current.rightButton.wasPressedThisFrame
+                   || Keyboard.current.spaceKey.wasPressedThisFrame
+                   || Keyboard.current.shiftKey.wasPressedThisFrame;
+        }
+
+        private void TryDash()
+        {
+            if (Time.time < _availableDashTime || _curRange == null) return;
+            _availableDashTime = Time.time + _dashCool;
+
+            Vector2 pos = transform.position;
+            Vector2 dir = _curWeapon != null ? _curWeapon.AimDir : Vector2.right;
+            Vector2 to = ClampInRect(GetWorldRect(_curRange), pos + dir * _dashDistance);
+
+            IsDashing = true;
+            _stability.SetInvincible(_dashDuration);
+            moveCompo.Knockback(to, _dashDuration);
+        }
+
+        private void UpdateDash()
+        {
+            base.Move();
+            if (moveCompo.IsKnockback) return;
+
+            IsDashing = false;
+            StunAround();
+        }
+
+        // 대시 끝 지점 주변 적 기절
+        private void StunAround()
+        {
+            foreach (var col in Physics2D.OverlapCircleAll(transform.position, _dashStunRadius, _whatIsEnemy))
             {
-                _curWeapon.TryAttack(_attackPower);
+                if (!col.TryGetComponent(out AbstractEnemy enemy) || enemy.IsDead) continue;
+                if (!enemy.IsInMyWindow(transform.position)) continue;
+                enemy.Status.Apply(StatusType.Stun, _dashStunTime);
             }
         }
+
+        #endregion
         
 
         protected override void Move()
@@ -248,6 +318,7 @@ namespace SUNFISHH.Scripts.Player
         private void HandleDead()
         {
             _status.Clear();
+            IsDashing = false;
             moveCompo.StopKnockback();
             if (_hitFeedback != null) _hitFeedback.StopAllFeedback();
             if (_curWeapon != null) _curWeapon.gameObject.SetActive(false);
