@@ -12,12 +12,6 @@ namespace TYU.Script.Virtual_OS.GgaturiTok
         {
             _data = new MakeNewDownLoadPanel(prefab);
         }
-
-        public override void Resize()
-        {
-            
-        }
-
         public override void MakeNewEvent()
         {
             base.MakeNewEvent();
