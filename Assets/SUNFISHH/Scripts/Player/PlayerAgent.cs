@@ -93,6 +93,9 @@ namespace SUNFISHH.Scripts.Player
         {
             if (IsDead || Time.timeScale <= 0f) return;
 
+            var maxRange = AbstractWindow.MaxRange;
+            if (maxRange != null && _curRange != maxRange) ChangeRange(maxRange);
+
             if (_status.IsStunned)
             {
                 if (moveCompo.IsKnockback) base.Move();
@@ -231,7 +234,7 @@ namespace SUNFISHH.Scripts.Player
         // 현재 창 기준 dir 방향(±60도)에서 가장 가까운 창으로 이동
         private void TryChangeRange(Vector2 dir)
         {
-            if (_curRange == null) return;
+            if (_curRange == null || AbstractWindow.MaxRange != null) return;
 
             Vector2 origin = GetWorldRect(_curRange).center;
             BoxCollider2D next = null;
@@ -251,8 +254,11 @@ namespace SUNFISHH.Scripts.Player
                 }
             }
 
-            if (next == null) return;
+            if (next != null) ChangeRange(next);
+        }
 
+        private void ChangeRange(BoxCollider2D next)
+        {
             _curRange = next;
             moveCompo.StopKnockback();
             moveCompo.SetPosition(ClampInRect(GetWorldRect(next), transform.position));

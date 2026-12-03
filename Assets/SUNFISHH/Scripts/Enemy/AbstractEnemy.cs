@@ -48,12 +48,15 @@ namespace SUNFISHH.Scripts.Enemy
         private readonly List<BoxCollider2D> _otherRanges = new();
         private readonly List<AbstractWindow> _otherWindows = new();
         private int _cachedSiblingCount = -1;
+        private AbstractWindow _myWindow;
+        private Collider2D _collider;
 
         #region 초기화
 
         protected override void Awake()
         {
             base.Awake();
+            _collider = GetComponent<Collider2D>();
             if (hitFeedback == null) hitFeedback = GetComponentInChildren<FeedbackPlayer>();
             if (!TryGetComponent(out StatusEffectModule status)) status = gameObject.AddComponent<StatusEffectModule>();
             Status = status;
@@ -76,6 +79,7 @@ namespace SUNFISHH.Scripts.Enemy
             }
 
             Range = range;
+            _myWindow = range != null ? range.GetComponentInParent<AbstractWindow>(true) : null;
             _mainTarget = target;
             TargetTrm = target;
             Hp = data.MaxHp;
@@ -150,6 +154,9 @@ namespace SUNFISHH.Scripts.Enemy
             if (StateMachine == null) return;
             if (Range == null) return; // 창이 사라짐
 
+            // 전체화면 뒤의 적은 피격 불가
+            if (_collider != null) _collider.enabled = !AbstractWindow.IsBlockedBy(_myWindow);
+
             if (!IsDead && Status.IsStunned) return;
 
             if (!IsDead) RefreshTarget();
@@ -184,6 +191,7 @@ namespace SUNFISHH.Scripts.Enemy
         public bool IsInMyWindow(Vector2 point)
         {
             if (Range == null || !GetWorldRect(Range).Contains(point)) return false;
+            if (AbstractWindow.IsBlockedBy(_myWindow)) return false;
 
             Transform myWindow = WindowOf(Range);
             RefreshOtherRanges(myWindow);
