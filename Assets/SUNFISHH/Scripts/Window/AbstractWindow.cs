@@ -155,6 +155,8 @@ namespace SUNFISHH.Scripts
             OnWindowUpdate();
         }
 
+        public void BringToFront() => transform.SetAsLastSibling();
+
         // 이동범위를 창 전체로
         private void ExpandRange()
         {

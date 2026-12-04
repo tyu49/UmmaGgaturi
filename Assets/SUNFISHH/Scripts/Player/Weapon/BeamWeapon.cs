@@ -6,7 +6,6 @@ using UnityEngine.UI;
 
 namespace SUNFISHH.Scripts.Player.Weapon
 {
-    // 패치: 창 끝까지 일직선 관통 레이저
     public class BeamWeapon : AbstractWeapon
     {
         [SerializeField] private Image _beamVisual;

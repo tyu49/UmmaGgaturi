@@ -2,10 +2,9 @@ using UnityEngine;
 
 namespace SUNFISHH.Scripts.System
 {
-    // 루트 캔버스 밑 Poolobj/{이름} 정리용 부모
     public static class PoolContainer
     {
-        private const string ROOT_NAME = "Poolobj";
+        private const string ROOT_NAME = "PoolObj";
 
         public static Transform Get(Transform from, string poolName)
         {

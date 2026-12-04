@@ -14,13 +14,12 @@ namespace SUNFISHH.Scripts.Feedback
         [SerializeField] private float randomX = 20f;
 
         [Header("Critical")]
-        [SerializeField] private string critPrefix = "치명타! ";
+        [SerializeField] private string critPrefix = "치명타! !";
         [SerializeField] private Color critColor = new(0.98f, 0.8f, 0.08f, 1f);
         [SerializeField] private float critScale = 1.6f;
-
-        // 같은 프리팹을 쓰는 개체끼리 풀 공유
+        
         private static readonly Dictionary<TextMeshProUGUI, PoolManager<TextMeshProUGUI>> _pools = new();
-        private static Canvas _poolCanvas;
+        private static Transform _container;
 
         private PoolManager<TextMeshProUGUI> _pool;
         private Color _color;
@@ -38,7 +37,6 @@ namespace SUNFISHH.Scripts.Feedback
             var text = _pool.GetPoolItem();
             var pool = _pool;
             text.transform.SetAsLastSibling();
-            text.transform.parent.parent.SetAsLastSibling(); // Poolobj를 창들 위로
             bool crit = _feedbackPlayer.IsCritical;
             string damage = _feedbackPlayer.LastDamage.ToString("0.#");
             text.text = crit ? critPrefix + damage : damage;
@@ -66,14 +64,17 @@ namespace SUNFISHH.Scripts.Feedback
                 Debug.LogWarning($"[{name}] DamageTextFeedback: textPrefab이 비어있음");
                 return false;
             }
-
-            // 씬이 바뀌어 캔버스가 사라지면 풀 초기화
-            if (_poolCanvas == null)
+            
+            // 컨테이너가 사라지면 풀 새로 만들기
+            if (_container == null)
             {
                 _pools.Clear();
                 var canvas = GetComponentInParent<Canvas>();
                 if (canvas == null) return false;
-                _poolCanvas = canvas.rootCanvas;
+                _container = PoolContainer.Get(canvas.transform, "DamageText");
+                if (!_container.TryGetComponent(out Canvas sorting)) sorting = _container.gameObject.AddComponent<Canvas>();
+                sorting.overrideSorting = true;
+                sorting.sortingOrder = 100;
             }
 
             if (_pool != null && _pools.ContainsValue(_pool)) return true;
@@ -81,7 +82,7 @@ namespace SUNFISHH.Scripts.Feedback
             if (!_pools.TryGetValue(textPrefab, out _pool))
             {
                 _pool = new PoolManager<TextMeshProUGUI>();
-                _pool.SetPool(textPrefab, 2, PoolContainer.Get(_poolCanvas.transform, "DamageText"));
+                _pool.SetPool(textPrefab, 2, _container);
                 _pools.Add(textPrefab, _pool);
             }
 
