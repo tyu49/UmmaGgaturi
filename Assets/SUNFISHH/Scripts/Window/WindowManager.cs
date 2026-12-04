@@ -16,6 +16,7 @@ public class WindowManager : MonoSingleton<WindowManager>
         if (!MakeSingleton()) return;
         EventBus<MakeNewDownLoadPanel>.Subscribe(MakeNewWindow);
         EventBus<MakeNewErrorMessage>.Subscribe(MakeNewErrorMessage);
+        EventBus<MakeNewWindow>.Subscribe(MakeNewNormalWindow);
     }
 
     protected override void OnDestroy()
@@ -23,6 +24,7 @@ public class WindowManager : MonoSingleton<WindowManager>
         base.OnDestroy();
         EventBus<MakeNewDownLoadPanel>.Unsubscribe(MakeNewWindow);
         EventBus<MakeNewErrorMessage>.Unsubscribe(MakeNewErrorMessage);
+        EventBus<MakeNewWindow>.Unsubscribe(MakeNewNormalWindow);
     }
 
     private void MakeNewWindow(MakeNewDownLoadPanel data)
@@ -47,6 +49,12 @@ public class WindowManager : MonoSingleton<WindowManager>
     {
 
     }
+
+    private void MakeNewNormalWindow(MakeNewWindow data)
+    {
+        var window = Instantiate(data.Data, windowParent);
+        window.OpenCheck(true);
+    }
 }
 
 
@@ -54,4 +62,13 @@ public class WindowManager : MonoSingleton<WindowManager>
 public class MakeNewErrorMessage
 {
     
+}
+
+public class MakeNewWindow
+{
+    public MakeNewWindow(AbstractWindow window)
+    {
+        Data = window;
+    }
+    public AbstractWindow Data { get; private set; }
 }

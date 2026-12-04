@@ -17,14 +17,6 @@ namespace TYU.Script.Virtual_OS.GgaturiTok
             Controller = controller;
             text.SetText(data.Text);
         }
-        public virtual void Resize()
-        {
-            text.ForceMeshUpdate();
-            Vector2 textSize = text.GetRenderedValues();
-            textSize.y -= text.rectTransform.anchoredPosition.y;
-            myTrm.sizeDelta = new Vector2(myTrm.sizeDelta.x, textSize.y);
-        }
-
         public virtual void MakeNewEvent()
         {
             if(!MyData.IsEndMessage)
