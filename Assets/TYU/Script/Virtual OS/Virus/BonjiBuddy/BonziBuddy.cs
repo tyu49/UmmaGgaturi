@@ -1,5 +1,7 @@
 ﻿using System.Collections.Generic;
 using PrimeTween;
+using SUNFISHH.Scripts;
+using TYU.Script.Virtual_OS.GgaturiTok;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -18,6 +20,8 @@ namespace TYU.Script.Virtual_OS.Virus.BonjiBuddy
             tweenAnimation.animation.Trigger();
             txt.ChangeState(data);
             img.sprite = data.Image;
+            if(data.MakeNewWindow)
+                EventBus<MakeNewWindow>.Publish(new MakeNewWindow(data.Window));
         }
     }
 
@@ -29,5 +33,7 @@ namespace TYU.Script.Virtual_OS.Virus.BonjiBuddy
         [field: SerializeField, TextArea(2, 30)] public string Text { get; private set; }
         [field: SerializeField] public bool Auto { get; private set; }
         [field: SerializeField] public float Delay { get; private set; }
+        [field:SerializeField] public bool MakeNewWindow { get; private set; }
+        [field: SerializeField] public AbstractWindow Window { get; private set; }
     }
 }

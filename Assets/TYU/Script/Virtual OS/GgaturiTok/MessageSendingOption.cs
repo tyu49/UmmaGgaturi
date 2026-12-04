@@ -8,34 +8,30 @@ namespace TYU.Script.Virtual_OS.GgaturiTok
     public class MessageSendingOption : MonoBehaviour
     {
         [SerializeField] private TextMeshProUGUI text;
-        private RectTransform _myTrm;
         private MessageSO _myData;
-
-        private void Awake()
-        {
-            _myTrm = transform as RectTransform;
-        }
-
+        private bool _canUse;
         public void Initialize(MessageSO data)
         {
+            _canUse = true;
             _myData = data;
             text.text = _myData.Text;
-            Resize();
+            EventBus<MessageChoosesData>.Subscribe(Choosed);
         }
-
-        public void Resize()
-        {
-            text.ForceMeshUpdate();
-            Vector2 textSize = text.GetRenderedValues();
-            _myTrm.sizeDelta = new Vector2(_myTrm.sizeDelta.x, textSize.y);
-        }
-    
         public void Choose()
         {
+            if (!_canUse) return;
             EventBus<MessageChoosesData>.Publish(new MessageChoosesData()
             {
                 data = _myData
-            }); 
+            });
+            EventBus<MessageChoosesData>.Publish(new MessageChoosesData());
+        }
+
+        private void Choosed(MessageChoosesData data)
+        {
+            EventBus<MessageChoosesData>.Unsubscribe(Choosed);
+            text.SetText(string.Empty);
+            _canUse = false;
         }
     }
 }
