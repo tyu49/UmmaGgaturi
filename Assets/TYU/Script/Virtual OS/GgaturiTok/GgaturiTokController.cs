@@ -33,7 +33,7 @@ public class GgaturiTokController : AbstractWindow
 
     private void Start()
     {
-        PushNewMessage(firstMessage);
+        // PushNewMessage(firstMessage);
         EventBus<MessageChoosesData>.Subscribe(GetSenderMessage);
     }
     public void PushNewMessage(MessageSO data)
