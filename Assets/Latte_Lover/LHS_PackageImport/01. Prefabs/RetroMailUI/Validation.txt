@@ -1,0 +1,12 @@
+Existing scene font: Assets/TextMesh Pro/08.fonts/MaruMinyaHangul 1 SDF.asset
+Existing sprite sources: UI1.png and CheckMarkTintable.png
+PASS 01_Mail_Inbox: 14 original-font text objects; 7 connected buttons.
+PASS 02_Mail_Read: 22 original-font text objects; 8 connected buttons.
+PASS 03_Download_Confirm: 16 original-font text objects; 4 connected buttons.
+PASS 04_Download_Progress: 8 original-font text objects; 3 connected buttons.
+PASS 05_Download_Complete: 13 original-font text objects; 4 connected buttons.
+PASS 06_Viewer_Installer: 13 original-font text objects; 4 connected buttons.
+PASS demo transitions: inbox/read/confirm/progress/cancel/complete/installer/back/close/reopen/minimize; optional toggle.
+PASS: 6 editable UGUI windows + 1 demo Canvas prefab.
+PASS: button callbacks, progress clamping, required toggle and original-font references.
+Current open scene was not saved or replaced.

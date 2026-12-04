@@ -6,7 +6,6 @@ using UnityEngine.UI;
 
 namespace SUNFISHH.Scripts.Player.Weapon
 {
-    // 방화벽: 드래그로 벽 생성. 짧게 클릭하면 조준 방향에 수직인 벽
     public class FirewallWeapon : AbstractWeapon
     {
         [SerializeField] private FirewallWall _wallPrefab;

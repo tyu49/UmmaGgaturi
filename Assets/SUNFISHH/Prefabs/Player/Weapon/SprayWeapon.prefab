@@ -114,5 +114,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SUNFISHH.Scripts.Player.Weapon.SprayWeapon
   _bonusAttackPower: 1
+  _changeColor: {r: 0, g: 0.94, b: 1, a: 1}
   _attackVisual: {fileID: 8086137699962442257}
   _attackVisualDur: 0.15
+  _effectPrefab: {fileID: 7134821319945514022, guid: 984a254d6c34ac541aded49fb835e2b0, type: 3}
+  _effectShader: {fileID: 4800000, guid: 1fa19d3f8dcc440418717721639e2154, type: 3}
+  _effectSize: 280
+  _effectViewSize: 8

@@ -1,0 +1,21 @@
+PASS Panel_Calculator: 33 buttons, original font, typed names.
+PASS Panel_Paint: 41 buttons, original font, typed names.
+PASS Panel_Minesweeper: 87 buttons, original font, typed names.
+PASS popup animation: hidden / stepped expansion / open final state.
+PASS Panel_SystemError: 2 buttons, original font, typed names.
+PASS popup animation: hidden / stepped expansion / open final state.
+PASS Panel_Warning_ResetSecurity: 1 buttons, original font, typed names.
+PASS popup animation: hidden / stepped expansion / open final state.
+PASS Panel_Warning_RestoreSecurity: 1 buttons, original font, typed names.
+PASS popup animation: hidden / stepped expansion / open final state.
+PASS Panel_Warning_CheckThreats: 1 buttons, original font, typed names.
+PASS: animated copies of all three existing reset warnings; original prefabs unchanged.
+PASS physics tick: warning exclusion, active tick, duplicate-collider deduplication, exit/re-entry, fade exclusion.
+PASS infection: 1s warning / active trigger / fading without damage / completion.
+PASS Canvas infection: UI image/material, non-blocking input, visible UGUI render, random circles contained in floor.
+PASS GPU pixels: white → black and red → cyan, including UGUI content; partial inversion verified.
+PASS inversion: smooth in/hold/out, replay continuity, early stop, zero durations, non-blocking overlay.
+PASS: UI showcase and independent effects preview scenes created.
+PASS: original scene was not saved or replaced.
+PASS: all new UI GameObjects use element-type prefixes.
+PASS: applications have no functional scripts or button callbacks.

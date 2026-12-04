@@ -11,8 +11,11 @@ namespace SUNFISHH.Scripts.Feedback
         [SerializeField] private Material blinkMaterial;
         [SerializeField] private float blinkDuration = 0.08f;
         [SerializeField, Range(0f, 1f)] private float blinkValue = 1f;
+        [SerializeField] private float colorBlinkDuration = 0.3f;
 
         private readonly int BLINK_HASH = Shader.PropertyToID("_BlinkValue");
+        private readonly int COLOR_HASH = Shader.PropertyToID("_BlinkColor");
+        private Color _hitColor;
         private Material _material;
         private WaitForSecondsRealtime _waitForSeconds;
         private Coroutine _blinkCoroutine;
@@ -29,6 +32,7 @@ namespace SUNFISHH.Scripts.Feedback
             }
             
             _material = new Material(blinkMaterial);
+            _hitColor = _material.GetColor(COLOR_HASH);
             targetImage.material = _material;
             SetBlink(0f);
         }
@@ -43,6 +47,24 @@ namespace SUNFISHH.Scripts.Feedback
             if (_material == null || !isActiveAndEnabled) return;
             FinishFeedback();
             _blinkCoroutine = StartCoroutine(BlinkCoroutine());
+        }
+
+        public void Blink(Color color)
+        {
+            if (_material == null || !isActiveAndEnabled) return;
+            FinishFeedback();
+            _material.SetColor(COLOR_HASH, color);
+            _blinkCoroutine = StartCoroutine(ColorBlinkCoroutine());
+        }
+
+        private IEnumerator ColorBlinkCoroutine()
+        {
+            for (float t = 0f; t < colorBlinkDuration; t += Time.unscaledDeltaTime)
+            {
+                SetBlink(blinkValue * (1f - t / colorBlinkDuration));
+                yield return null;
+            }
+            FinishFeedback();
         }
 
         private IEnumerator BlinkCoroutine()
@@ -60,6 +82,7 @@ namespace SUNFISHH.Scripts.Feedback
                 StopCoroutine(_blinkCoroutine);
                 _blinkCoroutine = null;
             }
+            if (_material != null) _material.SetColor(COLOR_HASH, _hitColor);
             SetBlink(0f);
         }
 
