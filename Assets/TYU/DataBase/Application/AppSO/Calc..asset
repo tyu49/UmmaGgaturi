@@ -10,9 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6bcc0013b17d44e4841920d0fa08e205, type: 3}
-  m_Name: TestData 2
+  m_Name: Calc.
   m_EditorClassIdentifier: Assembly-CSharp::TYU.Script.Virtual_OS.Application.ApplicationSO
-  <Icon>k__BackingField: {fileID: 21300000, guid: f6ccef7f725d215489dd52b49a95cf4a, type: 3}
-  <Name>k__BackingField: Blue dye
-  <Window>k__BackingField: {fileID: 8527634332758233287, guid: 16ccf36a39d5cc7479b76600f63129b6, type: 3}
+  <Icon>k__BackingField: {fileID: 21300000, guid: cc20e47f86a11524ab7caf68a8d8d460, type: 3}
+  <Name>k__BackingField: "\uACC4\uC0B0\uAE30"
+  <Window>k__BackingField: {fileID: 8898495763308406238, guid: 239c34a709ab7ce45862632cf90a1c10, type: 3}
   <LockInTaskBar>k__BackingField: 0

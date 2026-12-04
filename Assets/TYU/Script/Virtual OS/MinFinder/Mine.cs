@@ -1,4 +1,3 @@
-﻿using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -11,85 +10,117 @@ namespace TYU.Script.Virtual_OS.MinFinder
         [SerializeField] private TextMeshProUGUI text;
         [SerializeField] private Image flag;
         [SerializeField] private Image bomb;
-        private bool _isFlagSet = false;
-        private bool _isClicked = false;
-        private bool _boomed = false;
+        [SerializeField] private GameObject revealedBackground;
+
+        private MineFinder _board;
+        private int _index;
+        private bool _boomed;
+
         public bool IsBomb { get; private set; }
-        public void OnPointerClick(PointerEventData eventData)
+        internal bool IsFlagged { get; private set; }
+        internal bool IsRevealed { get; private set; }
+
+        internal void BindToBoard(MineFinder board, int index)
         {
-            Debug.Log("OnPointerClick");
-            switch (eventData.button)
-            {
-                case PointerEventData.InputButton.Left :
-                    ClickAction();
-                    break;
-                case PointerEventData.InputButton.Right:
-                    ChangeFlag();
-                    break;
-            }
+            _board = board;
+            _index = index;
         }
 
-        public void Initialize(bool isBoom)
+        public void OnPointerClick(PointerEventData eventData)
+        {
+            if (_board != null)
+            {
+                if (eventData.button == PointerEventData.InputButton.Left)
+                    _board.Reveal(_index);
+                else if (eventData.button == PointerEventData.InputButton.Right)
+                    _board.ToggleFlag(_index);
+                return;
+            }
+
+            if (eventData.button == PointerEventData.InputButton.Left)
+                ClickLegacyCell();
+            else if (eventData.button == PointerEventData.InputButton.Right && !IsRevealed)
+                SetFlag(!IsFlagged);
+        }
+
+        public void Initialize(bool isBomb)
         {
             EventBus<Boom>.Unsubscribe(Boom);
-            IsBomb =  isBoom;
-            _isFlagSet = false;
-            _isClicked = false;
-            flag.gameObject.SetActive(_isFlagSet);
+            IsBomb = isBomb;
+            IsRevealed = false;
+            _boomed = false;
+            SetFlag(false);
             bomb.gameObject.SetActive(false);
+            if (_board != null)
+            {
+                revealedBackground.SetActive(false);
+                text.gameObject.SetActive(false);
+                return;
+            }
+
             EventBus<Boom>.Subscribe(Boom);
         }
 
-        private void ChangeFlag()
+        internal void SetFlag(bool value)
         {
-            if (_isClicked) return;
-            _isFlagSet = !_isFlagSet;
-            flag.gameObject.SetActive(_isFlagSet);
+            IsFlagged = value;
+            flag.gameObject.SetActive(value);
         }
 
-        private void ClickAction()
+        internal void Reveal(int adjacentMines)
         {
-            if (_isClicked) return;
-            if (_isFlagSet) return;
-            if (_boomed) return;
-            _isClicked = true;
-            if(IsBomb)
+            IsRevealed = true;
+            revealedBackground.SetActive(true);
+            flag.gameObject.SetActive(false);
+            bomb.gameObject.SetActive(IsBomb);
+            bool hasNumber = !IsBomb && adjacentMines > 0;
+            text.gameObject.SetActive(hasNumber);
+            if (hasNumber)
+                text.SetText("{0}", adjacentMines);
+        }
+
+        private void ClickLegacyCell()
+        {
+            if (IsRevealed || IsFlagged || _boomed)
+                return;
+
+            IsRevealed = true;
+            if (IsBomb)
             {
                 EventBus<Boom>.Publish(new Boom());
                 bomb.gameObject.SetActive(true);
                 return;
             }
-            var list = Physics2D.OverlapCircleAll(transform.position, 0.5f);
-            int cnt = 0;
-            foreach (var data in list)
-            {
-                if (!data.TryGetComponent(out Mine mine)) continue;
-                if (mine.IsBomb)
-                {
-                    cnt++;
-                }
-            }
-            text.text = cnt.ToString();
+
+            int nearby = 0;
+            foreach (var hit in Physics2D.OverlapCircleAll(transform.position, 0.5f))
+                if (hit.TryGetComponent(out Mine mine) && mine.IsBomb)
+                    nearby++;
+
+            text.text = nearby.ToString();
         }
 
         private void OnDrawGizmos()
         {
+            if (_board != null)
+                return;
+
             Gizmos.color = Color.red;
             Gizmos.DrawWireSphere(transform.position, 0.5f);
         }
 
+        private void OnDestroy() => EventBus<Boom>.Unsubscribe(Boom);
+
         private void Boom(Boom eventData)
         {
             _boomed = true;
-            if(IsBomb)
+            if (IsBomb)
                 bomb.gameObject.SetActive(true);
             EventBus<Boom>.Unsubscribe(Boom);
         }
-        
     }
 
     public class Boom
     {
-        
     }
 }
