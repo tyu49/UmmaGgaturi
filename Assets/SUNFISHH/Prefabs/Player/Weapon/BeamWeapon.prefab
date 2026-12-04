@@ -114,4 +114,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SUNFISHH.Scripts.Player.Weapon.BeamWeapon
   _bonusAttackPower: 1.5
+  _changeColor: {r: 0, g: 1, b: 0.4, a: 1}
   _attackCool: 0.55

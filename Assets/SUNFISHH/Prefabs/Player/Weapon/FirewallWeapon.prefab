@@ -114,4 +114,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SUNFISHH.Scripts.Player.Weapon.FirewallWeapon
   _bonusAttackPower: 0.4
+  _changeColor: {r: 1, g: 0.4, b: 0, a: 1}
   _wallPrefab: {fileID: 1300000000000000005, guid: 7c3e2f108d4f4e8a1b3c4d5e6f708293, type: 3}

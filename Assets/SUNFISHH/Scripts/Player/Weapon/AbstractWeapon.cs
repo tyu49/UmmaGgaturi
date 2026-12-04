@@ -14,6 +14,8 @@ namespace SUNFISHH.Scripts.Player.Weapon
         [SerializeField] protected LayerMask _whatIsEnemy = 1 << 12;
         [SerializeField] protected float _attackRange = 70f;
         [SerializeField] protected float _attackCool = 0.3f;
+        [SerializeField] private Color _changeColor = Color.white;
+        public Color ChangeColor => _changeColor;
         private float _availableAttackTime;
 
         protected PlayerAgent _owner;
