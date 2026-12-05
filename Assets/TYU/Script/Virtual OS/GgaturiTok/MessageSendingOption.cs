@@ -1,5 +1,6 @@
 ﻿using System;
 using TMPro;
+using TYU.Script._LumenLib.CoreSystem.EventChannelSystem.Runtime;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
@@ -8,6 +9,7 @@ namespace TYU.Script.Virtual_OS.GgaturiTok
     public class MessageSendingOption : MonoBehaviour
     {
         [SerializeField] private TextMeshProUGUI text;
+        [SerializeField ]private EventChannelSO eventChannel;
         private MessageSO _myData;
         private bool _canUse;
         public void Initialize(MessageSO data)
@@ -15,20 +17,17 @@ namespace TYU.Script.Virtual_OS.GgaturiTok
             _canUse = true;
             _myData = data;
             text.text = _myData.Text;
-            EventBus<MessageChoosesData>.Subscribe(Choosed);
+            eventChannel.AddListener<MessageChoosesData>(Choosed);
         }
         public void Choose()
         {
             if (!_canUse) return;
-            EventBus<MessageChoosesData>.Publish(new MessageChoosesData()
-            {
-                data = _myData
-            });
+            eventChannel.RaiseEvent(new MessageChoosesData(_myData));
         }
 
         private void Choosed(MessageChoosesData data)
         {
-            EventBus<MessageChoosesData>.Unsubscribe(Choosed);
+            eventChannel.RemoveListener<MessageChoosesData>(Choosed);
             text.SetText(string.Empty);
             _canUse = false;
         }

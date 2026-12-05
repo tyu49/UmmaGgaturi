@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using SUNFISHH.Scripts;
 using TYU.Script;
+using TYU.Script._LumenLib.CoreSystem.EventChannelSystem.Runtime;
 using TYU.Script.Virtual_OS.GgaturiTok;
 using TYU.Script.Virtual_OS.Virus;
 using UnityEngine;
@@ -13,34 +14,28 @@ public class GgaturiTokController : AbstractWindow
     [SerializeField] private Transform areaTrm;
     [SerializeField] private MessageSender sender;
     [SerializeField] private MessageSO firstMessage;
-    
+    [SerializeField ]private EventChannelSO eventChannel;
+    [SerializeField] private bool isMain;
     private List<TokMessage> _messagesList = new();
     private float _defaultHeight;
     private RectTransform _areaRtTrm;
-    
-    private void Awake()
-    {
-        base.Awake();
-        _areaRtTrm = areaTrm as RectTransform;
-        _defaultHeight = _areaRtTrm.sizeDelta.y;
-    }
+    protected override bool CanDrag => isMain;
 
     protected override void Setting()
     {
         base.Setting();
-        PushNewMessage(firstMessage);
     }
 
     private void OnDestroy()
     {
-        EventBus<MessageChoosesData>.Unsubscribe(GetSenderMessage);
+        eventChannel.RemoveListener<MessageChoosesData>(GetSenderMessage);
         
     }
 
     private void Start()
     {
-        // PushNewMessage(firstMessage);
-        EventBus<MessageChoosesData>.Subscribe(GetSenderMessage);
+        PushNewMessage(firstMessage);
+        eventChannel.AddListener<MessageChoosesData>(GetSenderMessage);
     }
     public void PushNewMessage(MessageSO data)
     {
@@ -57,5 +52,5 @@ public class GgaturiTokController : AbstractWindow
             nwMsg.MakeNewEvent();
         }
     }
-    private void GetSenderMessage(MessageChoosesData data) => PushNewMessage(data.data);
+    private void GetSenderMessage(MessageChoosesData data) => PushNewMessage(data.Data);
 }

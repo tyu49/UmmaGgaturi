@@ -14,7 +14,6 @@ namespace TYU.Script.Virtual_OS.Mail
 
         public void TryShow()
         {
-            Debug.Log(3);
             OnPageClicked?.Invoke(this);
         }
 
