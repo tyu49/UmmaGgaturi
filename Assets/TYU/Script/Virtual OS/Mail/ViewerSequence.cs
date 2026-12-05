@@ -1,3 +1,4 @@
+using System;
 using SUNFISHH.Scripts;
 using TMPro;
 using UnityEngine;
@@ -6,8 +7,11 @@ using UnityEngine.UI;
 
 namespace TYU.Script.Virtual_OS.Mail
 {
-    
-    
+
+    public class BonziSeq
+    {
+        
+    }
     public sealed class ViewerSequence : MonoBehaviour
     {
         private const float DownloadSeconds = 6f;
@@ -29,7 +33,18 @@ namespace TYU.Script.Virtual_OS.Mail
 
         private void OnDisable() => StopSequence();
 
-        public void OpenSequence()
+        private void OnDestroy()
+        {
+            
+            EventBus<BonziSeq>.Unsubscribe(OpenSequence);
+        }
+
+        private void Awake()
+        {
+            EventBus<BonziSeq>.Subscribe(OpenSequence);
+        }
+
+        public void OpenSequence(BonziSeq dd)
         {
             if (IsInstalled || !UnityEngine.Application.isPlaying || !isActiveAndEnabled)
                 return;

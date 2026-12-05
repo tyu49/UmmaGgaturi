@@ -932,6 +932,7 @@ MonoBehaviour:
   text: {fileID: 7525278718336654959}
   flag: {fileID: 4910498760590816939}
   bomb: {fileID: 6583703557835203327}
+  revealedBackground: {fileID: 0}
 --- !u!61 &397813932103045868
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1036,6 +1037,7 @@ MonoBehaviour:
   text: {fileID: 2791068203500675507}
   flag: {fileID: 6091324254059111828}
   bomb: {fileID: 2066962315648518382}
+  revealedBackground: {fileID: 0}
 --- !u!61 &6884648480101817109
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1140,6 +1142,7 @@ MonoBehaviour:
   text: {fileID: 2530612708758925853}
   flag: {fileID: 1052372681795125704}
   bomb: {fileID: 1209603839113992796}
+  revealedBackground: {fileID: 0}
 --- !u!61 &9164357961797704757
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1531,6 +1534,7 @@ MonoBehaviour:
   text: {fileID: 8607805032630038986}
   flag: {fileID: 2714505421430871386}
   bomb: {fileID: 1905273333734545689}
+  revealedBackground: {fileID: 0}
 --- !u!61 &2192228028214543320
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -2235,6 +2239,7 @@ MonoBehaviour:
   text: {fileID: 160508013809462256}
   flag: {fileID: 6699666948790900646}
   bomb: {fileID: 9072926476945180565}
+  revealedBackground: {fileID: 0}
 --- !u!61 &8338635759549269240
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -2551,6 +2556,7 @@ MonoBehaviour:
   text: {fileID: 3694910175804820348}
   flag: {fileID: 4756840316570496555}
   bomb: {fileID: 6308374331126583294}
+  revealedBackground: {fileID: 0}
 --- !u!61 &1303327020907171165
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -3330,6 +3336,7 @@ MonoBehaviour:
   text: {fileID: 2483293654622690325}
   flag: {fileID: 137785672362974743}
   bomb: {fileID: 2323890230335416470}
+  revealedBackground: {fileID: 0}
 --- !u!61 &694829881657458398
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -4259,6 +4266,7 @@ MonoBehaviour:
   text: {fileID: 2416406562336042138}
   flag: {fileID: 2388664871533879097}
   bomb: {fileID: 7015192526744339855}
+  revealedBackground: {fileID: 0}
 --- !u!61 &4671726336577375617
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -4888,6 +4896,7 @@ MonoBehaviour:
   text: {fileID: 6779988339265592255}
   flag: {fileID: 3306738241676625597}
   bomb: {fileID: 1772154302049050073}
+  revealedBackground: {fileID: 0}
 --- !u!61 &7707737857653349212
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -5367,6 +5376,7 @@ MonoBehaviour:
   text: {fileID: 4763480433275380037}
   flag: {fileID: 1528024322206129834}
   bomb: {fileID: 9212132241026260170}
+  revealedBackground: {fileID: 0}
 --- !u!61 &6381569243724876724
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -6270,6 +6280,7 @@ MonoBehaviour:
   text: {fileID: 1547242737056584209}
   flag: {fileID: 1161886459851512037}
   bomb: {fileID: 688109527647513168}
+  revealedBackground: {fileID: 0}
 --- !u!61 &5227703777197969981
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -7023,6 +7034,7 @@ MonoBehaviour:
   text: {fileID: 2787974058315210141}
   flag: {fileID: 8742682904437033298}
   bomb: {fileID: 3477246009182763911}
+  revealedBackground: {fileID: 0}
 --- !u!61 &3686302832401098317
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -7652,6 +7664,7 @@ MonoBehaviour:
   text: {fileID: 1588919392189370365}
   flag: {fileID: 5819499054129553622}
   bomb: {fileID: 5342676490573186300}
+  revealedBackground: {fileID: 0}
 --- !u!61 &5434259586223511123
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -7981,6 +7994,7 @@ MonoBehaviour:
   text: {fileID: 5200772712845175211}
   flag: {fileID: 6488271240516537447}
   bomb: {fileID: 2250224875692336830}
+  revealedBackground: {fileID: 0}
 --- !u!61 &7603858830752346387
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -8160,6 +8174,7 @@ MonoBehaviour:
   text: {fileID: 558955600179564523}
   flag: {fileID: 422534199742546069}
   bomb: {fileID: 2261771106715957799}
+  revealedBackground: {fileID: 0}
 --- !u!61 &5786864759974973634
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -8339,6 +8354,7 @@ MonoBehaviour:
   text: {fileID: 2942741597740855943}
   flag: {fileID: 7229929712635543197}
   bomb: {fileID: 6590018931145489423}
+  revealedBackground: {fileID: 0}
 --- !u!61 &2522210667420397492
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -9167,6 +9183,7 @@ MonoBehaviour:
   text: {fileID: 1503677046845775425}
   flag: {fileID: 2217398018816403541}
   bomb: {fileID: 4369702521249304493}
+  revealedBackground: {fileID: 0}
 --- !u!61 &2991895375493040041
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -9271,6 +9288,7 @@ MonoBehaviour:
   text: {fileID: 7756565130388189284}
   flag: {fileID: 901259295173899988}
   bomb: {fileID: 1935365773840977426}
+  revealedBackground: {fileID: 0}
 --- !u!61 &7170788137828739246
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -10373,6 +10391,7 @@ MonoBehaviour:
   text: {fileID: 3459423441684548709}
   flag: {fileID: 4263707226262299278}
   bomb: {fileID: 2971541339657559046}
+  revealedBackground: {fileID: 0}
 --- !u!61 &2621246282512529833
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -10914,6 +10933,7 @@ MonoBehaviour:
   text: {fileID: 2312413227141582113}
   flag: {fileID: 8337171720819169287}
   bomb: {fileID: 272324486551667690}
+  revealedBackground: {fileID: 0}
 --- !u!61 &1888950997113207333
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -11393,6 +11413,7 @@ MonoBehaviour:
   text: {fileID: 4585014083674971811}
   flag: {fileID: 2036050678047938665}
   bomb: {fileID: 4815550887457657993}
+  revealedBackground: {fileID: 0}
 --- !u!61 &7113030218520649766
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -11497,6 +11518,7 @@ MonoBehaviour:
   text: {fileID: 1688247326231873326}
   flag: {fileID: 3951328327141845174}
   bomb: {fileID: 3299201488960682050}
+  revealedBackground: {fileID: 0}
 --- !u!61 &345668080937443492
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -11601,6 +11623,7 @@ MonoBehaviour:
   text: {fileID: 4241496571490805135}
   flag: {fileID: 6115054775712410211}
   bomb: {fileID: 7681321574858766163}
+  revealedBackground: {fileID: 0}
 --- !u!61 &5593298313825386337
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -12142,6 +12165,7 @@ MonoBehaviour:
   text: {fileID: 6321737564810045673}
   flag: {fileID: 8352203309267803662}
   bomb: {fileID: 9093405892040754571}
+  revealedBackground: {fileID: 0}
 --- !u!61 &8122436208425928699
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -12608,6 +12632,7 @@ MonoBehaviour:
   text: {fileID: 2943589446838027927}
   flag: {fileID: 5007199641922379051}
   bomb: {fileID: 3702138094019056927}
+  revealedBackground: {fileID: 0}
 --- !u!61 &6184026030055879900
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -13162,6 +13187,7 @@ MonoBehaviour:
   text: {fileID: 7319809596781512711}
   flag: {fileID: 316316270546670496}
   bomb: {fileID: 7171283374801408737}
+  revealedBackground: {fileID: 0}
 --- !u!61 &2980355565237775556
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -15376,6 +15402,7 @@ MonoBehaviour:
   text: {fileID: 7683454468725133067}
   flag: {fileID: 604287426008288209}
   bomb: {fileID: 4543316582126111898}
+  revealedBackground: {fileID: 0}
 --- !u!61 &6492847754668263721
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -15917,6 +15944,7 @@ MonoBehaviour:
   text: {fileID: 3293351825481988047}
   flag: {fileID: 6772656691647532165}
   bomb: {fileID: 5423715577634532590}
+  revealedBackground: {fileID: 0}
 --- !u!61 &7356860894921304068
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -16895,6 +16923,7 @@ MonoBehaviour:
   text: {fileID: 7581297467650032173}
   flag: {fileID: 6588976486532005574}
   bomb: {fileID: 2138334732193402997}
+  revealedBackground: {fileID: 0}
 --- !u!61 &1345528714613295010
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -17573,6 +17602,7 @@ MonoBehaviour:
   text: {fileID: 4410561009273501370}
   flag: {fileID: 5305187342314399624}
   bomb: {fileID: 8137826451898027296}
+  revealedBackground: {fileID: 0}
 --- !u!61 &5359089050954758614
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -18688,6 +18718,7 @@ MonoBehaviour:
   text: {fileID: 4035700791864973041}
   flag: {fileID: 2678464226819284140}
   bomb: {fileID: 5318905119254978522}
+  revealedBackground: {fileID: 0}
 --- !u!61 &1058473516181663739
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -19229,6 +19260,7 @@ MonoBehaviour:
   text: {fileID: 7743133753399538980}
   flag: {fileID: 727278298471998477}
   bomb: {fileID: 3205992642594221077}
+  revealedBackground: {fileID: 0}
 --- !u!61 &6479328340969240141
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -19620,6 +19652,7 @@ MonoBehaviour:
   text: {fileID: 4984421727573514278}
   flag: {fileID: 7638667756228690399}
   bomb: {fileID: 4183576446013207247}
+  revealedBackground: {fileID: 0}
 --- !u!61 &4753916916942787010
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -20024,6 +20057,7 @@ MonoBehaviour:
   text: {fileID: 3783501825046292123}
   flag: {fileID: 4800635556939798905}
   bomb: {fileID: 5382609779262416254}
+  revealedBackground: {fileID: 0}
 --- !u!61 &5116778633466839847
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -20128,6 +20162,7 @@ MonoBehaviour:
   text: {fileID: 1616082834924135533}
   flag: {fileID: 3720273561429788817}
   bomb: {fileID: 6919770117369044620}
+  revealedBackground: {fileID: 0}
 --- !u!61 &6307034425898912376
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -20457,6 +20492,7 @@ MonoBehaviour:
   text: {fileID: 4501546299049842497}
   flag: {fileID: 9037673060066840883}
   bomb: {fileID: 8563569014000284492}
+  revealedBackground: {fileID: 0}
 --- !u!61 &5263535594876929372
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -20936,6 +20972,7 @@ MonoBehaviour:
   text: {fileID: 7418980824320165138}
   flag: {fileID: 1495713922735825471}
   bomb: {fileID: 2377033732759559402}
+  revealedBackground: {fileID: 0}
 --- !u!61 &2232499755635960900
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -22059,6 +22096,7 @@ MonoBehaviour:
   text: {fileID: 5792364727443130825}
   flag: {fileID: 4602157590190024198}
   bomb: {fileID: 7143184810279746247}
+  revealedBackground: {fileID: 0}
 --- !u!61 &3180981306462824664
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -23823,6 +23861,7 @@ MonoBehaviour:
   text: {fileID: 425327752343673201}
   flag: {fileID: 4115880335982236870}
   bomb: {fileID: 1642994473714484511}
+  revealedBackground: {fileID: 0}
 --- !u!61 &1455884468074977948
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -25613,6 +25652,7 @@ MonoBehaviour:
   text: {fileID: 3896137537955363453}
   flag: {fileID: 4276085642587813789}
   bomb: {fileID: 2869401386338501435}
+  revealedBackground: {fileID: 0}
 --- !u!61 &3980247418543349334
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -26379,6 +26419,7 @@ MonoBehaviour:
   text: {fileID: 55246987338044311}
   flag: {fileID: 6598867437967814416}
   bomb: {fileID: 3492379577595836244}
+  revealedBackground: {fileID: 0}
 --- !u!61 &1377827560014151616
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -26483,6 +26524,7 @@ MonoBehaviour:
   text: {fileID: 5677359572503619665}
   flag: {fileID: 3905528068901267988}
   bomb: {fileID: 8073168547899400831}
+  revealedBackground: {fileID: 0}
 --- !u!61 &4120248919879564800
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -27161,6 +27203,7 @@ MonoBehaviour:
   text: {fileID: 2341165720710175797}
   flag: {fileID: 1564568405285569074}
   bomb: {fileID: 8923463618073800494}
+  revealedBackground: {fileID: 0}
 --- !u!61 &4152461762432499301
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -27340,6 +27383,7 @@ MonoBehaviour:
   text: {fileID: 7996752047780484458}
   flag: {fileID: 6927672979756693882}
   bomb: {fileID: 5606787862377609743}
+  revealedBackground: {fileID: 0}
 --- !u!61 &4938947044259083092
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -28674,7 +28718,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2374965046448933706}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -9720}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -28942,7 +28986,12 @@ MonoBehaviour:
   - {fileID: 1914179773942565116}
   - {fileID: 4557084436586891651}
   - {fileID: 7163697551295575726}
-  firstBattleEvent: {fileID: 11400000, guid: ada745de2f65dab49b32817ccad6c2c7, type: 2}
+  firstStageEvent: {fileID: 0}
+  startOnSceneLoad: 0
+  columns: 0
+  mineCount: 40
+  mineCounter: {fileID: 0}
+  timer: {fileID: 0}
 --- !u!1 &2389386062244997781
 GameObject:
   m_ObjectHideFlags: 0
@@ -29676,6 +29725,7 @@ MonoBehaviour:
   text: {fileID: 5105251362621218803}
   flag: {fileID: 7780398016852431498}
   bomb: {fileID: 167707566183981381}
+  revealedBackground: {fileID: 0}
 --- !u!61 &6202607940625129979
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -30354,6 +30404,7 @@ MonoBehaviour:
   text: {fileID: 4219479893227330588}
   flag: {fileID: 3483421301730623259}
   bomb: {fileID: 1623208787146990973}
+  revealedBackground: {fileID: 0}
 --- !u!61 &2083246217904430049
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -30458,6 +30509,7 @@ MonoBehaviour:
   text: {fileID: 6571568506533293589}
   flag: {fileID: 3137009514136001826}
   bomb: {fileID: 2044530324476806863}
+  revealedBackground: {fileID: 0}
 --- !u!61 &1636005045146541887
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -30937,6 +30989,7 @@ MonoBehaviour:
   text: {fileID: 3050480632591310750}
   flag: {fileID: 3460562891167253160}
   bomb: {fileID: 9065954713919751682}
+  revealedBackground: {fileID: 0}
 --- !u!61 &5407240820399815562
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -31853,6 +31906,7 @@ MonoBehaviour:
   text: {fileID: 5666204750460873828}
   flag: {fileID: 8010978973358459746}
   bomb: {fileID: 73906525375628016}
+  revealedBackground: {fileID: 0}
 --- !u!61 &8111195043002225067
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -32469,6 +32523,7 @@ MonoBehaviour:
   text: {fileID: 7793215944864674020}
   flag: {fileID: 8990784694632345481}
   bomb: {fileID: 2137872743139615320}
+  revealedBackground: {fileID: 0}
 --- !u!61 &7473146235351670950
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -32798,6 +32853,7 @@ MonoBehaviour:
   text: {fileID: 7391317420981676721}
   flag: {fileID: 9177153472537239070}
   bomb: {fileID: 5112206050446481984}
+  revealedBackground: {fileID: 0}
 --- !u!61 &2067423841356331916
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -33039,6 +33095,7 @@ MonoBehaviour:
   text: {fileID: 970201531431663373}
   flag: {fileID: 5251775446318124042}
   bomb: {fileID: 8360747235326005808}
+  revealedBackground: {fileID: 0}
 --- !u!61 &3756937091800941177
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -33443,6 +33500,7 @@ MonoBehaviour:
   text: {fileID: 4324020948994912555}
   flag: {fileID: 1145156547714988952}
   bomb: {fileID: 5599328213974799633}
+  revealedBackground: {fileID: 0}
 --- !u!61 &3087612643519888793
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -33547,6 +33605,7 @@ MonoBehaviour:
   text: {fileID: 3626066220116133581}
   flag: {fileID: 324497744405724508}
   bomb: {fileID: 8092240803074593432}
+  revealedBackground: {fileID: 0}
 --- !u!61 &5085216359363853278
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -35836,6 +35895,7 @@ MonoBehaviour:
   text: {fileID: 7030398853525301674}
   flag: {fileID: 1875832695162278907}
   bomb: {fileID: 8614290252553282912}
+  revealedBackground: {fileID: 0}
 --- !u!61 &8323689506604378098
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -36514,6 +36574,7 @@ MonoBehaviour:
   text: {fileID: 2975149455529252339}
   flag: {fileID: 1165970446375198966}
   bomb: {fileID: 452689314705418039}
+  revealedBackground: {fileID: 0}
 --- !u!61 &5943259029575826617
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -37055,6 +37116,7 @@ MonoBehaviour:
   text: {fileID: 1573926784305301970}
   flag: {fileID: 2022156741273793991}
   bomb: {fileID: 7204641905152712126}
+  revealedBackground: {fileID: 0}
 --- !u!61 &5709625122905645613
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -38633,6 +38695,7 @@ MonoBehaviour:
   text: {fileID: 5058650704066347473}
   flag: {fileID: 8545139431919907598}
   bomb: {fileID: 3259389776220198398}
+  revealedBackground: {fileID: 0}
 --- !u!61 &2971762458209424775
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -38812,6 +38875,7 @@ MonoBehaviour:
   text: {fileID: 992586937378315216}
   flag: {fileID: 8166274557456630027}
   bomb: {fileID: 6890563600909368990}
+  revealedBackground: {fileID: 0}
 --- !u!61 &3413547836749635332
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -39653,6 +39717,7 @@ MonoBehaviour:
   text: {fileID: 6030374899947312126}
   flag: {fileID: 8699946646372661037}
   bomb: {fileID: 4604334557716014164}
+  revealedBackground: {fileID: 0}
 --- !u!61 &4313445239757967551
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -39757,6 +39822,7 @@ MonoBehaviour:
   text: {fileID: 5036819336844504025}
   flag: {fileID: 8529048533614687525}
   bomb: {fileID: 4145897358149436086}
+  revealedBackground: {fileID: 0}
 --- !u!61 &3001021413035931349
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -39936,6 +40002,7 @@ MonoBehaviour:
   text: {fileID: 4667267063416773454}
   flag: {fileID: 1639146149804896672}
   bomb: {fileID: 2856880528371526840}
+  revealedBackground: {fileID: 0}
 --- !u!61 &8309341470113935388
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -40190,6 +40257,7 @@ MonoBehaviour:
   text: {fileID: 3134559992925657876}
   flag: {fileID: 4222395644243853697}
   bomb: {fileID: 3484043278529596894}
+  revealedBackground: {fileID: 0}
 --- !u!61 &5058494237666445657
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -40444,6 +40512,7 @@ MonoBehaviour:
   text: {fileID: 704294655099040514}
   flag: {fileID: 7614989230665823391}
   bomb: {fileID: 1931647748003842781}
+  revealedBackground: {fileID: 0}
 --- !u!61 &7759417890429762531
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -40985,6 +41054,7 @@ MonoBehaviour:
   text: {fileID: 7948921984180386622}
   flag: {fileID: 5256224894312299657}
   bomb: {fileID: 1192082083839517602}
+  revealedBackground: {fileID: 0}
 --- !u!61 &1101800060769195526
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -43150,6 +43220,7 @@ MonoBehaviour:
   text: {fileID: 2677293343093086239}
   flag: {fileID: 1123581275297010159}
   bomb: {fileID: 4918823395733768927}
+  revealedBackground: {fileID: 0}
 --- !u!61 &3838293093249630724
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -43254,6 +43325,7 @@ MonoBehaviour:
   text: {fileID: 333570398436094494}
   flag: {fileID: 8015678225813886919}
   bomb: {fileID: 6053769812423233943}
+  revealedBackground: {fileID: 0}
 --- !u!61 &8683438356616862703
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -43658,6 +43730,7 @@ MonoBehaviour:
   text: {fileID: 673024090265113574}
   flag: {fileID: 4646105307315534812}
   bomb: {fileID: 4611691200494108593}
+  revealedBackground: {fileID: 0}
 --- !u!61 &916903802273384142
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -44486,6 +44559,7 @@ MonoBehaviour:
   text: {fileID: 2139887260561957035}
   flag: {fileID: 5054950104746510292}
   bomb: {fileID: 6128325414835107137}
+  revealedBackground: {fileID: 0}
 --- !u!61 &7010136258682353743
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -44590,6 +44664,7 @@ MonoBehaviour:
   text: {fileID: 5353052907091381171}
   flag: {fileID: 7210643272569163113}
   bomb: {fileID: 5421444562955889199}
+  revealedBackground: {fileID: 0}
 --- !u!61 &3199892248785124701
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -44694,6 +44769,7 @@ MonoBehaviour:
   text: {fileID: 3380643526515091400}
   flag: {fileID: 1856087929904159953}
   bomb: {fileID: 6310203464359705064}
+  revealedBackground: {fileID: 0}
 --- !u!61 &6720956964811230
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -44798,6 +44874,7 @@ MonoBehaviour:
   text: {fileID: 7977608880771231829}
   flag: {fileID: 3655126776834573939}
   bomb: {fileID: 5764349987019963796}
+  revealedBackground: {fileID: 0}
 --- !u!61 &2755183742001817809
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -45264,6 +45341,7 @@ MonoBehaviour:
   text: {fileID: 3870022016457836522}
   flag: {fileID: 5356436339371501349}
   bomb: {fileID: 2539149113283543182}
+  revealedBackground: {fileID: 0}
 --- !u!61 &7686554813308979139
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -45955,6 +46033,7 @@ MonoBehaviour:
   text: {fileID: 139179841391062738}
   flag: {fileID: 7059184842542108793}
   bomb: {fileID: 2909890969098275574}
+  revealedBackground: {fileID: 0}
 --- !u!61 &2357201664823723007
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -46284,6 +46363,7 @@ MonoBehaviour:
   text: {fileID: 6877765707894907337}
   flag: {fileID: 5537061141235413917}
   bomb: {fileID: 7205996810001111417}
+  revealedBackground: {fileID: 0}
 --- !u!61 &4361884281344829384
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -47037,6 +47117,7 @@ MonoBehaviour:
   text: {fileID: 7516431404872951696}
   flag: {fileID: 5146102822848313520}
   bomb: {fileID: 2338061491484791224}
+  revealedBackground: {fileID: 0}
 --- !u!61 &2184377861686370486
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -47278,6 +47359,7 @@ MonoBehaviour:
   text: {fileID: 6066946696564970122}
   flag: {fileID: 7169665952125389053}
   bomb: {fileID: 8066847621589085913}
+  revealedBackground: {fileID: 0}
 --- !u!61 &6857476301823625519
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -47744,6 +47826,7 @@ MonoBehaviour:
   text: {fileID: 4654674830957546677}
   flag: {fileID: 6385654512199213209}
   bomb: {fileID: 6738597603485450543}
+  revealedBackground: {fileID: 0}
 --- !u!61 &2909407544992306871
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -48285,6 +48368,7 @@ MonoBehaviour:
   text: {fileID: 1026590957158025738}
   flag: {fileID: 7635342109591154817}
   bomb: {fileID: 5952181414117572096}
+  revealedBackground: {fileID: 0}
 --- !u!61 &8753041975186586287
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -49312,6 +49396,7 @@ MonoBehaviour:
   text: {fileID: 2186710224330381114}
   flag: {fileID: 417284147424340659}
   bomb: {fileID: 4476142313041761207}
+  revealedBackground: {fileID: 0}
 --- !u!61 &3860170911997468580
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -49628,6 +49713,7 @@ MonoBehaviour:
   text: {fileID: 5739959297292651056}
   flag: {fileID: 6549591039095113227}
   bomb: {fileID: 80933423090399933}
+  revealedBackground: {fileID: 0}
 --- !u!61 &1179257933680880098
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -49807,6 +49893,7 @@ MonoBehaviour:
   text: {fileID: 6354066106410827427}
   flag: {fileID: 8982215187177055280}
   bomb: {fileID: 7203385898421157378}
+  revealedBackground: {fileID: 0}
 --- !u!61 &7689555735643038717
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -49911,6 +49998,7 @@ MonoBehaviour:
   text: {fileID: 6096819710735064244}
   flag: {fileID: 5016735014062971999}
   bomb: {fileID: 781987601329057873}
+  revealedBackground: {fileID: 0}
 --- !u!61 &2732686775664998833
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -50452,6 +50540,7 @@ MonoBehaviour:
   text: {fileID: 4590426436778800583}
   flag: {fileID: 9118539751448691354}
   bomb: {fileID: 1671767275152086689}
+  revealedBackground: {fileID: 0}
 --- !u!61 &7143213412086709108
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -52529,6 +52618,7 @@ MonoBehaviour:
   text: {fileID: 6846549576839098805}
   flag: {fileID: 3277233309133069837}
   bomb: {fileID: 960419827027321174}
+  revealedBackground: {fileID: 0}
 --- !u!61 &8147034002599058448
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -52933,6 +53023,7 @@ MonoBehaviour:
   text: {fileID: 2584633384544045587}
   flag: {fileID: 4990104933614016008}
   bomb: {fileID: 5341423187428731948}
+  revealedBackground: {fileID: 0}
 --- !u!61 &4599000382465594288
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -54273,6 +54364,7 @@ MonoBehaviour:
   text: {fileID: 4379567023321808899}
   flag: {fileID: 1407059789971742752}
   bomb: {fileID: 6730174882391618226}
+  revealedBackground: {fileID: 0}
 --- !u!61 &1239333315214889450
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -54889,6 +54981,7 @@ MonoBehaviour:
   text: {fileID: 6521429777021608401}
   flag: {fileID: 1843845389819688395}
   bomb: {fileID: 2289054870999205655}
+  revealedBackground: {fileID: 0}
 --- !u!61 &7450329938071111187
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -55218,6 +55311,7 @@ MonoBehaviour:
   text: {fileID: 1649088546812526149}
   flag: {fileID: 508532513320935197}
   bomb: {fileID: 5731368174560865065}
+  revealedBackground: {fileID: 0}
 --- !u!61 &3623647702025420403
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -55322,6 +55416,7 @@ MonoBehaviour:
   text: {fileID: 1011997636100443908}
   flag: {fileID: 5087062168163464425}
   bomb: {fileID: 1078633613168468878}
+  revealedBackground: {fileID: 0}
 --- !u!61 &6629837510870337703
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -55651,6 +55746,7 @@ MonoBehaviour:
   text: {fileID: 4915409686399602362}
   flag: {fileID: 9009306377893088643}
   bomb: {fileID: 6505193147449601987}
+  revealedBackground: {fileID: 0}
 --- !u!61 &9071344111688278137
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -55755,6 +55851,7 @@ MonoBehaviour:
   text: {fileID: 6545248270974977008}
   flag: {fileID: 2348692857987813875}
   bomb: {fileID: 8443291610024438794}
+  revealedBackground: {fileID: 0}
 --- !u!61 &4690100008790948558
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -55859,6 +55956,7 @@ MonoBehaviour:
   text: {fileID: 3896683420978326330}
   flag: {fileID: 8516475362814059614}
   bomb: {fileID: 5510652961228478940}
+  revealedBackground: {fileID: 0}
 --- !u!61 &4675334176246344167
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -56687,6 +56785,7 @@ MonoBehaviour:
   text: {fileID: 6095322069900996554}
   flag: {fileID: 4978941684340719570}
   bomb: {fileID: 4195176264918316055}
+  revealedBackground: {fileID: 0}
 --- !u!61 &4285296948510779300
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -56941,6 +57040,7 @@ MonoBehaviour:
   text: {fileID: 2252157847282149843}
   flag: {fileID: 7067059620340077938}
   bomb: {fileID: 925963285092573653}
+  revealedBackground: {fileID: 0}
 --- !u!61 &1069341031175391808
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -57045,6 +57145,7 @@ MonoBehaviour:
   text: {fileID: 439267217877167035}
   flag: {fileID: 6285532530769534643}
   bomb: {fileID: 778461580035851893}
+  revealedBackground: {fileID: 0}
 --- !u!61 &4042482712465382435
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -57224,6 +57325,7 @@ MonoBehaviour:
   text: {fileID: 3609908395520650703}
   flag: {fileID: 5531581925727694797}
   bomb: {fileID: 6597723116306160000}
+  revealedBackground: {fileID: 0}
 --- !u!61 &5345940454112660097
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -58277,6 +58379,7 @@ MonoBehaviour:
   text: {fileID: 7540022540103566435}
   flag: {fileID: 3064706641377033314}
   bomb: {fileID: 3716687906211536185}
+  revealedBackground: {fileID: 0}
 --- !u!61 &2606154843719674247
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -59281,6 +59384,7 @@ MonoBehaviour:
   text: {fileID: 6368984625332895208}
   flag: {fileID: 2228740818423126570}
   bomb: {fileID: 3877054687875450224}
+  revealedBackground: {fileID: 0}
 --- !u!61 &6731049669072985038
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -60572,6 +60676,7 @@ MonoBehaviour:
   text: {fileID: 4687335777803830721}
   flag: {fileID: 4928383509087884020}
   bomb: {fileID: 3700493007544914358}
+  revealedBackground: {fileID: 0}
 --- !u!61 &3648349906639402215
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -61201,6 +61306,7 @@ MonoBehaviour:
   text: {fileID: 2076307259181028624}
   flag: {fileID: 7224110928525951423}
   bomb: {fileID: 828582012727183627}
+  revealedBackground: {fileID: 0}
 --- !u!61 &7359701013780859870
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -61517,6 +61623,7 @@ MonoBehaviour:
   text: {fileID: 9110471531734390834}
   flag: {fileID: 9186828329281390268}
   bomb: {fileID: 6264592764535434156}
+  revealedBackground: {fileID: 0}
 --- !u!61 &3736614862556409253
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -61996,6 +62103,7 @@ MonoBehaviour:
   text: {fileID: 1752453727222200408}
   flag: {fileID: 6573594443520365043}
   bomb: {fileID: 1402195652726208151}
+  revealedBackground: {fileID: 0}
 --- !u!61 &717088562802182781
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -62625,6 +62733,7 @@ MonoBehaviour:
   text: {fileID: 8665444373338007335}
   flag: {fileID: 1996223652955728841}
   bomb: {fileID: 2415210989122445881}
+  revealedBackground: {fileID: 0}
 --- !u!61 &5945940997345392484
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -64053,6 +64162,7 @@ MonoBehaviour:
   text: {fileID: 1542453830453094297}
   flag: {fileID: 2327511936246139014}
   bomb: {fileID: 8624037722090644057}
+  revealedBackground: {fileID: 0}
 --- !u!61 &7308593942027764348
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -64819,6 +64929,7 @@ MonoBehaviour:
   text: {fileID: 7246801292084996927}
   flag: {fileID: 7020835584200696923}
   bomb: {fileID: 6074900276398104360}
+  revealedBackground: {fileID: 0}
 --- !u!61 &2405816461519223879
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -66009,6 +66120,7 @@ MonoBehaviour:
   text: {fileID: 2822724002430431329}
   flag: {fileID: 1763246587680457666}
   bomb: {fileID: 7082985360671957474}
+  revealedBackground: {fileID: 0}
 --- !u!61 &2006964729514236590
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -66987,6 +67099,7 @@ MonoBehaviour:
   text: {fileID: 1682261189096393724}
   flag: {fileID: 3333399756492490809}
   bomb: {fileID: 9102772575677478525}
+  revealedBackground: {fileID: 0}
 --- !u!61 &8777362836360210396
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -67603,6 +67716,7 @@ MonoBehaviour:
   text: {fileID: 251796585015872163}
   flag: {fileID: 3576051727214557801}
   bomb: {fileID: 6164828807689837560}
+  revealedBackground: {fileID: 0}
 --- !u!61 &8079651499542926862
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -68131,6 +68245,7 @@ MonoBehaviour:
   text: {fileID: 2610608533038873372}
   flag: {fileID: 7914499201394608733}
   bomb: {fileID: 6046447523102425870}
+  revealedBackground: {fileID: 0}
 --- !u!61 &1806136767784834563
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -68972,6 +69087,7 @@ MonoBehaviour:
   text: {fileID: 8338647497705938582}
   flag: {fileID: 6279485242259558000}
   bomb: {fileID: 8757686507677179887}
+  revealedBackground: {fileID: 0}
 --- !u!61 &3029936125903433726
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -69438,6 +69554,7 @@ MonoBehaviour:
   text: {fileID: 6588446466854742752}
   flag: {fileID: 6367290057911033176}
   bomb: {fileID: 4671070039014268258}
+  revealedBackground: {fileID: 0}
 --- !u!61 &2035089888460209710
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -69692,6 +69809,7 @@ MonoBehaviour:
   text: {fileID: 3288132594221032952}
   flag: {fileID: 7987524685481335844}
   bomb: {fileID: 5935393128312473984}
+  revealedBackground: {fileID: 0}
 --- !u!61 &7100301702510573154
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -70471,6 +70589,7 @@ MonoBehaviour:
   text: {fileID: 8649641103420359523}
   flag: {fileID: 1914591021966658087}
   bomb: {fileID: 7615622408516449973}
+  revealedBackground: {fileID: 0}
 --- !u!61 &2856705901401884577
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -70650,6 +70769,7 @@ MonoBehaviour:
   text: {fileID: 693761309053058501}
   flag: {fileID: 6489754869182318002}
   bomb: {fileID: 686008776482657027}
+  revealedBackground: {fileID: 0}
 --- !u!61 &6969385315440319934
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -70904,6 +71024,7 @@ MonoBehaviour:
   text: {fileID: 3316855652370432783}
   flag: {fileID: 2169120608413419473}
   bomb: {fileID: 3245038338091341215}
+  revealedBackground: {fileID: 0}
 --- !u!61 &1671294085050151363
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -71220,6 +71341,7 @@ MonoBehaviour:
   text: {fileID: 8022271015166246735}
   flag: {fileID: 103568056142526897}
   bomb: {fileID: 2105271966093922995}
+  revealedBackground: {fileID: 0}
 --- !u!61 &4368590338375664211
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -72123,6 +72245,7 @@ MonoBehaviour:
   text: {fileID: 5191895902036050864}
   flag: {fileID: 6253260662148395559}
   bomb: {fileID: 4316357027901599922}
+  revealedBackground: {fileID: 0}
 --- !u!61 &1377288512115457092
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -72452,6 +72575,7 @@ MonoBehaviour:
   text: {fileID: 6214292551281438270}
   flag: {fileID: 7291682779866009520}
   bomb: {fileID: 2900812147234348874}
+  revealedBackground: {fileID: 0}
 --- !u!61 &1440294537123012029
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -72631,6 +72755,7 @@ MonoBehaviour:
   text: {fileID: 5691400174284029282}
   flag: {fileID: 734950599191848586}
   bomb: {fileID: 3866947916528286125}
+  revealedBackground: {fileID: 0}
 --- !u!61 &1924078788405995018
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -72885,6 +73010,7 @@ MonoBehaviour:
   text: {fileID: 1436266149174402142}
   flag: {fileID: 7681653620334945873}
   bomb: {fileID: 678625401160068221}
+  revealedBackground: {fileID: 0}
 --- !u!61 &5093121153407055882
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -73514,6 +73640,7 @@ MonoBehaviour:
   text: {fileID: 7245216442256988682}
   flag: {fileID: 8899115301458106669}
   bomb: {fileID: 3071047072407632248}
+  revealedBackground: {fileID: 0}
 --- !u!61 &266432328901906420
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -74642,6 +74769,7 @@ MonoBehaviour:
   text: {fileID: 8596506406991010087}
   flag: {fileID: 7069639742208150542}
   bomb: {fileID: 2824565402277762794}
+  revealedBackground: {fileID: 0}
 --- !u!61 &2919504918536061382
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -75046,6 +75174,7 @@ MonoBehaviour:
   text: {fileID: 4344489873827339780}
   flag: {fileID: 3514345572055825061}
   bomb: {fileID: 8826704526157684031}
+  revealedBackground: {fileID: 0}
 --- !u!61 &5778845017960386926
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -76024,6 +76153,7 @@ MonoBehaviour:
   text: {fileID: 8743809132818468072}
   flag: {fileID: 7077085965956107866}
   bomb: {fileID: 7479303418685822498}
+  revealedBackground: {fileID: 0}
 --- !u!61 &7557702543905324813
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -76640,6 +76770,7 @@ MonoBehaviour:
   text: {fileID: 8837687639822837589}
   flag: {fileID: 6863748901066121504}
   bomb: {fileID: 3536977171482598952}
+  revealedBackground: {fileID: 0}
 --- !u!61 &4124325213514829782
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -77031,6 +77162,7 @@ MonoBehaviour:
   text: {fileID: 8417795774290224362}
   flag: {fileID: 5445343450691410449}
   bomb: {fileID: 1846015945341378045}
+  revealedBackground: {fileID: 0}
 --- !u!61 &6607916144657842017
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -77347,6 +77479,7 @@ MonoBehaviour:
   text: {fileID: 6443763536982291110}
   flag: {fileID: 2060623271461386350}
   bomb: {fileID: 7215953254603712725}
+  revealedBackground: {fileID: 0}
 --- !u!61 &126429513312450994
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -78201,6 +78334,7 @@ MonoBehaviour:
   text: {fileID: 3987909117769853196}
   flag: {fileID: 7643188250543290489}
   bomb: {fileID: 3624133224040996223}
+  revealedBackground: {fileID: 0}
 --- !u!61 &4470737223968446287
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -78380,6 +78514,7 @@ MonoBehaviour:
   text: {fileID: 2022114203609521541}
   flag: {fileID: 6765002729015441747}
   bomb: {fileID: 3741010881145578295}
+  revealedBackground: {fileID: 0}
 --- !u!61 &2527336109366544882
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -78846,6 +78981,7 @@ MonoBehaviour:
   text: {fileID: 959329223004503378}
   flag: {fileID: 7993452725808167540}
   bomb: {fileID: 78481709419201421}
+  revealedBackground: {fileID: 0}
 --- !u!61 &1866866818234441627
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -79250,6 +79386,7 @@ MonoBehaviour:
   text: {fileID: 6248279022789658566}
   flag: {fileID: 8852358907540998246}
   bomb: {fileID: 4442794248604104447}
+  revealedBackground: {fileID: 0}
 --- !u!61 &3750982053827511389
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -79354,6 +79491,7 @@ MonoBehaviour:
   text: {fileID: 268382355940552104}
   flag: {fileID: 5708734440531396501}
   bomb: {fileID: 1020682741359565901}
+  revealedBackground: {fileID: 0}
 --- !u!61 &6447563080312558621
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -79833,6 +79971,7 @@ MonoBehaviour:
   text: {fileID: 2536158367020903990}
   flag: {fileID: 314492413159137650}
   bomb: {fileID: 8224543871144560332}
+  revealedBackground: {fileID: 0}
 --- !u!61 &5879517629949324999
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -80012,6 +80151,7 @@ MonoBehaviour:
   text: {fileID: 2561066805872426270}
   flag: {fileID: 4946452334878458763}
   bomb: {fileID: 3378794260543346491}
+  revealedBackground: {fileID: 0}
 --- !u!61 &4868082714148650679
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -81202,6 +81342,7 @@ MonoBehaviour:
   text: {fileID: 2625305503706918671}
   flag: {fileID: 2472629150622784164}
   bomb: {fileID: 1763854802221243816}
+  revealedBackground: {fileID: 0}
 --- !u!61 &2034109562374881904
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -81606,6 +81747,7 @@ MonoBehaviour:
   text: {fileID: 1944953816106504302}
   flag: {fileID: 2777795396243495758}
   bomb: {fileID: 156311942987354574}
+  revealedBackground: {fileID: 0}
 --- !u!61 &3854639081687059188
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -83096,6 +83238,7 @@ MonoBehaviour:
   text: {fileID: 533347297531050832}
   flag: {fileID: 5120057464339655350}
   bomb: {fileID: 7853614955993717022}
+  revealedBackground: {fileID: 0}
 --- !u!61 &6465091331092972767
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -83200,6 +83343,7 @@ MonoBehaviour:
   text: {fileID: 7586484535099348634}
   flag: {fileID: 1677364314607764837}
   bomb: {fileID: 7391795038465209691}
+  revealedBackground: {fileID: 0}
 --- !u!61 &1704551311001253142
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -83604,6 +83748,7 @@ MonoBehaviour:
   text: {fileID: 8096248235428136008}
   flag: {fileID: 1440049615854794666}
   bomb: {fileID: 8569959086054578774}
+  revealedBackground: {fileID: 0}
 --- !u!61 &1231654595634618408
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -83845,6 +83990,7 @@ MonoBehaviour:
   text: {fileID: 2556299553008330247}
   flag: {fileID: 4329892421374583478}
   bomb: {fileID: 414341176894456798}
+  revealedBackground: {fileID: 0}
 --- !u!61 &2296729710010745228
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -84174,6 +84320,7 @@ MonoBehaviour:
   text: {fileID: 5890402267364486537}
   flag: {fileID: 5726738987111087563}
   bomb: {fileID: 3276146132337733191}
+  revealedBackground: {fileID: 0}
 --- !u!61 &7125519479158639864
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -84428,6 +84575,7 @@ MonoBehaviour:
   text: {fileID: 4060385649058198311}
   flag: {fileID: 640288319384258054}
   bomb: {fileID: 6347679184334756298}
+  revealedBackground: {fileID: 0}
 --- !u!61 &4981891461923495986
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -85044,6 +85192,7 @@ MonoBehaviour:
   text: {fileID: 65447039458712047}
   flag: {fileID: 3474819093069583789}
   bomb: {fileID: 7388735560131804300}
+  revealedBackground: {fileID: 0}
 --- !u!61 &3075798522680330282
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -85223,6 +85372,7 @@ MonoBehaviour:
   text: {fileID: 6670014232680200537}
   flag: {fileID: 6026942207453518611}
   bomb: {fileID: 1209652633862338245}
+  revealedBackground: {fileID: 0}
 --- !u!61 &6319817369952084447
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -85689,6 +85839,7 @@ MonoBehaviour:
   text: {fileID: 3512043605602882749}
   flag: {fileID: 6322528139207548108}
   bomb: {fileID: 6211751264700778655}
+  revealedBackground: {fileID: 0}
 --- !u!61 &4455731284411908886
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -86609,6 +86760,7 @@ MonoBehaviour:
   text: {fileID: 1938616393567879074}
   flag: {fileID: 647205316818611032}
   bomb: {fileID: 4590441435671070519}
+  revealedBackground: {fileID: 0}
 --- !u!61 &2968723262755721542
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -86850,6 +87002,7 @@ MonoBehaviour:
   text: {fileID: 4198013799756573186}
   flag: {fileID: 2354876156394734412}
   bomb: {fileID: 7492694734552459108}
+  revealedBackground: {fileID: 0}
 --- !u!61 &5747931795194877995
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -87903,6 +88056,7 @@ MonoBehaviour:
   text: {fileID: 2728618361561908432}
   flag: {fileID: 7290833629480490575}
   bomb: {fileID: 974058487555977189}
+  revealedBackground: {fileID: 0}
 --- !u!61 &376769399793810298
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -88431,6 +88585,7 @@ MonoBehaviour:
   text: {fileID: 4075198496965248771}
   flag: {fileID: 8935965498555853041}
   bomb: {fileID: 1791071838495801155}
+  revealedBackground: {fileID: 0}
 --- !u!61 &4086303658688112299
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -88747,6 +88902,7 @@ MonoBehaviour:
   text: {fileID: 3732466217456913569}
   flag: {fileID: 7687542742759701021}
   bomb: {fileID: 928459681748653535}
+  revealedBackground: {fileID: 0}
 --- !u!61 &9162916083761829131
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -90338,6 +90494,7 @@ MonoBehaviour:
   text: {fileID: 3921245750416737717}
   flag: {fileID: 7009263988131523295}
   bomb: {fileID: 6616084206468784051}
+  revealedBackground: {fileID: 0}
 --- !u!61 &3972318638367751646
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -90892,6 +91049,7 @@ MonoBehaviour:
   text: {fileID: 2603745925948347767}
   flag: {fileID: 1623843415348297549}
   bomb: {fileID: 5008052416308244176}
+  revealedBackground: {fileID: 0}
 --- !u!61 &7715347296652517775
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -90996,6 +91154,7 @@ MonoBehaviour:
   text: {fileID: 2017062299413952134}
   flag: {fileID: 7256121138637528507}
   bomb: {fileID: 7610999002322305351}
+  revealedBackground: {fileID: 0}
 --- !u!61 &8143502317610406537
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -91935,6 +92094,7 @@ MonoBehaviour:
   text: {fileID: 811892844882282807}
   flag: {fileID: 7292238096998041702}
   bomb: {fileID: 6617458517175338220}
+  revealedBackground: {fileID: 0}
 --- !u!61 &3931597946367971026
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -93175,6 +93335,7 @@ MonoBehaviour:
   text: {fileID: 2379086512370476373}
   flag: {fileID: 1026925171176628084}
   bomb: {fileID: 1200756657471541506}
+  revealedBackground: {fileID: 0}
 --- !u!61 &2699386616598304775
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -93641,6 +93802,7 @@ MonoBehaviour:
   text: {fileID: 4306471546485776566}
   flag: {fileID: 1275628169978896566}
   bomb: {fileID: 5658560975921395897}
+  revealedBackground: {fileID: 0}
 --- !u!61 &3213206291479077337
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -94319,6 +94481,7 @@ MonoBehaviour:
   text: {fileID: 2193924479994087211}
   flag: {fileID: 8080902455018145865}
   bomb: {fileID: 3020324484091690108}
+  revealedBackground: {fileID: 0}
 --- !u!61 &8021002457500385015
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -96133,6 +96296,7 @@ MonoBehaviour:
   text: {fileID: 9140532176804574289}
   flag: {fileID: 8434798115962457316}
   bomb: {fileID: 8480149287241331220}
+  revealedBackground: {fileID: 0}
 --- !u!61 &641425151551958848
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -96462,6 +96626,7 @@ MonoBehaviour:
   text: {fileID: 8160120754625381174}
   flag: {fileID: 4101600992084496050}
   bomb: {fileID: 6604327867797627689}
+  revealedBackground: {fileID: 0}
 --- !u!61 &287633374939998397
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -96641,6 +96806,7 @@ MonoBehaviour:
   text: {fileID: 679160239142762147}
   flag: {fileID: 4001391136648865359}
   bomb: {fileID: 4888684846039432436}
+  revealedBackground: {fileID: 0}
 --- !u!61 &2886559837795601956
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -96745,6 +96911,7 @@ MonoBehaviour:
   text: {fileID: 4701188756861813739}
   flag: {fileID: 8917972009824279045}
   bomb: {fileID: 1825920845453749278}
+  revealedBackground: {fileID: 0}
 --- !u!61 &5345819120279306214
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -96999,6 +97166,7 @@ MonoBehaviour:
   text: {fileID: 5117481874299592762}
   flag: {fileID: 6192859064557039143}
   bomb: {fileID: 7061432840143731636}
+  revealedBackground: {fileID: 0}
 --- !u!61 &3889745789890514283
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -97253,6 +97421,7 @@ MonoBehaviour:
   text: {fileID: 2789545237606529797}
   flag: {fileID: 7956552088772373188}
   bomb: {fileID: 1269405983777902489}
+  revealedBackground: {fileID: 0}
 --- !u!61 &5849119404751317559
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -98505,6 +98674,7 @@ MonoBehaviour:
   text: {fileID: 3775048465811661418}
   flag: {fileID: 8781803003576868353}
   bomb: {fileID: 432105043999251480}
+  revealedBackground: {fileID: 0}
 --- !u!61 &4200171660623201714
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -98759,6 +98929,7 @@ MonoBehaviour:
   text: {fileID: 3778858782057104834}
   flag: {fileID: 7129774845398944326}
   bomb: {fileID: 6167777627778910304}
+  revealedBackground: {fileID: 0}
 --- !u!61 &831461208752578105
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -99150,6 +99321,7 @@ MonoBehaviour:
   text: {fileID: 3804972919177792519}
   flag: {fileID: 7277098934486121550}
   bomb: {fileID: 2522847575001615599}
+  revealedBackground: {fileID: 0}
 --- !u!61 &3701898944951778643
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -99603,6 +99775,7 @@ MonoBehaviour:
   text: {fileID: 807641054294467733}
   flag: {fileID: 1268449912310441191}
   bomb: {fileID: 3783462697941788922}
+  revealedBackground: {fileID: 0}
 --- !u!61 &5401138610677833921
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -99782,6 +99955,7 @@ MonoBehaviour:
   text: {fileID: 706679483554818126}
   flag: {fileID: 9066657624883962621}
   bomb: {fileID: 6676840896187312721}
+  revealedBackground: {fileID: 0}
 --- !u!61 &9061082293965152759
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -100336,6 +100510,7 @@ MonoBehaviour:
   text: {fileID: 4795648034239384392}
   flag: {fileID: 762748685554346142}
   bomb: {fileID: 3223039492034702020}
+  revealedBackground: {fileID: 0}
 --- !u!61 &8163581572799087416
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -100877,6 +101052,7 @@ MonoBehaviour:
   text: {fileID: 83464841111707284}
   flag: {fileID: 2123055256387829045}
   bomb: {fileID: 7834314816188844782}
+  revealedBackground: {fileID: 0}
 --- !u!61 &183856573825423296
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -102341,6 +102517,7 @@ MonoBehaviour:
   text: {fileID: 4649953631728296956}
   flag: {fileID: 2089980752544032955}
   bomb: {fileID: 3037146013046508542}
+  revealedBackground: {fileID: 0}
 --- !u!61 &5051394149259363001
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -102794,6 +102971,7 @@ MonoBehaviour:
   text: {fileID: 5011011559699861839}
   flag: {fileID: 4379362015328619625}
   bomb: {fileID: 1431006259813268693}
+  revealedBackground: {fileID: 0}
 --- !u!61 &1444918606181407745
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -103048,6 +103226,7 @@ MonoBehaviour:
   text: {fileID: 8717726709461940463}
   flag: {fileID: 31786148678501172}
   bomb: {fileID: 7426144404490786086}
+  revealedBackground: {fileID: 0}
 --- !u!61 &128474675111592144
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -103227,6 +103406,7 @@ MonoBehaviour:
   text: {fileID: 2265717602264240247}
   flag: {fileID: 9084670953853083912}
   bomb: {fileID: 7555801052156878328}
+  revealedBackground: {fileID: 0}
 --- !u!61 &4559839084822521489
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -103755,6 +103935,7 @@ MonoBehaviour:
   text: {fileID: 5387741944074032593}
   flag: {fileID: 1621904028602621358}
   bomb: {fileID: 1146601155444412579}
+  revealedBackground: {fileID: 0}
 --- !u!61 &5773516986038482606
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -104733,6 +104914,7 @@ MonoBehaviour:
   text: {fileID: 4993858308946325644}
   flag: {fileID: 1670327594522771066}
   bomb: {fileID: 7018188267083895583}
+  revealedBackground: {fileID: 0}
 --- !u!61 &4973473482836134025
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -106223,6 +106405,7 @@ MonoBehaviour:
   text: {fileID: 8645133391349898432}
   flag: {fileID: 8386496875676991914}
   bomb: {fileID: 1570200879246574603}
+  revealedBackground: {fileID: 0}
 --- !u!61 &9000954210889378971
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -106790,6 +106973,7 @@ MonoBehaviour:
   text: {fileID: 6953025111190996276}
   flag: {fileID: 1375013413937984483}
   bomb: {fileID: 7211382565077123692}
+  revealedBackground: {fileID: 0}
 --- !u!61 &6630109880526260659
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -108906,6 +109090,7 @@ MonoBehaviour:
   text: {fileID: 2556716637312157090}
   flag: {fileID: 7760881422558359637}
   bomb: {fileID: 7204421549037914597}
+  revealedBackground: {fileID: 0}
 --- !u!61 &5193591830605875228
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -111221,6 +111406,7 @@ MonoBehaviour:
   text: {fileID: 549561857502751526}
   flag: {fileID: 3986546536432632015}
   bomb: {fileID: 8927377905263353960}
+  revealedBackground: {fileID: 0}
 --- !u!61 &5538869490821305009
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -111475,6 +111661,7 @@ MonoBehaviour:
   text: {fileID: 7036854307800463713}
   flag: {fileID: 8239124829175489763}
   bomb: {fileID: 1159338622967618733}
+  revealedBackground: {fileID: 0}
 --- !u!61 &8496730716511093405
 BoxCollider2D:
   m_ObjectHideFlags: 0

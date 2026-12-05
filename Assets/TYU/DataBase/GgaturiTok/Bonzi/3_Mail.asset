@@ -10,11 +10,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2d1034356f2648fba7a1410f5309eb1d, type: 3}
-  m_Name: 2_Mail
+  m_Name: 3_Mail
   m_EditorClassIdentifier: Assembly-CSharp::TYU.Script.Virtual_OS.GgaturiTok.MessageSO
-  <Text>k__BackingField: "\uBAA8\uB378\uC744 \uD655\uC778\uD558\uC2DC\uB824\uBA74 \uC544\uB798 \uD30C\uC77C\uC744 \uB2E4\uC6B4\uB85C\uB4DC\uD574 \uC8FC\uC138\uC694"
-  <MyMessage>k__BackingField: {fileID: 5284813488992265252, guid: 27de1b400da0d524ba321743ba7196a5, type: 3}
-  <NextMessage>k__BackingField: {fileID: 11400000, guid: 91329a4c8583b9f4498b11e2dcf33597, type: 2}
+  <Text>k__BackingField: 3D_Viewer_Premium.exe
+  <MyMessage>k__BackingField: {fileID: 7646254448692591465, guid: 039f7659d79eaec4c83001469d388da8, type: 3}
+  <NextMessage>k__BackingField: {fileID: 11400000, guid: 92135105dc3a5b44797f33c5e591a007, type: 2}
   <HasReplyOption>k__BackingField: 0
   <ReplyOption>k__BackingField: {fileID: 0}
   <IsEndMessage>k__BackingField: 0

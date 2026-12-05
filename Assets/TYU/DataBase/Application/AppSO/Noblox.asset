@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6bcc0013b17d44e4841920d0fa08e205, type: 3}
   m_Name: Noblox
   m_EditorClassIdentifier: Assembly-CSharp::TYU.Script.Virtual_OS.Application.ApplicationSO
-  <Icon>k__BackingField: {fileID: 21300000, guid: b587903fa9dccc44484927fc50ef51dd, type: 3}
+  <Icon>k__BackingField: {fileID: 21300000, guid: 6e025722e4735c44983587df1dc97dbe, type: 3}
   <Name>k__BackingField: NOBLOX
-  <Window>k__BackingField: {fileID: 4793976621144553009, guid: 12895699586c79341afd95f333c80529, type: 3}
+  <Window>k__BackingField: {fileID: 4308219687303441933, guid: f150334d6a5a1b842a114df276806bb1, type: 3}
   <LockInTaskBar>k__BackingField: 0
   <BaseApp>k__BackingField: {fileID: -8131226036391497054, guid: 4a493c61bda2a0c469d4108c9b240f63, type: 3}
