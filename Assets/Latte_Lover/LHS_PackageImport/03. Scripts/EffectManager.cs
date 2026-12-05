@@ -21,13 +21,13 @@ namespace Latte_Lover.LHS_PackageImport._03._Scripts
 
         #region Pixelize
         
-        [SerializeField] private Material PixelizeMat;
+        [SerializeField] private Material PixelizeMat; //Mtrl_PixelizeFullScreen 고정
         private Tween _pixelTween;
         private int CurrentPixelCount;
         
         private static readonly int _PixelCount = Shader.PropertyToID("_PixelCount"); //만지지마!!!!!!!!!!!!!!!!
 
-        public void SetPixel(int value)
+        public void SetPixel(int value) //화면 픽셀수 원하는 픽셀수만큼으로 변경
         {
             if(_pixelTween.isAlive)
                 _pixelTween.Stop();
@@ -35,7 +35,7 @@ namespace Latte_Lover.LHS_PackageImport._03._Scripts
             if (PixelizeMat) PixelizeMat.SetInt(_PixelCount,CurrentPixelCount);
         }
 
-        public void ResetPixel()
+        public void ResetPixel() //기본 해상도로 초기화
         {
             if(_pixelTween.isAlive)
                 _pixelTween.Stop();
@@ -43,12 +43,12 @@ namespace Latte_Lover.LHS_PackageImport._03._Scripts
             if (PixelizeMat) PixelizeMat.SetInt(_PixelCount, CurrentPixelCount);
         }
         
-        public void PixelLerp(int EndPixel,float duration)
+        public void PixelLerp(int EndPixel,float duration) // EndPixel값으로 점점 픽셀수 변함
         {
             CurrentPixelCount = EndPixel;
             PixelFade(CurrentPixelCount,duration);
         }
-        private void PixelFade(int target, float duration)
+        private void PixelFade(int target, float duration) //내부 로직임
         {
             CurrentPixelCount = target;
             _pixelTween.Stop();
@@ -62,12 +62,12 @@ namespace Latte_Lover.LHS_PackageImport._03._Scripts
         
 
         #endregion
-
+        //화면 픽셀화 로직
 
         #region Jansang
 
 //지정 시간만큼 잔상 나옴
-        public void PlayAfterImage(SpriteRenderer target, float interval, float duration,float afterImageLifetime, Color color, float alpha)
+        public void PlayAfterImage(SpriteRenderer target, float interval, float duration,float afterImageLifetime, Color color, float alpha) //정한 초만큼 잔상 출력
         {
             if (target == null || interval <= 0f || duration <= 0f || afterImageLifetime <= 0f) return;
 
@@ -75,7 +75,7 @@ namespace Latte_Lover.LHS_PackageImport._03._Scripts
         }
 
         private IEnumerator AfterImageRoutine(SpriteRenderer target, float interval, float duration, Color color,
-            float alpha, float afterImageLifetime)
+            float alpha, float afterImageLifetime) //내부 로직임
         {
             float elapsed = 0f;
             WaitForSeconds wait = new WaitForSeconds(interval);
@@ -89,7 +89,7 @@ namespace Latte_Lover.LHS_PackageImport._03._Scripts
             }
         }
 
-        private void CreateAfterImage(SpriteRenderer target, Color color, float alpha, float fadeDuration)
+        private void CreateAfterImage(SpriteRenderer target, Color color, float alpha, float fadeDuration) //내부 로직 2
         {
             GameObject ghost = new GameObject("AfterImage");
 
@@ -110,7 +110,7 @@ namespace Latte_Lover.LHS_PackageImport._03._Scripts
             StartCoroutine(FadeAfterImage(renderer, fadeDuration));
         }
 
-        private IEnumerator FadeAfterImage(SpriteRenderer renderer, float duration)
+        private IEnumerator FadeAfterImage(SpriteRenderer renderer, float duration) //내부로직3
         {
             Color color = renderer.color;
             float startAlpha = color.a;
@@ -133,7 +133,7 @@ namespace Latte_Lover.LHS_PackageImport._03._Scripts
 //껐다켰다하는거
         private readonly Dictionary<SpriteRenderer, Coroutine> _afterImageCoroutines = new();
 
-        public void StartAfterImage(SpriteRenderer target, float interval, float afterImageLifetime, Color color, float alpha)
+        public void StartAfterImage(SpriteRenderer target, float interval, float afterImageLifetime, Color color, float alpha) //잔상 출력되는거 on함
         {
             if (target == null || interval <= 0f || afterImageLifetime <= 0f) return;
             if (_afterImageCoroutines.ContainsKey(target)) return;
@@ -144,7 +144,7 @@ namespace Latte_Lover.LHS_PackageImport._03._Scripts
             _afterImageCoroutines.Add(target, coroutine);
         }
 
-        public void StopAfterImage(SpriteRenderer target)
+        public void StopAfterImage(SpriteRenderer target) //잔상 출력되는거 끔
         {
             if (ReferenceEquals(target, null)) return;
             if (!_afterImageCoroutines.TryGetValue(target, out Coroutine coroutine)) return;
@@ -170,7 +170,9 @@ namespace Latte_Lover.LHS_PackageImport._03._Scripts
         }
 
         #endregion
-
+        //잔상효과 로직
+        
+        
         #region Flash
 
         public enum FlashMode
@@ -188,7 +190,7 @@ namespace Latte_Lover.LHS_PackageImport._03._Scripts
         private readonly Dictionary<SpriteRenderer, FlashState> _flashStates = new();
 
         public void PlayFlash(SpriteRenderer target, Color flashColor, int flashCount, float flashInterval,
-            float flashDuration, FlashMode flashMode)
+            float flashDuration, FlashMode flashMode) //해당 스프라이트 몇초,몇번씩 섬광효과줄지 정함
         {
             if (target == null || flashCount <= 0 || flashInterval < 0f || flashDuration <= 0f) return;
 
@@ -275,9 +277,10 @@ namespace Latte_Lover.LHS_PackageImport._03._Scripts
         }
 
         #endregion
+        //섬광효과 로직
 
-
-        #region Parameter driven screen inversion
+        
+        #region  screen inverse
 
         private Shader screenInvertShader;
         private bool invertUseUnscaledTime;
@@ -291,7 +294,7 @@ namespace Latte_Lover.LHS_PackageImport._03._Scripts
         public float ScreenInvertAmount => _invertAmount;
         public bool IsScreenInvertPlaying => _invertPlaying;
 
-        public void PlayScreenInvert(float fadeInSeconds, float holdSeconds, float fadeOutSeconds, float strength, bool useUnscaledTime)
+        public void PlayScreenInvert(float fadeInSeconds, float holdSeconds, float fadeOutSeconds, float strength, bool useUnscaledTime) // 색반전 on
         {
             if (!EnsureScreenInvertOverlay()) return;
             invertUseUnscaledTime = useUnscaledTime;
@@ -306,8 +309,7 @@ namespace Latte_Lover.LHS_PackageImport._03._Scripts
             AdvanceScreenInvert(0);
         }
 
-        /// <summary>진행 중인 효과를 현재 강도에서 부드럽게 종료합니다.</summary>
-        public void StopScreenInvert(float fadeOutSeconds)
+        public void StopScreenInvert(float fadeOutSeconds) //색반전 off
         {
             _invertStart = _invertAmount;
             _invertOut = Mathf.Max(0, fadeOutSeconds);
@@ -324,7 +326,6 @@ namespace Latte_Lover.LHS_PackageImport._03._Scripts
             ApplyScreenInvertAmount(0);
         }
 
-        // Useful for a timeline, cutscene or a manually controlled transition.
         public void SetScreenInvertAmount(float amount)
         {
             if (!EnsureScreenInvertOverlay()) return;
@@ -419,7 +420,7 @@ namespace Latte_Lover.LHS_PackageImport._03._Scripts
         }
 
         #endregion
-
+        //색반전 로직
 
 
 

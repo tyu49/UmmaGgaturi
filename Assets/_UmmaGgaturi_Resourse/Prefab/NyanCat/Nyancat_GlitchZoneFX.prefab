@@ -2331,6 +2331,7 @@ GameObject:
   - component: {fileID: 4886929131808164075}
   - component: {fileID: 6620199409976363952}
   - component: {fileID: 2469906717848779174}
+  - component: {fileID: 6159464771474521296}
   m_Layer: 0
   m_Name: Nyancat_GlitchZoneFX
   m_TagString: Untagged
@@ -4632,6 +4633,18 @@ ParticleSystemRenderer:
   m_MeshWeighting1: 1
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
+--- !u!114 &6159464771474521296
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1854790318827493715}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3015e7cc63ff465086d3609c18afb632, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Latte_Lover.LHS_PackageImport._03._Scripts.EffectPlayer
 --- !u!1 &2047954240411515620
 GameObject:
   m_ObjectHideFlags: 0
