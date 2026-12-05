@@ -10,8 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 54a0abc703a34ffbaa64f77b7d94bf80, type: 3}
-  m_Name: Testse
+  m_Name: 2.1.RobloxReplyOptions
   m_EditorClassIdentifier: Assembly-CSharp::TYU.Script.Virtual_OS.GgaturiTok.MessageChoiceSO
   <ReplyOption>k__BackingField:
-  - {fileID: 11400000, guid: 637f65aaa100eb14aa7c58c1da28799d, type: 2}
-  - {fileID: 11400000, guid: 948d587c4ad904c40b85b2aa54f514a9, type: 2}
+  - {fileID: 11400000, guid: 635cd81cd8774004da4261cccb90308d, type: 2}
+  - {fileID: 11400000, guid: b6701bd3a0d8d5d428886ef33798a4e8, type: 2}
+  - {fileID: 11400000, guid: b36b5feec4072c046af67effce05a682, type: 2}

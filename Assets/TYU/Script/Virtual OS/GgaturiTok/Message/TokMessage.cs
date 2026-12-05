@@ -6,11 +6,9 @@ namespace TYU.Script.Virtual_OS.GgaturiTok
 {
     public class TokMessage : MonoBehaviour
     {
-        [SerializeField] protected RectTransform myTrm;
         [SerializeField] protected TextMeshProUGUI text;
         protected GgaturiTokController Controller;
         protected MessageSO MyData;
-        public float GetHeight() => myTrm.sizeDelta.y;
         public virtual void Initialize(MessageSO data, GgaturiTokController controller)
         {
             MyData = data;

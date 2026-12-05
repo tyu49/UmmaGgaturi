@@ -57,7 +57,6 @@ namespace TYU.Script.Virtual_OS.Virus.Viruses
             yield return _sequence.Effects.Play();
 
             _sequence.Notepad.Hide();
-            yield return _sequence.Detection.Play();
 
             CloseSequence();
             _cutscene = null;

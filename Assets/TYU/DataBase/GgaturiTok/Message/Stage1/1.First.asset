@@ -10,11 +10,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2d1034356f2648fba7a1410f5309eb1d, type: 3}
-  m_Name: RobIox
+  m_Name: 1.First
   m_EditorClassIdentifier: Assembly-CSharp::TYU.Script.Virtual_OS.GgaturiTok.MessageSO
-  <Text>k__BackingField: 
-  <MyMessage>k__BackingField: {fileID: 6563106166799492340, guid: 490736b07624a2c4da755d02e966f7d1, type: 3}
-  <NextMessage>k__BackingField: {fileID: 0}
+  <Text>k__BackingField: "\uC800\uBC88\uC5D0 \uAC8C\uC784 \uD558\uC790\uACE0 \uD588\uB358\uAC70 \uACE8\uB790\uC5B4! \uBE68\uB9AC \uB2E4\uC6B4\uB85C\uB4DC \uD574\uC918  robIox.com"
+  <MyMessage>k__BackingField: {fileID: 5284813488992265252, guid: b81ab3480f32dd34ebeea2dd4e784392, type: 3}
+  <NextMessage>k__BackingField: {fileID: 11400000, guid: 627a2dc7e22342b4d9507c5597b231fd, type: 2}
   <HasReplyOption>k__BackingField: 1
   <ReplyOption>k__BackingField: {fileID: 11400000, guid: b83b0eb141b4c164b9120ca3ba35c66e, type: 2}
   <IsEndMessage>k__BackingField: 0

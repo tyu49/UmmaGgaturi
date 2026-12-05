@@ -61,13 +61,11 @@ public class MineFinder : AbstractWindow
 
     private void StartBattle(FirstStageBattle data)
     {
-        if (data.Includes(this))
             group.blocksRaycasts = true;
     }
 
     private void EndBattle(FirstStageBattleEnd data)
     {
-        if (data.Battle.Includes(this))
             group.blocksRaycasts = false;
     }
 
@@ -197,4 +195,11 @@ public class MineFinder : AbstractWindow
     {
         base.OnClose();
     }
+}
+
+public class FirstStageBattle : GameEvent
+{
+}
+public class FirstStageBattleEnd : GameEvent
+{
 }

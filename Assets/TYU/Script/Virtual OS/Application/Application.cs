@@ -25,7 +25,6 @@ namespace TYU.Script.Virtual_OS.Application
         private bool _isClicked;
         private ApplicationMover _mover;
         private bool _isDown;
-        private bool _openedOnce;
         
 
         private AbstractWindow _myWindow;
@@ -47,18 +46,20 @@ namespace TYU.Script.Virtual_OS.Application
             IndividualEventBus<ApplicationSO>.Subscribe(myData, Open);
             EventBus<ClickServerEvent>.Subscribe(ClickServer);
             EventSystem.current.pixelDragThreshold = 2;
+            var window = Instantiate(myData.Window, _manager.WindowCanvas.transform);
+            _myWindow = window;
+            _myWindow.Init();
+            _myWindow.gameObject.SetActive(false);
             if (myData.LockInTaskBar)
                 LockInTaskBar();
         }
 
         private void LockInTaskBar()
         {
-            var window = Instantiate(myData.Window, _manager.WindowCanvas.transform);
-            _myWindow = window;
+            
             var tb = _manager.MakeTbApp(myData, _myWindow);
-            _myWindow.Init(tb);
+            _myWindow.Commit(tb);
             _myWindow.gameObject.SetActive(false);
-            _openedOnce = true;
         }
 
         public void MouseEnter() => backGround.color = selectColor;
@@ -78,15 +79,6 @@ namespace TYU.Script.Virtual_OS.Application
 
         public void Open()
         {
-            if (!_openedOnce)
-            {
-                var window = Instantiate(myData.Window, _manager.WindowCanvas.transform);
-                _myWindow = window;
-                var tb = _manager.MakeTbApp(myData, _myWindow);
-                _myWindow.Init(tb);
-                _openedOnce = true;
-            }
-
             if (!_manager.CheckTbApp(myData))
             {
                 var tb = _manager.MakeTbApp(myData, _myWindow);

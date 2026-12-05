@@ -9,7 +9,6 @@ namespace TYU.Script.Virtual_OS.Virus.Viruses
         [field: SerializeField] public StillUsingComputer Warning { get; private set; }
         [field: SerializeField] public MemezNotepad Notepad { get; private set; }
         [field: SerializeField] public MemezScreenEffects Effects { get; private set; }
-        [field: SerializeField] public MemezDetection Detection { get; private set; }
 
         private Font _font;
         private EventSystem _input;

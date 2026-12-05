@@ -25,6 +25,12 @@ public class GgaturiTokController : AbstractWindow
         _defaultHeight = _areaRtTrm.sizeDelta.y;
     }
 
+    protected override void Setting()
+    {
+        base.Setting();
+        PushNewMessage(firstMessage);
+    }
+
     private void OnDestroy()
     {
         EventBus<MessageChoosesData>.Unsubscribe(GetSenderMessage);

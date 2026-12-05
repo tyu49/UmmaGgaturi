@@ -24,13 +24,11 @@ namespace TYU.Script.Virtual_OS.Calculator
 
         private void EndBattle(FirstStageBattleEnd obj)
         {
-            if (obj.Battle.Includes(this))
                 group.blocksRaycasts = false;
         }
 
         private void StartBattle(FirstStageBattle obj)
         {
-            if (obj.Includes(this))
                 group.blocksRaycasts = true;
         }
     }
