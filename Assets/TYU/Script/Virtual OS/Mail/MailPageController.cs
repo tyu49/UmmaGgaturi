@@ -5,16 +5,10 @@ namespace TYU.Script.Virtual_OS.Mail
 {
     public class MailPageController : MonoBehaviour
     {
-        private readonly List<MailPage> _pages = new();
+        [SerializeField] private List<MailPage> _pages;
 
         private void Awake()
         {
-            foreach (Transform child in transform)
-            {
-                if (child.TryGetComponent<MailPage>(out var page))
-                    _pages.Add(page);
-            }
-
             foreach (var page in _pages)
             {
                 if (page != null)
@@ -30,9 +24,6 @@ namespace TYU.Script.Virtual_OS.Mail
                     page.OnPageClicked -= TryChangePage;
             }
         }
-
-        public void AddPage(MailPage page) => _pages.Add(page);
-
         public void TryChangePage(MailPage page)
         {
             if (!isActiveAndEnabled || page == null || !_pages.Contains(page))
