@@ -1,0 +1,7 @@
+PASS: optional damage callbacks occur only while active; multiple colliders deduplicated.
+PASS: 15 authored ParticleSystems; native emission, velocity, noise, trails, activation burst; simulated particle population verified.
+PASS: caller-supplied radius/timings, warning/active/fade, early stop, clean completion, parameter-only inversion API.
+PASS: warning/activation/active/fade and top-down renders; lossless animated particle preview produced.
+Canvas diagnostic: peak=1, camera=(30000.00, 30000.00, -5.00), visual=(30000.00, 30000.00, 0.00), particles=113, active bounds=Center: (30000.00, 30000.00, 0.00), Extents: (1.53, 1.53, 1.53)
+PASS Canvas: same native ParticleSystems rendered into non-blocking Canvas view; independent render target per effect.
+PASS: standalone prefab; EffectManager contains screen inversion only and has no infection methods or serialized effect settings.

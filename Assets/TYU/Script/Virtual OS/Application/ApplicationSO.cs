@@ -11,6 +11,7 @@ namespace TYU.Script.Virtual_OS.Application
         [field:SerializeField] public string Name { get; private set; }
         [field:SerializeField] public AbstractWindow Window { get; private set; }
         [field: SerializeField] public bool LockInTaskBar { get; private set; }
+        [field: SerializeField] public Application BaseApp { get; private set; }
 
     }
 }

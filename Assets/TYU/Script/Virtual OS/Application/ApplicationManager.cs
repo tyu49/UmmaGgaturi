@@ -13,9 +13,7 @@ namespace TYU.Script.Virtual_OS.Application
         [SerializeField] private Canvas pointCanvas;
         [SerializeField] private Canvas applicationCanvas;
         [field : SerializeField] public Canvas WindowCanvas { get;private set; }
-        [SerializeField] private Application appBase;
         [field : SerializeField] public ApplicationMover appMover { get; private set; }
-        [SerializeField] private ApplicationSO testSo;
         [SerializeField] private TaskBarManager tBManager;
         [SerializeField]private PointMaker _pointMaker;
         private List<AppPoint> _points;
@@ -46,9 +44,10 @@ namespace TYU.Script.Virtual_OS.Application
                     var point = _points[x + y*18];
                     if (point.curApp == null)
                     {
-                        
-                        var newApp = Instantiate(appBase, applicationCanvas.transform);
+                        var newApp = Instantiate(data.Data.BaseApp, applicationCanvas.transform);
                         newApp.Initialize(data.Data, point, this);
+                        if (data.OpenAfterInstall)
+                            newApp.Open();
                         isEnd = true;
                         break;
                     }
@@ -61,16 +60,16 @@ namespace TYU.Script.Virtual_OS.Application
         public bool CheckTbApp(ApplicationSO data) => tBManager.CheckApp(data);
         public TaskBarApplication MakeTbApp(ApplicationSO data, AbstractWindow window) => tBManager.MakeNewApp(data, window);
 
-        [ContextMenu("test")]
-        public void tets() => TryMakeApplication(new MakeNewApp(testSo));
     }
 
     public class MakeNewApp
     {
-        public MakeNewApp(ApplicationSO data)
+        public MakeNewApp(ApplicationSO data, bool openAfterInstall = false)
         {
             Data = data;
+            OpenAfterInstall = openAfterInstall;
         }
         public ApplicationSO Data { get; private set; }
+        public bool OpenAfterInstall { get; }
     }
 }

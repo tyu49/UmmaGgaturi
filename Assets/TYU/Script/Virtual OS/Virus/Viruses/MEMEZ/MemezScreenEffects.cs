@@ -1,6 +1,5 @@
 using System.Collections;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace TYU.Script.Virtual_OS.Virus.Viruses
 {
@@ -8,7 +7,7 @@ namespace TYU.Script.Virtual_OS.Virus.Viruses
     {
         [SerializeField] private GameObject flash;
         [SerializeField] private RectTransform errors;
-        [SerializeField] private ErrorWindow errorPrefab;
+        [SerializeField] private RectTransform errorPanel;
 
         private static readonly Vector2[] ErrorPositions =
         {
@@ -39,20 +38,11 @@ namespace TYU.Script.Virtual_OS.Virus.Viruses
 
         private void ShowErrorAt(Vector2 position)
         {
-            var error = Instantiate(errorPrefab, errors, false);
-            var rect = (RectTransform)error.transform;
+            var rect = Instantiate(errorPanel, errors, false);
             rect.anchorMin = position;
             rect.anchorMax = position;
             rect.anchoredPosition = Vector2.zero;
-            rect.sizeDelta = new Vector2(390f, 190f);
-            rect.localScale = Vector3.one * 0.8f;
-
-            if (error.TryGetComponent<Image>(out var backdrop))
-                backdrop.enabled = false;
-            var group = error.gameObject.AddComponent<CanvasGroup>();
-            group.interactable = false;
-            group.blocksRaycasts = false;
-            error.ShowErrorWindow();
+            rect.localScale = Vector3.one * 0.68f;
         }
     }
 }

@@ -24,11 +24,11 @@ namespace TYU.Script.Virtual_OS.DownloadPanel
 
         public VirusEnum GetVirusState()
         {
-            if (IsVirusWhenActivate && CurrentState)
+            if (!IsEssential && IsVirusWhenActivate == CurrentState)
                 return virusType;
             return VirusEnum.None;
         }
-        public bool EssentialCheck() => IsEssential == CurrentState;
+        public bool EssentialCheck() => !IsEssential || CurrentState;
         public void OnPointerClick(PointerEventData eventData)
         {
             ChangeState(!CurrentState);
@@ -45,7 +45,7 @@ namespace TYU.Script.Virtual_OS.DownloadPanel
         public bool GetDownloadLoaderData(out DownloadLoaderData data)
         {
             data = downloadData;
-            return data.IsUsing;
+            return data != null && data.IsUsing;
         }
         
         

@@ -89,9 +89,8 @@ namespace SUNFISHH.Scripts
         private Camera _cam;
         
 
-        public void Init(TaskBarApplication taskBar)
+        public void Init()
         {
-            _taskBarApplication = taskBar;
             Setting();
         }
         

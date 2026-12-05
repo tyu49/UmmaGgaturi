@@ -25,6 +25,12 @@ public class GgaturiTokController : AbstractWindow
         _defaultHeight = _areaRtTrm.sizeDelta.y;
     }
 
+    protected override void Setting()
+    {
+        base.Setting();
+        PushNewMessage(firstMessage);
+    }
+
     private void OnDestroy()
     {
         EventBus<MessageChoosesData>.Unsubscribe(GetSenderMessage);
@@ -33,11 +39,12 @@ public class GgaturiTokController : AbstractWindow
 
     private void Start()
     {
-        PushNewMessage(firstMessage);
+        // PushNewMessage(firstMessage);
         EventBus<MessageChoosesData>.Subscribe(GetSenderMessage);
     }
     public void PushNewMessage(MessageSO data)
     {
+        Debug.Log(data);
         var nwMsg = Instantiate(data.MyMessage, areaTrm);
         nwMsg.Initialize(data, this);
         _messagesList.Add(nwMsg);
