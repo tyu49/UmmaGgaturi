@@ -57,7 +57,5 @@ public class GgaturiTokController : AbstractWindow
             nwMsg.MakeNewEvent();
         }
     }
-    [ContextMenu("Tsetsdf")]
-
     private void GetSenderMessage(MessageChoosesData data) => PushNewMessage(data.data);
 }

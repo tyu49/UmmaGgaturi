@@ -4,7 +4,7 @@ using UnityEngine.EventSystems;
 
 namespace TYU.Script.Virtual_OS.Mail
 {
-    public class MailPage : MonoBehaviour, IPointerClickHandler
+    public class MailPage : MonoBehaviour
     {
         [SerializeField] private CanvasGroup myPage;
 
@@ -12,13 +12,11 @@ namespace TYU.Script.Virtual_OS.Mail
 
         internal bool HasContent => myPage != null;
 
-        public void OnPointerClick(PointerEventData eventData)
+        public void TryShow()
         {
-            if (eventData.button == PointerEventData.InputButton.Left)
-                TryShow();
+            Debug.Log(3);
+            OnPageClicked?.Invoke(this);
         }
-
-        public void TryShow() => OnPageClicked?.Invoke(this);
 
         public void ChangePage(bool visible)
         {
