@@ -4887,7 +4887,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 753326107262153769}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -9720}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -5092,7 +5092,7 @@ MonoBehaviour:
   - {fileID: 1412890750220411632}
   - {fileID: 3044475331971047037}
   - {fileID: 2308725576516887623}
-  firstBattleEvent: {fileID: 0}
+  firstStageEvent: {fileID: 0}
   startOnSceneLoad: 1
   columns: 9
   mineCount: 10
