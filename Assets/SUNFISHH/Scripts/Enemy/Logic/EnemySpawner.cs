@@ -29,6 +29,9 @@ namespace SUNFISHH.Scripts.Enemy
         [SerializeField] private float maxDanger = 100f;
         [SerializeField, Range(0f, 1f)] private float testDanger01; // VirusManager 없을 때 사용
 
+        [SerializeField] private float maxDamageRate = 1.5f; // 위험도 최대일 때 공격력 배율
+        [SerializeField] private float minCoolTimeRate = 0.7f; // 위험도 최대일 때 공격 간격 배율
+
         [Header("Spawn")]
         [SerializeField] private int startCount = 1;
         [SerializeField] private int maxCount = 20; // 증식 포함 모든 종류 합친 최대 수
@@ -44,6 +47,7 @@ namespace SUNFISHH.Scripts.Enemy
         private float _nextSpawnTime;
         private PlayerAgent _player;
         private VirusManager _virusManager;
+        private VirusDangerController _dangerController;
 
         private int RangeMask => rangeLayer.value != 0 ? rangeLayer.value : LayerMask.GetMask("Range");
 
@@ -52,7 +56,7 @@ namespace SUNFISHH.Scripts.Enemy
             get
             {
                 if (_virusManager == null) return testDanger01;
-                return maxDanger <= 0f ? 0f : Mathf.Clamp01(_virusManager.GetVirusDanger(dangerSource) / maxDanger);
+                return maxDanger <= 0f ? 0f : Mathf.Clamp01(_virusManager.GetDanger(dangerSource) / maxDanger);
             }
         }
 
@@ -70,11 +74,20 @@ namespace SUNFISHH.Scripts.Enemy
         private void Update()
         {
             if (_player != null && _player.IsDead) return;
+            ApplyDanger();
             if (spawnInterval <= 0f || Time.time < _nextSpawnTime) return;
 
             _nextSpawnTime = Time.time + Mathf.Lerp(spawnInterval, minSpawnInterval, Danger01);
             _alive.RemoveAll(e => e == null);
             if (_alive.Count < TargetCount) SpawnRandom();
+        }
+
+        private void ApplyDanger()
+        {
+            float damageRate = Mathf.Lerp(1f, maxDamageRate, Danger01);
+            float coolTimeRate = Mathf.Lerp(1f, minCoolTimeRate, Danger01);
+            foreach (var enemy in _alive)
+                if (enemy != null) enemy.SetAttackRate(damageRate, coolTimeRate);
         }
 
         private void Resolve()
@@ -101,6 +114,7 @@ namespace SUNFISHH.Scripts.Enemy
             if (target != null) _player = target.GetComponent<PlayerAgent>();
 
             _virusManager = FindAnyObjectByType<VirusManager>();
+            _dangerController = FindAnyObjectByType<VirusDangerController>();
         }
         
         private void CreatePools()
@@ -166,6 +180,7 @@ namespace SUNFISHH.Scripts.Enemy
             enemy.Died += OnEnemyDied;
             enemy.ProliferateRequested -= OnProliferateRequested;
             enemy.ProliferateRequested += OnProliferateRequested;
+            if (_dangerController != null) _dangerController.Watch(enemy);
             _alive.Add(enemy);
             _entryIndex[enemy] = index;
             return enemy;

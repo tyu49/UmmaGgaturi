@@ -2,7 +2,6 @@ using UnityEngine;
 
 namespace SUNFISHH.Scripts.System
 {
-    // 히트스톱과 일시정지(패배)가 timeScale을 서로 덮어쓰지 않게 관리
     public static class TimeController
     {
         private static int _hitStopCount;

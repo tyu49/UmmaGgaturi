@@ -20,8 +20,7 @@ namespace SUNFISHH.Scripts
         
         public bool IsOpen => _isOpen;
         public bool IsMax => _isMaxClick;
-
-        // 전체화면 중인 창
+        
         private static AbstractWindow _maxWindow;
         private static bool HasMaxWindow => _maxWindow != null && _maxWindow.gameObject.activeInHierarchy;
         public static bool IsBlockedBy(AbstractWindow self) => HasMaxWindow && _maxWindow != self;
@@ -155,8 +154,7 @@ namespace SUNFISHH.Scripts
         }
 
         public void BringToFront() => transform.SetAsLastSibling();
-
-        // 이동범위를 창 전체로
+        
         private void ExpandRange()
         {
             if (_range == null || _range.size == _rectTransform.rect.size) return;
@@ -170,8 +168,7 @@ namespace SUNFISHH.Scripts
             _range.size = _rangeSize;
             _range.offset = _rangeOffset;
         }
-
-        // 다른 창이 위로 오면 다시 맨 앞으로
+        
         private void KeepFront()
         {
             Transform parent = transform.parent;

@@ -10,7 +10,7 @@ namespace SUNFISHH.Scripts.Player.Weapon
         [SerializeField] private CloneUnit _clonePrefab;
         [SerializeField] private Projectile _shotPrefab;
         [SerializeField] private int _maxCount = 3;
-        [SerializeField] private float _cloneMaxHp = 5f;
+        [SerializeField] private float _cloneMaxHp = 50f;
         [SerializeField] private int _shotPrewarm = 6;
 
         private readonly List<CloneUnit> _clones = new();

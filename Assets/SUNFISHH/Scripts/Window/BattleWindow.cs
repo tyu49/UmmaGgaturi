@@ -6,7 +6,6 @@ using UnityEngine;
 
 namespace SUNFISHH.Scripts
 {
-    // 전투 창. 플레이어 패배 처리 담당
     public class BattleWindow : AbstractWindow
     {
         [Header("Battle Settings")]

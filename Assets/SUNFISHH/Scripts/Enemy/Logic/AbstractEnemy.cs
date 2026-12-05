@@ -34,13 +34,16 @@ namespace SUNFISHH.Scripts.Enemy
         public StatusEffectModule Status { get; private set; }
         public float SpawnTime { get; private set; }
 
-        public bool CanAttack => Time.time >= LastAttackTime + data.AttackCoolTime;
+        public bool CanAttack => Time.time >= LastAttackTime + data.AttackCoolTime * _coolTimeRate;
+        public int AttackDamage => Mathf.RoundToInt(data.AttackDamage * _damageRate);
 
         public event Action<AbstractEnemy, int> Attacked;   // 공격 판정 순간 (적, 데미지)
         public event Action<AbstractEnemy> Died;
         public event Action<AbstractEnemy> ProliferateRequested; // 같은 종류 1마리 추가 요청
 
         private bool _proliferated;
+        private float _damageRate = 1f;
+        private float _coolTimeRate = 1f;
         private Transform _mainTarget; // 플레이어
 
         private Action<AbstractEnemy> _despawnHandler;
@@ -325,6 +328,12 @@ namespace SUNFISHH.Scripts.Enemy
 
         #region 공격 / 피격 / 사망
         
+        public void SetAttackRate(float damageRate, float coolTimeRate)
+        {
+            _damageRate = damageRate;
+            _coolTimeRate = coolTimeRate;
+        }
+
         public virtual bool PerformAttack()
         {
             return TryAttackTarget(data.AttackRange * 1.1f);
@@ -337,11 +346,11 @@ namespace SUNFISHH.Scripts.Enemy
 
             if (TargetTrm.TryGetComponent(out CloneUnit clone))
             {
-                clone.TakeDamage(data.AttackDamage);
+                clone.TakeDamage(AttackDamage);
                 return true;
             }
 
-            Attacked?.Invoke(this, data.AttackDamage);
+            Attacked?.Invoke(this, AttackDamage);
             return true;
         }
         

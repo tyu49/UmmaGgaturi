@@ -4,7 +4,6 @@ using UnityEngine;
 
 namespace SUNFISHH.Scripts.Status
 {
-    // 기절, 화상, 이동 저하, 보호막 공통 처리
     public class StatusEffectModule : MonoBehaviour
     {
         private class StatusData
@@ -25,13 +24,11 @@ namespace SUNFISHH.Scripts.Status
 
         public bool IsStunned => Has(StatusType.Stun);
         public float ShieldAmount => Has(StatusType.Shield) ? _statuses[StatusType.Shield].Value : 0f;
-
-        // 이동 저하 value = 감소 비율 (0.5 = 50% 감속)
+        
         public float SpeedMultiplier => Has(StatusType.Slow) ? 1f - Mathf.Clamp01(_statuses[StatusType.Slow].Value) : 1f;
 
         public bool Has(StatusType type) => _statuses.ContainsKey(type);
-
-        // Burn: 틱당 데미지, Slow: 감소 비율, Shield: 흡수량, Stun: 미사용
+        
         public void Apply(StatusType type, float duration, float value = 0f)
         {
             if (duration <= 0f) return;
@@ -66,8 +63,7 @@ namespace SUNFISHH.Scripts.Status
             _expired.AddRange(_statuses.Keys);
             foreach (var type in _expired) Remove(type);
         }
-
-        // 보호막이 먼저 데미지를 흡수하고 남은 데미지 반환
+        
         public float AbsorbDamage(float damage)
         {
             if (damage <= 0f || !_statuses.TryGetValue(StatusType.Shield, out var shield)) return damage;

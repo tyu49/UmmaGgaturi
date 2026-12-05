@@ -3,10 +3,9 @@ using UnityEngine;
 
 namespace SUNFISHH.Scripts.Player
 {
-    // 플레이어 안정성(HP)
     public class StabilityModule : MonoBehaviour
     {
-        [SerializeField, Min(1)] private int _maxStability = 10;
+        [SerializeField, Min(1)] private int _maxStability = 100;
         [SerializeField] private float _invincibleTime = 1f;
 
         public int MaxStability => _maxStability;

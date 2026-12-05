@@ -1,4 +1,4 @@
-﻿namespace SUNFISHH.Scripts.Enemy
+namespace SUNFISHH.Scripts.Enemy
 {
     public class CommonEnemy : AbstractEnemy
     {

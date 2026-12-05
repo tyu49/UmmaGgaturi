@@ -18,7 +18,7 @@ namespace SUNFISHH.Scripts.Player.Weapon
         [SerializeField] private float _shotRadius = 5f;
 
         [Header("UI")]
-        [SerializeField] private RectTransform _hpFill; // anchorMax.x로 길이 조절
+        [SerializeField] private RectTransform _hpFill; 
 
         private BoxCollider2D _range;
         private LayerMask _whatIsEnemy;

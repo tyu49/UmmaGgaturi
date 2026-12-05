@@ -30,8 +30,7 @@ namespace SUNFISHH.Scripts.Player.Weapon
             if (_owner == null) _owner = FindAnyObjectByType<PlayerAgent>();
             _prevPos = transform.position;
         }
-
-        // 이동 방향. 멈추면 마지막 방향 유지
+        
         private void LateUpdate()
         {
             Vector2 pos = transform.position;
@@ -73,8 +72,7 @@ namespace SUNFISHH.Scripts.Player.Weapon
             rect = AbstractAgent.GetWorldRect(_owner.CurRange);
             return true;
         }
-
-        // 상성이면 2배 + 치명타 표시
+        
         public static void DealDamage(AbstractEnemy enemy, float damage, Vector2 hitFrom, VaccineType type, bool interrupt = true)
         {
             bool isWeak = type != VaccineType.None && enemy.Data != null && enemy.Data.Weakness == type;

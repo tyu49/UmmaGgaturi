@@ -48,8 +48,7 @@ namespace SUNFISHH.Scripts.Player.Weapon
                     DealDamage(enemy, attackPower * _bonusAttackPower, _beamStart, Type);
             }
         }
-
-        // 같은 창의 가장 가까운 적 방향, 없으면 이동 방향
+        
         private Vector2 GetAutoAimDir(Vector2 origin)
         {
             if (!TryGetRangeRect(out Rect rect)) return AimDir;
