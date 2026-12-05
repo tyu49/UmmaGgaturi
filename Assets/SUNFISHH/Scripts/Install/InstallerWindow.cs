@@ -49,8 +49,7 @@ namespace SUNFISHH.Scripts.Install
             if (_isCompleting) return;
             loader.CancelDownload();
         }
-
-        // 설치 중엔 닫지 않고 옵션 화면으로 복귀
+        
         public override void CloseWindow()
         {
             if (_isCompleting) return;

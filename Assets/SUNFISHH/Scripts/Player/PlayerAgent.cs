@@ -46,6 +46,7 @@ namespace SUNFISHH.Scripts.Player
         [SerializeField] private float _knockbackDistance = 40f;
         [SerializeField] private float _knockbackDuration = 0.12f;
         [SerializeField] private FeedbackPlayer _hitFeedback;
+        private BlinkFeedback _blink;
 
         private StabilityModule _stability;
         public StabilityModule Stability => _stability;
@@ -65,6 +66,16 @@ namespace SUNFISHH.Scripts.Player
             _stability.OnDead += HandleDead;
             _status.OnBurnTick += HandleBurnTick;
             if (_hitFeedback == null) _hitFeedback = GetComponentInChildren<FeedbackPlayer>();
+            if (_hitFeedback != null) _hitFeedback.TryGetComponent(out _blink);
+
+            foreach (var item in _weaponPrefabs)
+            {
+                var obj = Instantiate(item, _weaponParent);
+                _weaponCompo.Add(obj);
+                obj.gameObject.SetActive(false);
+            }
+
+            Cursor.visible = false;
         }
 
         private void OnDestroy()
@@ -78,13 +89,7 @@ namespace SUNFISHH.Scripts.Player
             transform.position = _moveRange[0].transform.position;
             _curRange = _moveRange[0];
 
-            foreach (var item in _weaponPrefabs)
-            {
-                var obj = Instantiate(item, _weaponParent);
-                _weaponCompo.Add(obj);
-                obj.gameObject.SetActive(false);
-            }
-            
+            if (_curWeapon != null) _curWeapon.gameObject.SetActive(false);
             _curWeapon = _weaponCompo[0];
             _curWeapon.gameObject.SetActive(true);
         }
@@ -92,6 +97,9 @@ namespace SUNFISHH.Scripts.Player
         private void Update()
         {
             if (IsDead || Time.timeScale <= 0f) return;
+
+            var maxRange = AbstractWindow.MaxRange;
+            if (maxRange != null && _curRange != maxRange) ChangeRange(maxRange);
 
             if (_status.IsStunned)
             {
@@ -163,8 +171,7 @@ namespace SUNFISHH.Scripts.Player
             IsDashing = false;
             StunAround();
         }
-
-        // 대시 끝 지점 주변 적 기절
+        
         private void StunAround()
         {
             foreach (var col in Physics2D.OverlapCircleAll(transform.position, _dashStunRadius, _whatIsEnemy))
@@ -228,10 +235,9 @@ namespace SUNFISHH.Scripts.Player
             return pos;
         }       
         
-        // 현재 창 기준 dir 방향(±60도)에서 가장 가까운 창으로 이동
         private void TryChangeRange(Vector2 dir)
         {
-            if (_curRange == null) return;
+            if (_curRange == null || AbstractWindow.MaxRange != null) return;
 
             Vector2 origin = GetWorldRect(_curRange).center;
             BoxCollider2D next = null;
@@ -251,11 +257,17 @@ namespace SUNFISHH.Scripts.Player
                 }
             }
 
-            if (next == null) return;
+            if (next != null) ChangeRange(next);
+        }
 
+        private void ChangeRange(BoxCollider2D next)
+        {
             _curRange = next;
             moveCompo.StopKnockback();
             moveCompo.SetPosition(ClampInRect(GetWorldRect(next), transform.position));
+
+            var window = next.GetComponentInParent<AbstractWindow>();
+            if (window != null) window.BringToFront();
         }
 
         private void KeyBoardValue()
@@ -300,8 +312,7 @@ namespace SUNFISHH.Scripts.Player
 
             if (_hitFeedback != null) _hitFeedback.PlayAllFeedback(damage);
         }
-
-        // 보호막 흡수 후 안정성 감소
+        
         private bool ApplyDamage(float damage)
         {
             if (IsDead || _stability.IsInvincible) return false;
@@ -334,6 +345,7 @@ namespace SUNFISHH.Scripts.Player
             _curWeapon.gameObject.SetActive(false);
             _curWeapon = _weaponCompo[index];
             _curWeapon.gameObject.SetActive(true);
+            if (_blink != null) _blink.Blink(_curWeapon.ChangeColor);
         }
     }
 }

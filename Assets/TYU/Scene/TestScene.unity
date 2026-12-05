@@ -353,7 +353,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1036516754
 RectTransform:
   m_ObjectHideFlags: 0
@@ -883,10 +883,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: GO TO HELL
+  m_text: "\uAC00\uAE30\uAC00\uAD6D"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 701268280e92ec641b6bbf18be5159e6, type: 2}
-  m_sharedMaterial: {fileID: 6559532932368788420, guid: 701268280e92ec641b6bbf18be5159e6, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 982ad9a99f0acfe428c4e6d37b229d08, type: 2}
+  m_sharedMaterial: {fileID: -3960964384332497460, guid: 982ad9a99f0acfe428c4e6d37b229d08, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -910,8 +910,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 24
-  m_fontSizeBase: 24
+  m_fontSize: 16
+  m_fontSizeBase: 16
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -1015,49 +1015,67 @@ MonoBehaviour:
   sequence:
   - <Image>k__BackingField: {fileID: 21300000, guid: 60b0e0c6fb37a0841921694611774b61, type: 3}
     <HasText>k__BackingField: 1
-    <Text>k__BackingField: Hello!!!
+    <Text>k__BackingField: "\uC548\uB155\uD558\uC138\uC694!"
     <Auto>k__BackingField: 1
     <Delay>k__BackingField: 1
-  - <Image>k__BackingField: {fileID: 21300000, guid: 855f86089bbb6264eb8748b634f521e0, type: 3}
-    <HasText>k__BackingField: 1
-    <Text>k__BackingField: My name is bonzi
-    <Auto>k__BackingField: 1
-    <Delay>k__BackingField: 1.4
-  - <Image>k__BackingField: {fileID: 21300000, guid: cf14d01978c3eb845a1f8c881714cd2b, type: 3}
-    <HasText>k__BackingField: 1
-    <Text>k__BackingField: I have something to tell you
-    <Auto>k__BackingField: 1
-    <Delay>k__BackingField: 2
+    <MakeNewWindow>k__BackingField: 0
+    <Window>k__BackingField: {fileID: 0}
   - <Image>k__BackingField: {fileID: 21300000, guid: 942b2821fbf7417478548e37f62a33bc, type: 3}
     <HasText>k__BackingField: 1
-    <Text>k__BackingField: It is so important
-    <Auto>k__BackingField: 1
-    <Delay>k__BackingField: 1
+    <Text>k__BackingField: "\uC11C\uBE44\uC2A4\uB97C \uC774\uC6A9\uD558\uAE30 \uC704\uD574 \uC774\uBA54\uC77C\uC744 \uC54C\uB824\uC8FC\uC138\uC694."
+    <Auto>k__BackingField: 0
+    <Delay>k__BackingField: 1.4
+    <MakeNewWindow>k__BackingField: 1
+    <Window>k__BackingField: {fileID: 1961277860443507330, guid: c77154a095413ff47a61e9ac826db174, type: 3}
+  - <Image>k__BackingField: {fileID: 21300000, guid: 855f86089bbb6264eb8748b634f521e0, type: 3}
+    <HasText>k__BackingField: 1
+    <Text>k__BackingField: "\uC774\uB984\uC740 \uBB34\uC5C7\uC778\uAC00\uC694?"
+    <Auto>k__BackingField: 0
+    <Delay>k__BackingField: 2
+    <MakeNewWindow>k__BackingField: 1
+    <Window>k__BackingField: {fileID: 1961277860443507330, guid: cab43e96afd575f4cbf40c85f23281f9, type: 3}
   - <Image>k__BackingField: {fileID: 21300000, guid: cf14d01978c3eb845a1f8c881714cd2b, type: 3}
     <HasText>k__BackingField: 1
-    <Text>k__BackingField: ......
+    <Text>k__BackingField: "\uD655\uC778 \uC911\uC785\uB2C8\uB2E4..."
     <Auto>k__BackingField: 1
-    <Delay>k__BackingField: 0.8
+    <Delay>k__BackingField: 1
+    <MakeNewWindow>k__BackingField: 0
+    <Window>k__BackingField: {fileID: 0}
   - <Image>k__BackingField: {fileID: 21300000, guid: 45d53abd2f4763e4cb50144889d56ad3, type: 3}
     <HasText>k__BackingField: 1
-    <Text>k__BackingField: wwwwww
+    <Text>k__BackingField: "\u314B\u314B\u314B\u314B\u314B\u314B\u314B"
     <Auto>k__BackingField: 1
     <Delay>k__BackingField: 0.8
+    <MakeNewWindow>k__BackingField: 0
+    <Window>k__BackingField: {fileID: 0}
   - <Image>k__BackingField: {fileID: 21300000, guid: 7a37f36a21f1a724f87c3a956a3dbc4c, type: 3}
     <HasText>k__BackingField: 1
-    <Text>k__BackingField: wwwwwwwwwwwwwww
+    <Text>k__BackingField: "\u314B\u314B\u314B\u314B\u314B\u314B\u314B\u314B\u314B\u314B\u314B\u314B"
     <Auto>k__BackingField: 1
     <Delay>k__BackingField: 0.8
+    <MakeNewWindow>k__BackingField: 0
+    <Window>k__BackingField: {fileID: 0}
   - <Image>k__BackingField: {fileID: 21300000, guid: c8caeb13e31239a4d88e4b19118de71e, type: 3}
     <HasText>k__BackingField: 1
-    <Text>k__BackingField: so........
+    <Text>k__BackingField: "\uC774\uC81C...."
     <Auto>k__BackingField: 1
     <Delay>k__BackingField: 2
+    <MakeNewWindow>k__BackingField: 0
+    <Window>k__BackingField: {fileID: 0}
   - <Image>k__BackingField: {fileID: 21300000, guid: a3c5f02dba8829146b0e276ebd981485, type: 3}
     <HasText>k__BackingField: 1
-    <Text>k__BackingField: GO TO HELL
+    <Text>k__BackingField: "\uC8FD\uC744 \uC2DC\uAC04\uC774\uB2E4!!"
+    <Auto>k__BackingField: 1
+    <Delay>k__BackingField: 2
+    <MakeNewWindow>k__BackingField: 0
+    <Window>k__BackingField: {fileID: 0}
+  - <Image>k__BackingField: {fileID: 21300000, guid: a3c5f02dba8829146b0e276ebd981485, type: 3}
+    <HasText>k__BackingField: 0
+    <Text>k__BackingField: 
     <Auto>k__BackingField: 0
     <Delay>k__BackingField: 0.8
+    <MakeNewWindow>k__BackingField: 0
+    <Window>k__BackingField: {fileID: 0}
 --- !u!224 &2065061504 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 360273656434415723, guid: 79378367fcff4974388caff0150467cf, type: 3}
@@ -1155,10 +1173,30 @@ PrefabInstance:
       propertyPath: m_Name
       value: Virtaul OS
       objectReference: {fileID: 0}
+    - target: {fileID: 1022646799835679718, guid: 79378367fcff4974388caff0150467cf, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2113653514367729319, guid: 79378367fcff4974388caff0150467cf, type: 3}
       propertyPath: <type>k__BackingField
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3068675456137836389, guid: 79378367fcff4974388caff0150467cf, type: 3}
+      propertyPath: defaultApps.Array.size
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 3068675456137836389, guid: 79378367fcff4974388caff0150467cf, type: 3}
+      propertyPath: 'defaultApps.Array.data[1]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 4f966f8ae4431344a8c35dde644eaa54, type: 2}
+    - target: {fileID: 3068675456137836389, guid: 79378367fcff4974388caff0150467cf, type: 3}
+      propertyPath: 'defaultApps.Array.data[2]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 4533fe7904381e54f9e213eb1b8d9ca4, type: 2}
+    - target: {fileID: 3068675456137836389, guid: 79378367fcff4974388caff0150467cf, type: 3}
+      propertyPath: 'defaultApps.Array.data[3]'
+      value: 
+      objectReference: {fileID: 11400000, guid: cf1704e00d0775c40b77598d49104aaf, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:

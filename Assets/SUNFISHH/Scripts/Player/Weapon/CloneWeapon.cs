@@ -5,7 +5,6 @@ using UnityEngine.InputSystem;
 
 namespace SUNFISHH.Scripts.Player.Weapon
 {
-    // 분신: 클릭 위치에 설치. 최대치면 가장 오래된 분신을 교체하고 HP 계승
     public class CloneWeapon : AbstractWeapon
     {
         [SerializeField] private CloneUnit _clonePrefab;

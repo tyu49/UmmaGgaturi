@@ -23,45 +23,26 @@ namespace TYU.Script.Virtual_OS.DownloadPanel
             _checkersInGroup = boxes.ToList();
             foreach (var checker in _checkersInGroup)
                 checker.OnClicked += CheckState;
-            DisableAll();
+            CheckState();
         }
 
         public void OnPointerClick(PointerEventData eventData)
         {
-            if(_currentState) DisableAll();
-            else ChangeState(!_currentState);
+            if (eventData.button != PointerEventData.InputButton.Left)
+                return;
+
+            bool enable = !_currentState;
+            foreach (var checker in _checkersInGroup)
+                checker.ChangeState(enable);
+            CheckState();
         }
 
         private void CheckState()
         {
-            foreach (var checker in _checkersInGroup)
-            {
-                if (!checker.CurrentState)
-                {
-                    ChangeState(false);
-                    return;
-                }
-            }
-            ChangeState(true);
-        }
-
-        private void ChangeState(bool state)
-        {
-            
-            _currentState = state;
-            checkImage.enabled = _currentState;
-            if(_currentState)
-                foreach (var checker in _checkersInGroup)
-                    checker.ChangeState(true);
-        }
-
-        private void DisableAll()
-        {
-            if(_currentState)
-                foreach (var checker in _checkersInGroup)
-                    checker.ChangeState(false);
-            _currentState = false;
-            checkImage.enabled = false;
+            _currentState = _checkersInGroup.Count > 0 &&
+                _checkersInGroup.All(checker => checker.IsEssential || checker.CurrentState);
+            if (checkImage != null)
+                checkImage.enabled = _currentState;
         }
 
         private void OnDestroy()

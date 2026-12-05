@@ -6,7 +6,6 @@ using UnityEngine;
 
 namespace SUNFISHH.Scripts.Player.Weapon
 {
-    // 설치된 분신. 같은 창의 가장 가까운 적을 자동 사격, 적에게 공격받음
     public class CloneUnit : MonoBehaviour
     {
         public static readonly List<CloneUnit> Actives = new();

@@ -23,8 +23,13 @@ namespace SUNFISHH.Scripts
 
         // 전체화면 중인 창
         private static AbstractWindow _maxWindow;
-        protected static bool IsBlockedBy(AbstractWindow self) =>
-            _maxWindow != null && _maxWindow != self && _maxWindow._isOpen && _maxWindow.gameObject.activeInHierarchy;
+        private static bool HasMaxWindow => _maxWindow != null && _maxWindow.gameObject.activeInHierarchy;
+        public static bool IsBlockedBy(AbstractWindow self) => HasMaxWindow && _maxWindow != self;
+        public static BoxCollider2D MaxRange => HasMaxWindow ? _maxWindow._range : null;
+
+        private BoxCollider2D _range;
+        private Vector2 _rangeSize;
+        private Vector2 _rangeOffset;
         // protected RectTransform WindowRect => _rectTransform;
         
         [Header("Drag Settings")]
@@ -85,9 +90,8 @@ namespace SUNFISHH.Scripts
         private Camera _cam;
         
 
-        public void Init(TaskBarApplication taskBar)
+        public void Init()
         {
-            _taskBarApplication = taskBar;
             Setting();
         }
         
@@ -118,6 +122,15 @@ namespace SUNFISHH.Scripts
             _srtSize = _rectTransform.sizeDelta;
             
             _cam =  Camera.main;
+
+            foreach (var col in GetComponentsInChildren<BoxCollider2D>(true))
+            {
+                if (col.gameObject.layer != LayerMask.NameToLayer("Range")) continue;
+                _range = col;
+                _rangeSize = col.size;
+                _rangeOffset = col.offset;
+                break;
+            }
         }
 
         private void Update()
@@ -133,8 +146,29 @@ namespace SUNFISHH.Scripts
                 _dragMovementModule.UseModule();
             }*/
             
-            if (_maxWindow == this) KeepFront();
+            if (_maxWindow == this)
+            {
+                KeepFront();
+                ExpandRange();
+            }
             OnWindowUpdate();
+        }
+
+        public void BringToFront() => transform.SetAsLastSibling();
+
+        // 이동범위를 창 전체로
+        private void ExpandRange()
+        {
+            if (_range == null || _range.size == _rectTransform.rect.size) return;
+            _range.size = _rectTransform.rect.size;
+            _range.offset = _rectTransform.rect.center;
+        }
+
+        private void ResetRange()
+        {
+            if (_range == null) return;
+            _range.size = _rangeSize;
+            _range.offset = _rangeOffset;
         }
 
         // 다른 창이 위로 오면 다시 맨 앞으로
@@ -237,6 +271,7 @@ namespace SUNFISHH.Scripts
             }
             else
             {
+                ResetRange();
                 closeMax.settings.duration = closeMin.settings.duration = closePos.settings.duration = closeDelta.settings.duration = duration;
                 
                 closeMax.startValue = _rectTransform.anchorMax;
@@ -273,6 +308,14 @@ namespace SUNFISHH.Scripts
             
             _isOpen = true;
             gameObject.SetActive(true);
+            if (_isMaxClick)
+            {
+                _maxWindow = this;
+                OnStateChanged?.Invoke();
+                OnOpen();
+                return;
+            }
+
             _rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
             _rectTransform.anchorMin = new Vector2(0.5f, 0.5f);
             
@@ -297,6 +340,7 @@ namespace SUNFISHH.Scripts
             {
                 _maxWindow = null;
                 _isMaxClick = false;
+                ResetRange();
                 dragRange.gameObject.SetActive(true);
             }
             Vector2 curSize = _rectTransform.sizeDelta;

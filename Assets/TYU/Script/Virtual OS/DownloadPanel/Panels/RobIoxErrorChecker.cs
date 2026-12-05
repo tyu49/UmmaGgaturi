@@ -8,12 +8,15 @@ namespace TYU.Script.Virtual_OS.DownloadPanel.Panels
     public class RobIoxErrorChecker : AbstractErrorChecker
     {
         [SerializeField] private DownloadLoader loader;
+        [SerializeField] private bool openOnSceneLoad;
 
         protected override bool CanDrag => loader == null || !loader.IsShowing;
 
         protected override void Awake()
         {
             base.Awake();
+            if (openOnSceneLoad)
+                OpenCheck(true);
             if (loader != null)
                 loader.OnDownloadComplete += CompleteDownload;
         }
@@ -30,7 +33,7 @@ namespace TYU.Script.Virtual_OS.DownloadPanel.Panels
             }
 
             GetDataFromCheckers();
-            loader.Initialize(downloads);
+            loader.Initialize(downloads, showCompletion: true);
         }
 
         public override void OnClose()
@@ -41,13 +44,25 @@ namespace TYU.Script.Virtual_OS.DownloadPanel.Panels
             base.OnClose();
         }
 
+        public void CancelInstallation()
+        {
+            if (loader != null && loader.IsShowing)
+            {
+                loader.CancelDownload();
+                return;
+            }
+
+            CloseWindow();
+        }
+
         private void CompleteDownload()
         {
             foreach (var virus in _viruses)
             {
                 EventBus<ChangeVirusDanger>.Publish(new ChangeVirusDanger(VirusEnum.MEMEZ, 15));
             }
-            EventBus<MakeNewApp>.Publish(new MakeNewApp(downloadApp));
+            if (downloadApp != null)
+                EventBus<MakeNewApp>.Publish(new MakeNewApp(downloadApp, openAfterInstall: true));
             IndividualEventBus<VirusEnum>.Publish(VirusEnum.MEMEZ);
             Destroy(gameObject);
         }

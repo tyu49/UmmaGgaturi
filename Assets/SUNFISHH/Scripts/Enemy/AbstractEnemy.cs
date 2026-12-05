@@ -48,12 +48,15 @@ namespace SUNFISHH.Scripts.Enemy
         private readonly List<BoxCollider2D> _otherRanges = new();
         private readonly List<AbstractWindow> _otherWindows = new();
         private int _cachedSiblingCount = -1;
+        private AbstractWindow _myWindow;
+        private Collider2D _collider;
 
         #region 초기화
 
         protected override void Awake()
         {
             base.Awake();
+            _collider = GetComponent<Collider2D>();
             if (hitFeedback == null) hitFeedback = GetComponentInChildren<FeedbackPlayer>();
             if (!TryGetComponent(out StatusEffectModule status)) status = gameObject.AddComponent<StatusEffectModule>();
             Status = status;
@@ -76,6 +79,7 @@ namespace SUNFISHH.Scripts.Enemy
             }
 
             Range = range;
+            _myWindow = range != null ? range.GetComponentInParent<AbstractWindow>(true) : null;
             _mainTarget = target;
             TargetTrm = target;
             Hp = data.MaxHp;
@@ -117,8 +121,7 @@ namespace SUNFISHH.Scripts.Enemy
             Init(range, player != null ? player.transform : null);
             BindTarget(player);
         }
-
-        // Attacked 이벤트를 플레이어 피격으로 연결
+        
         public void BindTarget(PlayerAgent player)
         {
             if (player == null) return;
@@ -148,7 +151,9 @@ namespace SUNFISHH.Scripts.Enemy
         protected virtual void Update()
         {
             if (StateMachine == null) return;
-            if (Range == null) return; // 창이 사라짐
+            if (Range == null) return; 
+            
+            if (_collider != null) _collider.enabled = !AbstractWindow.IsBlockedBy(_myWindow);
 
             if (!IsDead && Status.IsStunned) return;
 
@@ -184,6 +189,7 @@ namespace SUNFISHH.Scripts.Enemy
         public bool IsInMyWindow(Vector2 point)
         {
             if (Range == null || !GetWorldRect(Range).Contains(point)) return false;
+            if (AbstractWindow.IsBlockedBy(_myWindow)) return false;
 
             Transform myWindow = WindowOf(Range);
             RefreshOtherRanges(myWindow);
@@ -278,8 +284,7 @@ namespace SUNFISHH.Scripts.Enemy
         #endregion
 
         #region 타겟
-
-        // 플레이어 감지 중이면 플레이어 우선, 아니면 감지된 분신 중 가장 가까운 대상
+        
         private void RefreshTarget()
         {
             TargetTrm = _mainTarget;
@@ -319,8 +324,7 @@ namespace SUNFISHH.Scripts.Enemy
         #endregion
 
         #region 공격 / 피격 / 사망
-
-        // EnemyAttackState에서 호출
+        
         public virtual bool PerformAttack()
         {
             return TryAttackTarget(data.AttackRange * 1.1f);
@@ -340,8 +344,7 @@ namespace SUNFISHH.Scripts.Enemy
             Attacked?.Invoke(this, data.AttackDamage);
             return true;
         }
-
-        // 플레이어 공격 쪽에서 호출. interrupt=false면 피격 경직 없음 (화상)
+        
         public virtual void TakeDamage(float damage, Vector2 hitFrom, bool interrupt = true, bool isCritical = false)
         {
             if (IsDead || StateMachine == null) return;

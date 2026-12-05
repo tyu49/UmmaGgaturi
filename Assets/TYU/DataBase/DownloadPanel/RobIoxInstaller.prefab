@@ -380,8 +380,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Download
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 982ad9a99f0acfe428c4e6d37b229d08, type: 2}
+  m_sharedMaterial: {fileID: -3960964384332497460, guid: 982ad9a99f0acfe428c4e6d37b229d08, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -725,8 +725,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: X
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 982ad9a99f0acfe428c4e6d37b229d08, type: 2}
+  m_sharedMaterial: {fileID: -3960964384332497460, guid: 982ad9a99f0acfe428c4e6d37b229d08, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -995,8 +995,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Cancel
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 982ad9a99f0acfe428c4e6d37b229d08, type: 2}
+  m_sharedMaterial: {fileID: -3960964384332497460, guid: 982ad9a99f0acfe428c4e6d37b229d08, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1283,8 +1283,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Button
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 982ad9a99f0acfe428c4e6d37b229d08, type: 2}
+  m_sharedMaterial: {fileID: -3960964384332497460, guid: 982ad9a99f0acfe428c4e6d37b229d08, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1420,8 +1420,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: RobIox
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 982ad9a99f0acfe428c4e6d37b229d08, type: 2}
+  m_sharedMaterial: {fileID: -3960964384332497460, guid: 982ad9a99f0acfe428c4e6d37b229d08, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1703,7 +1703,7 @@ MonoBehaviour:
   - {fileID: 5951604388770288455}
   - {fileID: 3527229191543314809}
   - {fileID: 3025210820303092709}
-  downloadApp: {fileID: 11400000, guid: 4533fe7904381e54f9e213eb1b8d9ca4, type: 2}
+  downloadApp: {fileID: 11400000, guid: c3f265d1cd780fc4fbe57891c439f8b6, type: 2}
   VirusType: 0
   loader: {fileID: 7227456161975391709}
 --- !u!114 &3589684182003941577
@@ -1785,8 +1785,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: _
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 982ad9a99f0acfe428c4e6d37b229d08, type: 2}
+  m_sharedMaterial: {fileID: -3960964384332497460, guid: 982ad9a99f0acfe428c4e6d37b229d08, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2292,8 +2292,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Download
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 982ad9a99f0acfe428c4e6d37b229d08, type: 2}
+  m_sharedMaterial: {fileID: -3960964384332497460, guid: 982ad9a99f0acfe428c4e6d37b229d08, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2429,8 +2429,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 982ad9a99f0acfe428c4e6d37b229d08, type: 2}
+  m_sharedMaterial: {fileID: -3960964384332497460, guid: 982ad9a99f0acfe428c4e6d37b229d08, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2641,8 +2641,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: FILE
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 982ad9a99f0acfe428c4e6d37b229d08, type: 2}
+  m_sharedMaterial: {fileID: -3960964384332497460, guid: 982ad9a99f0acfe428c4e6d37b229d08, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2778,8 +2778,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 982ad9a99f0acfe428c4e6d37b229d08, type: 2}
+  m_sharedMaterial: {fileID: -3960964384332497460, guid: 982ad9a99f0acfe428c4e6d37b229d08, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2991,8 +2991,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: D
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 982ad9a99f0acfe428c4e6d37b229d08, type: 2}
+  m_sharedMaterial: {fileID: -3960964384332497460, guid: 982ad9a99f0acfe428c4e6d37b229d08, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -3477,10 +3477,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5101285388434876438, guid: 2102186b56ad5474c9da2d5fb559f619, type: 3}
       propertyPath: virusType
-      value: -1
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5101285388434876438, guid: 2102186b56ad5474c9da2d5fb559f619, type: 3}
       propertyPath: isVirusWhenActivate
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5101285388434876438, guid: 2102186b56ad5474c9da2d5fb559f619, type: 3}
+      propertyPath: <IsVirusWhenActivate>k__BackingField
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5952004759936577491, guid: 2102186b56ad5474c9da2d5fb559f619, type: 3}
@@ -3598,10 +3602,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5101285388434876438, guid: 2102186b56ad5474c9da2d5fb559f619, type: 3}
       propertyPath: virusType
-      value: -1
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5101285388434876438, guid: 2102186b56ad5474c9da2d5fb559f619, type: 3}
       propertyPath: isVirusWhenActivate
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5101285388434876438, guid: 2102186b56ad5474c9da2d5fb559f619, type: 3}
+      propertyPath: <IsVirusWhenActivate>k__BackingField
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5952004759936577491, guid: 2102186b56ad5474c9da2d5fb559f619, type: 3}
@@ -3716,6 +3724,26 @@ PrefabInstance:
     - target: {fileID: 2523824881614538331, guid: 2102186b56ad5474c9da2d5fb559f619, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5101285388434876438, guid: 2102186b56ad5474c9da2d5fb559f619, type: 3}
+      propertyPath: virusType
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5101285388434876438, guid: 2102186b56ad5474c9da2d5fb559f619, type: 3}
+      propertyPath: downloadData.<IsUsing>k__BackingField
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5101285388434876438, guid: 2102186b56ad5474c9da2d5fb559f619, type: 3}
+      propertyPath: downloadData.<DownLoadFile>k__BackingField
+      value: "NOBLOX \uBC45\uAC00\uB4DC"
+      objectReference: {fileID: 0}
+    - target: {fileID: 5101285388434876438, guid: 2102186b56ad5474c9da2d5fb559f619, type: 3}
+      propertyPath: downloadData.<DownLoadName>k__BackingField
+      value: "\uBCF4\uD638 \uD504\uB85C\uADF8\uB7A8 \uC124\uCE58 \uC911"
+      objectReference: {fileID: 0}
+    - target: {fileID: 5101285388434876438, guid: 2102186b56ad5474c9da2d5fb559f619, type: 3}
+      propertyPath: downloadData.<DownLoadTime>k__BackingField
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 5952004759936577491, guid: 2102186b56ad5474c9da2d5fb559f619, type: 3}
       propertyPath: m_Name
@@ -4159,7 +4187,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5101285388434876438, guid: 2102186b56ad5474c9da2d5fb559f619, type: 3}
       propertyPath: virusType
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5101285388434876438, guid: 2102186b56ad5474c9da2d5fb559f619, type: 3}
       propertyPath: downloadData.<IsUsing>k__BackingField
@@ -4167,15 +4195,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5101285388434876438, guid: 2102186b56ad5474c9da2d5fb559f619, type: 3}
       propertyPath: downloadData.<DownLoadFile>k__BackingField
-      value: Computa
+      value: "\uC2DC\uC2A4\uD15C \uC694\uAD6C\uC0AC\uD56D"
       objectReference: {fileID: 0}
     - target: {fileID: 5101285388434876438, guid: 2102186b56ad5474c9da2d5fb559f619, type: 3}
       propertyPath: downloadData.<DownLoadName>k__BackingField
-      value: Computer system
+      value: "\uC2DC\uC2A4\uD15C \uC694\uAD6C\uC0AC\uD56D \uD655\uC778 \uC911"
       objectReference: {fileID: 0}
     - target: {fileID: 5101285388434876438, guid: 2102186b56ad5474c9da2d5fb559f619, type: 3}
       propertyPath: downloadData.<DownLoadTime>k__BackingField
-      value: 3
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 5952004759936577491, guid: 2102186b56ad5474c9da2d5fb559f619, type: 3}
       propertyPath: m_Name
@@ -4289,6 +4317,26 @@ PrefabInstance:
     - target: {fileID: 2523824881614538331, guid: 2102186b56ad5474c9da2d5fb559f619, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5101285388434876438, guid: 2102186b56ad5474c9da2d5fb559f619, type: 3}
+      propertyPath: virusType
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5101285388434876438, guid: 2102186b56ad5474c9da2d5fb559f619, type: 3}
+      propertyPath: downloadData.<IsUsing>k__BackingField
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5101285388434876438, guid: 2102186b56ad5474c9da2d5fb559f619, type: 3}
+      propertyPath: downloadData.<DownLoadFile>k__BackingField
+      value: "\uB2E4\uC911 \uC778\uC99D"
+      objectReference: {fileID: 0}
+    - target: {fileID: 5101285388434876438, guid: 2102186b56ad5474c9da2d5fb559f619, type: 3}
+      propertyPath: downloadData.<DownLoadName>k__BackingField
+      value: "\uBCF4\uC548 \uC778\uC99D \uC124\uC815 \uC911"
+      objectReference: {fileID: 0}
+    - target: {fileID: 5101285388434876438, guid: 2102186b56ad5474c9da2d5fb559f619, type: 3}
+      propertyPath: downloadData.<DownLoadTime>k__BackingField
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 5952004759936577491, guid: 2102186b56ad5474c9da2d5fb559f619, type: 3}
       propertyPath: m_Name
@@ -4405,10 +4453,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5101285388434876438, guid: 2102186b56ad5474c9da2d5fb559f619, type: 3}
       propertyPath: virusType
-      value: 4
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5101285388434876438, guid: 2102186b56ad5474c9da2d5fb559f619, type: 3}
       propertyPath: isVirusWhenActivate
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5101285388434876438, guid: 2102186b56ad5474c9da2d5fb559f619, type: 3}
+      propertyPath: <IsVirusWhenActivate>k__BackingField
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5952004759936577491, guid: 2102186b56ad5474c9da2d5fb559f619, type: 3}
@@ -4533,20 +4585,24 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5101285388434876438, guid: 2102186b56ad5474c9da2d5fb559f619, type: 3}
+      propertyPath: <IsEssential>k__BackingField
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5101285388434876438, guid: 2102186b56ad5474c9da2d5fb559f619, type: 3}
       propertyPath: downloadData.<IsUsing>k__BackingField
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5101285388434876438, guid: 2102186b56ad5474c9da2d5fb559f619, type: 3}
       propertyPath: downloadData.<DownLoadFile>k__BackingField
-      value: RobIox.exe
+      value: NOBLOX
       objectReference: {fileID: 0}
     - target: {fileID: 5101285388434876438, guid: 2102186b56ad5474c9da2d5fb559f619, type: 3}
       propertyPath: downloadData.<DownLoadName>k__BackingField
-      value: Downloading RobIox
+      value: "\uAC8C\uC784 \uD30C\uC77C \uC124\uCE58 \uC911"
       objectReference: {fileID: 0}
     - target: {fileID: 5101285388434876438, guid: 2102186b56ad5474c9da2d5fb559f619, type: 3}
       propertyPath: downloadData.<DownLoadTime>k__BackingField
-      value: 2
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 5952004759936577491, guid: 2102186b56ad5474c9da2d5fb559f619, type: 3}
       propertyPath: m_Name

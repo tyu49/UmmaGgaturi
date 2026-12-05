@@ -12,7 +12,7 @@ namespace Latte_Lover.LHS_PackageImport._03._Scripts
         private void Awake()
         {
             if (instance == null) instance = this;
-            else Destroy(gameObject);
+            else { Destroy(gameObject); return; }
             DontDestroyOnLoad(gameObject);
 
             ResetPixel();
@@ -32,7 +32,7 @@ namespace Latte_Lover.LHS_PackageImport._03._Scripts
             if(_pixelTween.isAlive)
                 _pixelTween.Stop();
             CurrentPixelCount = value;
-            PixelizeMat.SetInt(_PixelCount,CurrentPixelCount);
+            if (PixelizeMat) PixelizeMat.SetInt(_PixelCount,CurrentPixelCount);
         }
 
         public void ResetPixel()
@@ -40,7 +40,7 @@ namespace Latte_Lover.LHS_PackageImport._03._Scripts
             if(_pixelTween.isAlive)
                 _pixelTween.Stop();
             CurrentPixelCount = 3840;
-            PixelizeMat.SetInt(_PixelCount, CurrentPixelCount);
+            if (PixelizeMat) PixelizeMat.SetInt(_PixelCount, CurrentPixelCount);
         }
         
         public void PixelLerp(int EndPixel,float duration)
@@ -277,9 +277,165 @@ namespace Latte_Lover.LHS_PackageImport._03._Scripts
         #endregion
 
 
+        #region Parameter driven screen inversion
+
+        private Shader screenInvertShader;
+        private bool invertUseUnscaledTime;
+
+        private Canvas _invertCanvas;
+        private Material _invertMaterial;
+        private float _invertAmount, _invertStart, _invertTarget, _invertElapsed;
+        private float _invertIn, _invertHold, _invertOut;
+        private bool _invertPlaying, _invertReleasing;
+        private static readonly int InvertAmountId = Shader.PropertyToID("_Amount");
+        public float ScreenInvertAmount => _invertAmount;
+        public bool IsScreenInvertPlaying => _invertPlaying;
+
+        public void PlayScreenInvert(float fadeInSeconds, float holdSeconds, float fadeOutSeconds, float strength, bool useUnscaledTime)
+        {
+            if (!EnsureScreenInvertOverlay()) return;
+            invertUseUnscaledTime = useUnscaledTime;
+            _invertStart = _invertAmount;
+            _invertTarget = Mathf.Clamp01(strength);
+            _invertIn = Mathf.Max(0, fadeInSeconds);
+            _invertHold = Mathf.Max(0, holdSeconds);
+            _invertOut = Mathf.Max(0, fadeOutSeconds);
+            _invertElapsed = 0;
+            _invertReleasing = false;
+            _invertPlaying = true;
+            AdvanceScreenInvert(0);
+        }
+
+        /// <summary>진행 중인 효과를 현재 강도에서 부드럽게 종료합니다.</summary>
+        public void StopScreenInvert(float fadeOutSeconds)
+        {
+            _invertStart = _invertAmount;
+            _invertOut = Mathf.Max(0, fadeOutSeconds);
+            _invertElapsed = 0;
+            _invertReleasing = true;
+            _invertPlaying = true;
+            AdvanceScreenInvert(0);
+        }
+
+        public void ResetScreenInvert()
+        {
+            _invertPlaying = false;
+            _invertReleasing = false;
+            ApplyScreenInvertAmount(0);
+        }
+
+        // Useful for a timeline, cutscene or a manually controlled transition.
+        public void SetScreenInvertAmount(float amount)
+        {
+            if (!EnsureScreenInvertOverlay()) return;
+            _invertPlaying = false;
+            ApplyScreenInvertAmount(Mathf.Clamp01(amount));
+        }
+
+        private void Update()
+        {
+            if (_invertPlaying)
+                AdvanceScreenInvert(invertUseUnscaledTime ? Time.unscaledDeltaTime : Time.deltaTime);
+        }
+
+        private void AdvanceScreenInvert(float deltaTime)
+        {
+            _invertElapsed += Mathf.Max(0, deltaTime);
+            if (_invertReleasing)
+            {
+                float t = _invertOut <= 0 ? 1 : Mathf.Clamp01(_invertElapsed / _invertOut);
+                ApplyScreenInvertAmount(Mathf.Lerp(_invertStart, 0, Mathf.SmoothStep(0, 1, t)));
+                if (t >= 1) ResetScreenInvert();
+                return;
+            }
+            if (_invertElapsed < _invertIn)
+            {
+                ApplyScreenInvertAmount(Mathf.Lerp(_invertStart, _invertTarget, Mathf.SmoothStep(0, 1, _invertElapsed / _invertIn)));
+                return;
+            }
+            if (_invertElapsed < _invertIn + _invertHold)
+            {
+                ApplyScreenInvertAmount(_invertTarget);
+                return;
+            }
+            float release = _invertOut <= 0 ? 1 : Mathf.Clamp01((_invertElapsed - _invertIn - _invertHold) / _invertOut);
+            ApplyScreenInvertAmount(Mathf.Lerp(_invertTarget, 0, Mathf.SmoothStep(0, 1, release)));
+            if (release >= 1) ResetScreenInvert();
+        }
+
+        private bool EnsureScreenInvertOverlay()
+        {
+            if (_invertMaterial && _invertCanvas) return true;
+            if (!screenInvertShader)
+                screenInvertShader = Resources.Load<Shader>("DesktopKit/ScreenColorInvert");
+            if (!screenInvertShader)
+            {
+                Debug.LogError("ScreenColorInvert shader is missing from Test/Resources/DesktopKit.", this);
+                return false;
+            }
+            _invertMaterial = new Material(screenInvertShader) { name = "Material_ScreenInvert_Runtime", hideFlags = HideFlags.DontSave };
+            var root = new GameObject("Canvas_ScreenInvert", typeof(RectTransform), typeof(Canvas));
+            root.layer = 5;
+            root.transform.SetParent(transform, false);
+            _invertCanvas = root.GetComponent<Canvas>();
+            _invertCanvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            _invertCanvas.sortingOrder = 32760;
+            _invertCanvas.overrideSorting = true;
+            var overlay = new GameObject("Background_ScreenInvert", typeof(RectTransform), typeof(UnityEngine.UI.Image));
+            overlay.layer = 5;
+            overlay.transform.SetParent(root.transform, false);
+            var rect = overlay.GetComponent<RectTransform>();
+            rect.anchorMin = Vector2.zero; rect.anchorMax = Vector2.one;
+            rect.offsetMin = rect.offsetMax = Vector2.zero;
+            var image = overlay.GetComponent<UnityEngine.UI.Image>();
+            image.raycastTarget = false;
+            image.material = _invertMaterial;
+            ApplyScreenInvertAmount(_invertAmount);
+            return true;
+        }
+
+        private void ApplyScreenInvertAmount(float amount)
+        {
+            _invertAmount = Mathf.Clamp01(amount);
+            if (_invertMaterial) _invertMaterial.SetFloat(InvertAmountId, _invertAmount);
+            if (_invertCanvas) _invertCanvas.enabled = _invertAmount > 0;
+        }
+
+        private void OnDisable() { ResetScreenInvert(); }
+
+        private void DisposeScreenEffects()
+        {
+            ResetScreenInvert();
+            if (_invertCanvas)
+            {
+                if (Application.isPlaying) Destroy(_invertCanvas.gameObject);
+                else DestroyImmediate(_invertCanvas.gameObject);
+            }
+            if (_invertMaterial)
+            {
+                if (Application.isPlaying) Destroy(_invertMaterial);
+                else DestroyImmediate(_invertMaterial);
+            }
+        }
+
+        #endregion
+
+
+
+
+
         private void OnDestroy()
         {
-            ResetPixel();
+            if (instance == this)
+            {
+                ResetPixel();
+                DisposeScreenEffects();
+                instance = null;
+            }
         }
     }
 }
+
+
+
+
