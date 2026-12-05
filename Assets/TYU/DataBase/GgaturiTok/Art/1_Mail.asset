@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: 1_Mail
   m_EditorClassIdentifier: Assembly-CSharp::TYU.Script.Virtual_OS.GgaturiTok.MessageSO
   <Text>k__BackingField: "\uC548\uB155\uD558\uC138\uC694, \uD504\uB77C\uC774\uB354\uC2A4\uC785\uB2C8\uB2E4. \uC694\uCCAD\uD558\uC2E0 3D \uBAA8\uB378 \uC81C\uC791\uC774 \uC644\uB8CC\uB418\uC5C8\uC2B5\uB2C8\uB2E4!"
-  <MyMessage>k__BackingField: {fileID: 5284813488992265252, guid: 27de1b400da0d524ba321743ba7196a5, type: 3}
+  <MyMessage>k__BackingField: {fileID: 808380244650666155, guid: 27de1b400da0d524ba321743ba7196a5, type: 3}
   <NextMessage>k__BackingField: {fileID: 11400000, guid: 70d4364ef638c2147801f6a422451d61, type: 2}
   <HasReplyOption>k__BackingField: 0
   <ReplyOption>k__BackingField: {fileID: 0}
