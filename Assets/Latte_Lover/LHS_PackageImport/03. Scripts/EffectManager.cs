@@ -335,6 +335,7 @@ namespace Latte_Lover.LHS_PackageImport._03._Scripts
 
         private void Update()
         {
+            RestoreUIShakeFrame();
             if (_invertPlaying)
                 AdvanceScreenInvert(invertUseUnscaledTime ? Time.unscaledDeltaTime : Time.deltaTime);
         }
@@ -402,7 +403,7 @@ namespace Latte_Lover.LHS_PackageImport._03._Scripts
             if (_invertCanvas) _invertCanvas.enabled = _invertAmount > 0;
         }
 
-        private void OnDisable() { ResetScreenInvert(); }
+        private void OnDisable() { ResetScreenInvert(); StopAllUIShakes(); }
 
         private void DisposeScreenEffects()
         {
@@ -424,6 +425,97 @@ namespace Latte_Lover.LHS_PackageImport._03._Scripts
 
 
 
+        #region UIShake
+        private sealed class UIShakeState
+        {
+            public RectTransform Target;
+            public Vector2 Strength, BasePosition, AppliedPosition;
+            public Quaternion BaseRotation, AppliedRotation;
+            public float Duration, Elapsed, Frequency, Rotation, Seed;
+            public bool Unscaled, Applied;
+        }
+
+        private readonly Dictionary<RectTransform, UIShakeState> _uiShakes = new();
+        private readonly List<RectTransform> _uiShakeFinished = new();
+
+        public void PlayUIShake(RectTransform target, float duration, Vector2 strength, float frequency, float rotationDegrees, bool useUnscaledTime)
+        {
+            if (!target) return;
+            StopUIShake(target);
+            if (duration <= 0f || float.IsNaN(duration) || float.IsInfinity(duration)) return;
+            if (float.IsNaN(strength.x) || float.IsInfinity(strength.x) || float.IsNaN(strength.y) || float.IsInfinity(strength.y)) return;
+            if (float.IsNaN(frequency) || float.IsInfinity(frequency) || float.IsNaN(rotationDegrees) || float.IsInfinity(rotationDegrees)) return;
+            _uiShakes[target] = new UIShakeState
+            {
+                Target = target, Duration = duration,
+                Strength = new Vector2(Mathf.Abs(strength.x), Mathf.Abs(strength.y)),
+                Frequency = Mathf.Max(0.01f, frequency), Rotation = Mathf.Abs(rotationDegrees),
+                Unscaled = useUnscaledTime, Seed = UnityEngine.Random.Range(0f, 100f)
+            };
+        }
+
+        public void StopUIShake(RectTransform target)
+        {
+            if (ReferenceEquals(target, null) || !_uiShakes.TryGetValue(target, out var state)) return;
+            RestoreUIShake(state);
+            _uiShakes.Remove(target);
+        }
+
+        public void StopAllUIShakes()
+        {
+            foreach (var state in _uiShakes.Values) RestoreUIShake(state);
+            _uiShakes.Clear();
+        }
+
+        private void RestoreUIShake(UIShakeState state)
+        {
+            if (!state.Target || !state.Applied) return;
+            if ((state.Target.anchoredPosition - state.AppliedPosition).sqrMagnitude < 0.000001f)
+                state.Target.anchoredPosition = state.BasePosition;
+            if (Quaternion.Angle(state.Target.localRotation, state.AppliedRotation) < 0.0001f)
+                state.Target.localRotation = state.BaseRotation;
+            state.Applied = false;
+        }
+
+        private void RestoreUIShakeFrame()
+        {
+            foreach (var state in _uiShakes.Values) RestoreUIShake(state);
+        }
+
+        private void AdvanceUIShakes(float scaledDelta, float unscaledDelta)
+        {
+            _uiShakeFinished.Clear();
+            foreach (var item in _uiShakes)
+            {
+                var s = item.Value;
+                RestoreUIShake(s);
+                s.Elapsed += Mathf.Max(0f, s.Unscaled ? unscaledDelta : scaledDelta);
+                if (!s.Target || s.Elapsed >= s.Duration)
+                {
+                    _uiShakeFinished.Add(item.Key);
+                    continue;
+                }
+                float envelope = Mathf.Pow(1f - Mathf.Clamp01(s.Elapsed / s.Duration), 2f);
+                float phase = s.Elapsed * s.Frequency;
+                float x = Mathf.Sin(phase * Mathf.PI * 2f + 1.1f) * (0.6f + Mathf.PerlinNoise(s.Seed, phase) * 0.4f);
+                float y = Mathf.Sin(phase * Mathf.PI * 2.7f + 2.2f) * (0.6f + Mathf.PerlinNoise(phase, s.Seed) * 0.4f);
+                float z = Mathf.Sin(phase * Mathf.PI * 1.7f + 0.7f);
+                s.BasePosition = s.Target.anchoredPosition;
+                s.BaseRotation = s.Target.localRotation;
+                s.AppliedPosition = s.BasePosition + Vector2.Scale(new Vector2(x, y), s.Strength) * envelope;
+                s.AppliedRotation = s.BaseRotation * Quaternion.Euler(0f, 0f, z * s.Rotation * envelope);
+                s.Target.anchoredPosition = s.AppliedPosition;
+                s.Target.localRotation = s.AppliedRotation;
+                s.Applied = true;
+            }
+            foreach (var target in _uiShakeFinished) _uiShakes.Remove(target);
+        }
+
+        private void LateUpdate()
+        {
+            AdvanceUIShakes(Time.deltaTime, Time.unscaledDeltaTime);
+        }
+        #endregion
 
         private void OnDestroy()
         {
