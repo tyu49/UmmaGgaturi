@@ -427,7 +427,7 @@ GameObject:
   - component: {fileID: 3510853502699945574}
   - component: {fileID: 892849540540158563}
   m_Layer: 5
-  m_Name: UpgradeCard 1
+  m_Name: UpgradeCard_FixVer
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
