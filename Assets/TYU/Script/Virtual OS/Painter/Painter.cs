@@ -24,13 +24,14 @@ namespace TYU.Script.Virtual_OS.Painter
 
         private void EndBattle(FirstStageBattleEnd obj)
         {
-            group.blocksRaycasts = false;
+            if (obj.Battle.Includes(this))
+                group.blocksRaycasts = false;
         }
 
         private void StartBattle(FirstStageBattle obj)
         {
-            OpenCheck(true);
-            group.blocksRaycasts = true;
+            if (obj.Includes(this))
+                group.blocksRaycasts = true;
         }
     }
 }

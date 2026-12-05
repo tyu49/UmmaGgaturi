@@ -1,6 +1,6 @@
 using System.Collections;
 using UnityEngine;
-using UnityEngine.Events;
+using TYU.Script._LumenLib.CoreSystem.EventChannelSystem.Runtime;
 
 namespace TYU.Script.Virtual_OS.Virus.Viruses
 {
@@ -8,6 +8,7 @@ namespace TYU.Script.Virtual_OS.Virus.Viruses
     {
         [SerializeField] private MemezSequenceViews sequencePrefab;
         [SerializeField, Min(0f)] private float notepadSeconds = 4f;
+        [SerializeField] private EventChannelSO firstBattle;
 
         private MemezSequenceViews _sequence;
         private Coroutine _cutscene;
@@ -31,8 +32,6 @@ namespace TYU.Script.Virtual_OS.Virus.Viruses
         [ContextMenu("Play Before Battle")]
         public void PlayBeforeBattle()
         {
-            if (!UnityEngine.Application.isPlaying || !isActiveAndEnabled || _sequence != null)
-                return;
 
             if (sequencePrefab == null)
             {

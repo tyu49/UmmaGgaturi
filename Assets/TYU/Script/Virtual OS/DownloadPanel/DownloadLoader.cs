@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace TYU.Script.Virtual_OS.DownloadPanel
 {
@@ -11,9 +12,12 @@ namespace TYU.Script.Virtual_OS.DownloadPanel
         [SerializeField] private TextMeshProUGUI fileNameText;
         [SerializeField] private TextMeshProUGUI downloadNameText;
         [SerializeField] private CanvasGroup group;
+        [SerializeField] private Image progressFill;
+        [SerializeField] private TextMeshProUGUI progressPercent;
+        [SerializeField] private CanvasGroup blockedOptions;
 
-        private WaitForSeconds _wait = new WaitForSeconds(0.5f);
-        private bool _isFinished;
+        private bool _optionsWereInteractable;
+        private bool _optionsBlockedRaycasts;
 
         public bool IsShowing { get; private set; }
 
@@ -21,17 +25,18 @@ namespace TYU.Script.Virtual_OS.DownloadPanel
 
         private void Awake() => SetVisibility(false);
 
-        public void Initialize(List<DownloadLoaderData> data)
+        public void Initialize(List<DownloadLoaderData> data, bool showCompletion = false)
         {
             CancelDownload();
-            if (data == null || data.Count == 0)
+            if ((data == null || data.Count == 0) && !showCompletion)
             {
                 OnDownloadComplete?.Invoke();
                 return;
             }
 
             Show();
-            StartCoroutine(AnimateDownloads(new List<DownloadLoaderData>(data)));
+            var downloads = data != null ? new List<DownloadLoaderData>(data) : new List<DownloadLoaderData>();
+            StartCoroutine(AnimateDownloads(downloads, showCompletion));
         }
 
         public void Show() => SetVisibility(true);
@@ -39,6 +44,7 @@ namespace TYU.Script.Virtual_OS.DownloadPanel
         public void CancelDownload()
         {
             StopAllCoroutines();
+            SetProgress(0f);
             SetVisibility(false);
         }
 
@@ -46,6 +52,22 @@ namespace TYU.Script.Virtual_OS.DownloadPanel
 
         private void SetVisibility(bool visible)
         {
+            if (blockedOptions != null && IsShowing != visible)
+            {
+                if (visible)
+                {
+                    _optionsWereInteractable = blockedOptions.interactable;
+                    _optionsBlockedRaycasts = blockedOptions.blocksRaycasts;
+                    blockedOptions.interactable = false;
+                    blockedOptions.blocksRaycasts = false;
+                }
+                else
+                {
+                    blockedOptions.interactable = _optionsWereInteractable;
+                    blockedOptions.blocksRaycasts = _optionsBlockedRaycasts;
+                }
+            }
+
             IsShowing = visible;
             if (group == null) return;
 
@@ -54,35 +76,50 @@ namespace TYU.Script.Virtual_OS.DownloadPanel
             group.alpha = visible ? 1f : 0f;
         }
 
-        private IEnumerator AnimateDownloads(List<DownloadLoaderData> downloads)
+        private IEnumerator AnimateDownloads(List<DownloadLoaderData> downloads, bool showCompletion)
         {
+            float totalSeconds = 0f;
+            foreach (var data in downloads)
+                totalSeconds += Mathf.Max(0f, data.DownLoadTime);
+
+            float completedSeconds = 0f;
             foreach (var data in downloads)
             {
-                _isFinished = false;
                 fileNameText.SetText(data.DownLoadFile);
-                int dotCnt = 0;
-                StartCoroutine(DownloadTimer(data.DownLoadTime));
-                while (!_isFinished)
+                float duration = Mathf.Max(0f, data.DownLoadTime);
+                int lastDotCount = 0;
+                for (float elapsed = 0f; elapsed < duration; elapsed += Time.deltaTime)
                 {
-                    downloadNameText.SetText(data.DownLoadName);
-                    for (int i = 0; i < (dotCnt % 3) + 1; i++)
+                    int dots = 1 + Mathf.FloorToInt(elapsed * 2f) % 3;
+                    if (dots != lastDotCount)
                     {
-                        if (_isFinished) break;
-                        downloadNameText.text += ".";
-                        yield return _wait;
+                        downloadNameText.SetText(data.DownLoadName + new string('.', dots));
+                        lastDotCount = dots;
                     }
-                    dotCnt++;
+                    SetProgress((completedSeconds + elapsed) / totalSeconds);
+                    yield return null;
                 }
+                completedSeconds += duration;
+            }
+
+            SetProgress(1f);
+            if (showCompletion)
+            {
+                fileNameText.SetText("설치가 완료되었습니다.");
+                downloadNameText.SetText("설치된 프로그램을 실행합니다.");
+                yield return new WaitForSeconds(2f);
             }
 
             SetVisibility(false);
             OnDownloadComplete?.Invoke();
         }
 
-        private IEnumerator DownloadTimer(float time)
+        private void SetProgress(float value)
         {
-            yield return new WaitForSeconds(time);
-            _isFinished = true;
+            if (progressFill != null)
+                progressFill.fillAmount = value;
+            if (progressPercent != null)
+                progressPercent.SetText("{0}%", (float)Mathf.FloorToInt(value * 100f));
         }
     }
 }

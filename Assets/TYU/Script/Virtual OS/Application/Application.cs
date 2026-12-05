@@ -44,7 +44,7 @@ namespace TYU.Script.Virtual_OS.Application
             gameObject.name = data.Name;
             point.Put(this);
             _curPoint = point;
-            IndividualEventBus<ApplicationSO>.Subscribe(myData, ClickEvent);
+            IndividualEventBus<ApplicationSO>.Subscribe(myData, Open);
             EventBus<ClickServerEvent>.Subscribe(ClickServer);
             EventSystem.current.pixelDragThreshold = 2;
             if (myData.LockInTaskBar)
@@ -69,14 +69,14 @@ namespace TYU.Script.Virtual_OS.Application
             if (myData == null) return;
             if(_lastClickTime + _clickDelay > Time.time)
             {
-                ClickEvent();
+                Open();
             }
             
             //이때 _myWindow에서 창 호출하는거 하면 됌
             _lastClickTime = Time.time;
         }
 
-        private void ClickEvent()
+        public void Open()
         {
             if (!_openedOnce)
             {
@@ -114,7 +114,7 @@ namespace TYU.Script.Virtual_OS.Application
         {
             if (_manager == null) return;
             EventBus<ClickServerEvent>.Unsubscribe(ClickServer);
-            IndividualEventBus<ApplicationSO>.UnSubscribe(myData, ClickEvent);
+            IndividualEventBus<ApplicationSO>.UnSubscribe(myData, Open);
         }
 
         public void OnPointerUp(PointerEventData eventData)

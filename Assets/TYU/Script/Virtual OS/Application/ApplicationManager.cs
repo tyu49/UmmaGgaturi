@@ -49,6 +49,8 @@ namespace TYU.Script.Virtual_OS.Application
                         
                         var newApp = Instantiate(appBase, applicationCanvas.transform);
                         newApp.Initialize(data.Data, point, this);
+                        if (data.OpenAfterInstall)
+                            newApp.Open();
                         isEnd = true;
                         break;
                     }
@@ -67,10 +69,12 @@ namespace TYU.Script.Virtual_OS.Application
 
     public class MakeNewApp
     {
-        public MakeNewApp(ApplicationSO data)
+        public MakeNewApp(ApplicationSO data, bool openAfterInstall = false)
         {
             Data = data;
+            OpenAfterInstall = openAfterInstall;
         }
         public ApplicationSO Data { get; private set; }
+        public bool OpenAfterInstall { get; }
     }
 }

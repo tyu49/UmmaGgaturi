@@ -5,14 +5,6 @@ using TYU.Script._LumenLib.CoreSystem.EventChannelSystem.Runtime;
 using TYU.Script.Virtual_OS.MinFinder;
 using UnityEngine;
 
-public class FirstStageBattle : GameEvent
-{
-}
-
-public class FirstStageBattleEnd : GameEvent
-{
-}
-
 public class MineFinder : AbstractWindow
 {
     [SerializeField] private CanvasGroup group;
@@ -34,8 +26,8 @@ public class MineFinder : AbstractWindow
     protected override void Awake()
     {
         base.Awake();
-        firstStageEvent.AddListener<FirstStageBattle>(StartBattle);
-        firstStageEvent.AddListener<FirstStageBattleEnd>(EndBattle);
+        firstStageEvent?.AddListener<FirstStageBattle>(StartBattle);
+        firstStageEvent?.AddListener<FirstStageBattleEnd>(EndBattle);
     }
 
     private void Start()
@@ -63,19 +55,20 @@ public class MineFinder : AbstractWindow
 
     private void OnDestroy()
     {
-        firstStageEvent.RemoveListener<FirstStageBattle>(StartBattle);
-        firstStageEvent.RemoveListener<FirstStageBattleEnd>(EndBattle);
+        firstStageEvent?.RemoveListener<FirstStageBattle>(StartBattle);
+        firstStageEvent?.RemoveListener<FirstStageBattleEnd>(EndBattle);
     }
 
-    private void StartBattle(GameEvent data)
+    private void StartBattle(FirstStageBattle data)
     {
-        OpenCheck(true);
-        group.blocksRaycasts = true;
+        if (data.Includes(this))
+            group.blocksRaycasts = true;
     }
 
-    private void EndBattle(GameEvent data)
+    private void EndBattle(FirstStageBattleEnd data)
     {
-        group.blocksRaycasts = false;
+        if (data.Battle.Includes(this))
+            group.blocksRaycasts = false;
     }
 
     [ContextMenu("test")]
