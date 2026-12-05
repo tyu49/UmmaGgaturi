@@ -44,6 +44,7 @@ public class GgaturiTokController : AbstractWindow
     }
     public void PushNewMessage(MessageSO data)
     {
+        Debug.Log(data);
         var nwMsg = Instantiate(data.MyMessage, areaTrm);
         nwMsg.Initialize(data, this);
         _messagesList.Add(nwMsg);

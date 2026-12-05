@@ -17,9 +17,12 @@ namespace TYU.Script.Virtual_OS.GgaturiTok
         }
         public virtual void MakeNewEvent()
         {
-            if(!MyData.IsEndMessage)
-                Controller.PushNewMessage(MyData.NextMessage);
-            else IndividualEventBus<GgaturiTokEvent>.Publish(MyData.MyEvent);
+            if (MyData.IsEndMessage)
+            {
+                IndividualEventBus<GgaturiTokEvent>.Publish(MyData.MyEvent);
+                return;
+            }
+            Controller.PushNewMessage(MyData.NextMessage);
         }
     }
 }

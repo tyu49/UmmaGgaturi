@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TYU.Script.Virtual_OS.GgaturiTok.MessageSO
   <Text>k__BackingField: "\u3147\u3147 \uADF8\uB7FC \uBCF4\uB0B4\uBD10!"
   <MyMessage>k__BackingField: {fileID: 671521477758730686, guid: 13d99988d2c014740b4173ce8589457f, type: 3}
-  <NextMessage>k__BackingField: {fileID: 11400000, guid: 627a2dc7e22342b4d9507c5597b231fd, type: 2}
+  <NextMessage>k__BackingField: {fileID: 11400000, guid: 54b8e9b4e74126c4bb4604ece9ffe2f0, type: 2}
   <HasReplyOption>k__BackingField: 0
   <ReplyOption>k__BackingField: {fileID: 0}
   <IsEndMessage>k__BackingField: 0

@@ -24,7 +24,6 @@ namespace TYU.Script.Virtual_OS.GgaturiTok
             {
                 data = _myData
             });
-            EventBus<MessageChoosesData>.Publish(new MessageChoosesData());
         }
 
         private void Choosed(MessageChoosesData data)
