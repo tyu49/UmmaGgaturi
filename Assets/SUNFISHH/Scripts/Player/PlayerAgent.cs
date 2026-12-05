@@ -47,6 +47,7 @@ namespace SUNFISHH.Scripts.Player
         [SerializeField] private float _knockbackDistance = 40f;
         [SerializeField] private float _knockbackDuration = 0.12f;
         [SerializeField] private FeedbackPlayer _hitFeedback;
+        [SerializeField] private FeedbackPlayer _healFeedback;
         private BlinkFeedback _blink;
 
         private StabilityModule _stability;
@@ -68,7 +69,13 @@ namespace SUNFISHH.Scripts.Player
             if (!TryGetComponent(out _stability)) _stability = gameObject.AddComponent<StabilityModule>();
             if (!TryGetComponent(out _status)) _status = gameObject.AddComponent<StatusEffectModule>();
             _stability.OnDead += HandleDead;
+            _stability.OnHealed += HandleHealed;
             _status.OnBurnTick += HandleBurnTick;
+            if (_healFeedback == null)
+            {
+                var heal = transform.Find("HealFeedback");
+                if (heal != null) _healFeedback = heal.GetComponent<FeedbackPlayer>();
+            }
             if (_hitFeedback == null) _hitFeedback = GetComponentInChildren<FeedbackPlayer>();
             if (_hitFeedback != null) _hitFeedback.TryGetComponent(out _blink);
 
@@ -84,7 +91,11 @@ namespace SUNFISHH.Scripts.Player
 
         private void OnDestroy()
         {
-            if (_stability != null) _stability.OnDead -= HandleDead;
+            if (_stability != null)
+            {
+                _stability.OnDead -= HandleDead;
+                _stability.OnHealed -= HandleHealed;
+            }
             if (_status != null) _status.OnBurnTick -= HandleBurnTick;
         }
 
@@ -319,8 +330,7 @@ namespace SUNFISHH.Scripts.Player
 
             if (_hitFeedback != null) _hitFeedback.PlayAllFeedback(damage);
         }
-
-        // from 반대 방향으로 밀어냄
+        
         public void Push(Vector2 from, float distance, float duration)
         {
             if (IsDead || IsDashing) return;
@@ -343,6 +353,11 @@ namespace SUNFISHH.Scripts.Player
         private void HandleBurnTick(float damage)
         {
             if (ApplyDamage(damage) && _hitFeedback != null) _hitFeedback.PlayAllFeedback(damage);
+        }
+
+        private void HandleHealed(int amount)
+        {
+            if (_healFeedback != null) _healFeedback.PlayAllFeedback(amount);
         }
 
         private void HandleDead()

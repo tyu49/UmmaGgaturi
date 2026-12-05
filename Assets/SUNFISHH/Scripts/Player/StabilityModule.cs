@@ -17,6 +17,7 @@ namespace SUNFISHH.Scripts.Player
 
         public event Action<int, int> OnStabilityChanged;
         public event Action OnDead;
+        public event Action<int> OnHealed;
 
         private float _invincibleUntil;
 
@@ -42,8 +43,10 @@ namespace SUNFISHH.Scripts.Player
         {
             if (IsDead || amount <= 0 || CurStability >= _maxStability) return;
 
+            int before = CurStability;
             CurStability = Mathf.Min(_maxStability, CurStability + amount);
             OnStabilityChanged?.Invoke(CurStability, _maxStability);
+            OnHealed?.Invoke(CurStability - before);
         }
 
         public void SetMaxStability(int max, bool keepRatio = false)

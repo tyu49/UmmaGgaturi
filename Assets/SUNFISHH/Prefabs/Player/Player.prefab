@@ -297,7 +297,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SUNFISHH.Scripts.Feedback.ShakeFeedback
   shakeTarget: {fileID: 1861657032119315234}
-  strength: 12
+  strength: 3
   duration: 0.2
 --- !u!1 &6484264094380779984
 GameObject:
@@ -336,7 +336,6 @@ RectTransform:
   - {fileID: 5950562311500480698}
   - {fileID: 261178067317575314}
   - {fileID: 4726187845520051811}
-  - {fileID: 3591801655707274661}
   - {fileID: 6875950126118248948}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -447,6 +446,7 @@ MonoBehaviour:
   _knockbackDistance: 40
   _knockbackDuration: 0.12
   _hitFeedback: {fileID: 1378192056539082281}
+  _healFeedback: {fileID: 3431024186935956607}
 --- !u!114 &2854430624368806701
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -472,69 +472,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SUNFISHH.Scripts.Upgrade.PlayerLevel
   settings: {fileID: 11400000, guid: bc526b2a9b54dfb4d98fe2919a2f4c1e, type: 2}
-  levelText: {fileID: 0}
+  levelText: {fileID: 6062892856424191153}
   levelTextColor: {r: 0, g: 0.94, b: 1, a: 1}
---- !u!1 &6515003512555567634
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 3591801655707274661}
-  - component: {fileID: 6878399291263898792}
-  - component: {fileID: 392824389645924376}
-  m_Layer: 0
-  m_Name: DeadFeedback
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &3591801655707274661
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6515003512555567634}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -5.8203125, y: 1.3686218, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1861657032119315234}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &6878399291263898792
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6515003512555567634}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 142e06e058e7139468899f59a846a4a7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SUNFISHH.Scripts.Feedback.FeedbackPlayer
---- !u!114 &392824389645924376
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6515003512555567634}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 356abe777c155ec45b19650ce26324b1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SUNFISHH.Scripts.Feedback.DissolveFeedback
-  targetImage: {fileID: 3563420689178375768}
-  dissolveMaterial: {fileID: 2100000, guid: b0eae62e680d7ecb3a1ca4773e50d790, type: 2}
-  duration: 0.8
-  edgeWidth: 0.08
 --- !u!1 &7021137395357696529
 GameObject:
   m_ObjectHideFlags: 0

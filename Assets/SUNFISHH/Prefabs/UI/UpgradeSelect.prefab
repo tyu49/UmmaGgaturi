@@ -98,7 +98,7 @@ MonoBehaviour:
   manager: {fileID: 0}
   panel: {fileID: 3574576330937717769}
   cardParent: {fileID: 3369866077364174056}
-  cardPrefab: {fileID: 892849540540158563, guid: 8d2d79550cb58a34596be92a05d61922, type: 3}
+  cardPrefab: {fileID: 892849540540158563, guid: a14744ba32c661e46bef1d09ae92e3ef, type: 3}
   fadeDuration: 0.2
   cardDelay: 0.06
 --- !u!114 &6676833274171218051
@@ -117,7 +117,7 @@ MonoBehaviour:
   titleText: {fileID: 5250016266368711068}
   subText: {fileID: 8080314333496651119}
   scanLine: {fileID: 1545980857462491017}
-  patchFormat: "\uD328\uCE58 \uC124\uCE58 \uC644\uB8CC: {0}"
+  patchFormat: "\uD328\uCE58 \uC644\uB8CC: {0}"
   valueFormat: "{0}(\uC73C)\uB85C \uAC15\uD654\uB428"
   authFormat: "\uC815\uC758 v1.{0} \uC778\uC99D\uB428"
   levelColor: {r: 0, g: 0.94, b: 1, a: 1}

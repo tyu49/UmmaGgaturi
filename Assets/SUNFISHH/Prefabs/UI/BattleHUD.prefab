@@ -426,7 +426,7 @@ MonoBehaviour:
     m_NumAlphaKeys: 2
   fillSpeed: 2
   barAnimator: {fileID: 8539553780564621245}
-  dangerSource: -1
+  dangerSource: 1
   maxDanger: 100
 --- !u!222 &2367628598563962465
 CanvasRenderer:

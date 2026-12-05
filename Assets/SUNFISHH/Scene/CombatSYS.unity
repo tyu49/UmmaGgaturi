@@ -5540,6 +5540,10 @@ PrefabInstance:
       propertyPath: m_TextStyleHashCode
       value: -1183493901
       objectReference: {fileID: 0}
+    - target: {fileID: 5660421232847608456, guid: 907415780b1ad3a4ba6ce6a993862f25, type: 3}
+      propertyPath: manager
+      value: 
+      objectReference: {fileID: 950579316}
     - target: {fileID: 6297241418975746483, guid: 907415780b1ad3a4ba6ce6a993862f25, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
