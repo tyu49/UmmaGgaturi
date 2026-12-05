@@ -32,6 +32,8 @@ namespace TYU.Script.Virtual_OS.Virus.Viruses
         [ContextMenu("Play Before Battle")]
         public void PlayBeforeBattle()
         {
+            if (!UnityEngine.Application.isPlaying || !isActiveAndEnabled || IsPlaying)
+                return;
 
             if (sequencePrefab == null)
             {
@@ -57,10 +59,13 @@ namespace TYU.Script.Virtual_OS.Virus.Viruses
             yield return _sequence.Effects.Play();
 
             _sequence.Notepad.Hide();
+            yield return _sequence.Detection.Play();
 
             CloseSequence();
             _cutscene = null;
-            EventBus<MEMEZBattleReady>.Publish(new MEMEZBattleReady());
+            var ready = new MEMEZBattleReady();
+            firstBattle?.RaiseEvent(ready);
+            EventBus<MEMEZBattleReady>.Publish(ready);
         }
 
         private void CloseSequence()
@@ -75,8 +80,7 @@ namespace TYU.Script.Virtual_OS.Virus.Viruses
         }
     }
 
-    public class MEMEZBattleReady
+    public class MEMEZBattleReady : GameEvent
     {
-        
     }
 }

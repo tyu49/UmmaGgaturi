@@ -16,3 +16,4 @@ MonoBehaviour:
   <Name>k__BackingField: "\uAE4C\uD22C\uB9AC\uD1A1"
   <Window>k__BackingField: {fileID: 8097467917787164036, guid: 2bf4527c55c63fe4b81c70e6e1d5fd00, type: 3}
   <LockInTaskBar>k__BackingField: 1
+  <BaseApp>k__BackingField: {fileID: 578649775781400353, guid: 7d033ce3d0f16104ab0ac56456cc003a, type: 3}

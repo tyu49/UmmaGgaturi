@@ -32,7 +32,7 @@ namespace TYU.Script.Virtual_OS.Application
         //trigger event 써서 Up Down으로 누르고 때고 판단 하면 와! 개쌀먹 ㄴㅇㅅ
         //더블 클릭도 걍 ㅣㅅ간 재서 trigger로 클릭 두번 판단해서 시간 안에 했음녀 창 호출하도록 해야지ㅎㅎㅎㅎㅎㅎㅎㅎㅎㅎㅎㅎㅎㅎㅎㅎㅎㅎㅎㅎㅎㅎㅎㅎㅎㅎㅎㅎㅎㅎㅎㅎㅎㅎㅎㅎㅎㅎㅎㅎㅎㅎㅎㅎ
         // 개쌀먹이다ㅏㅏㅏㅏㅏㅏㅏ
-        public void Initialize(ApplicationSO data, AppPoint point, ApplicationManager manager)
+        public virtual void Initialize(ApplicationSO data, AppPoint point, ApplicationManager manager)
         {
             trm = transform as RectTransform;
             _manager = manager;
