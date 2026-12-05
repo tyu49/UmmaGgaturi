@@ -94,15 +94,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1005, guid: fcfa0940c1ca5237b5cc87af5e028a6e, type: 3}
       propertyPath: m_SizeDelta.y
-      value: -44
+      value: -690
+      objectReference: {fileID: 0}
+    - target: {fileID: 1007, guid: fcfa0940c1ca5237b5cc87af5e028a6e, type: 3}
+      propertyPath: m_text
+      value: "\uC5EC\uC790\uCE5C\uAD6C"
       objectReference: {fileID: 0}
     - target: {fileID: 1010, guid: fcfa0940c1ca5237b5cc87af5e028a6e, type: 3}
       propertyPath: m_SizeDelta.y
-      value: -28
+      value: -674
       objectReference: {fileID: 0}
     - target: {fileID: 1015, guid: fcfa0940c1ca5237b5cc87af5e028a6e, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 501.09998
+      value: 1798
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

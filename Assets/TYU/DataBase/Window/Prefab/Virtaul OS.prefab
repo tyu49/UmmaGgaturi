@@ -268,7 +268,6 @@ MonoBehaviour:
   sequencePrefab: {fileID: 5871006137224215069, guid: 5394adc3de079b7499b8b77a58e1e29d, type: 3}
   notepadSeconds: 4
   firstBattle: {fileID: 11400000, guid: ada745de2f65dab49b32817ccad6c2c7, type: 2}
-  battlePrefab: {fileID: 1436060933121585013, guid: 8a6e6fc6c0ec836489f4a1c04f2873d9, type: 3}
 --- !u!1 &2923260380174772583
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,23 +1,25 @@
 ﻿using System;
 using System.Collections.Generic;
 using TMPro;
+using TYU.Script._LumenLib.CoreSystem.EventChannelSystem.Runtime;
 using UnityEngine;
 
 namespace TYU.Script.Virtual_OS.GgaturiTok
 {
     public class MessageSender : MonoBehaviour
     {
+        [SerializeField] private EventChannelSO eventChannel;
         [SerializeField] private List<MessageSendingOption> options;
         private MessageChoiceSO _currentData;
 
         private void Start()
         {
-            EventBus<MessageChoosesData>.Subscribe(ChooseOption);
+            eventChannel.AddListener<MessageChoosesData>(ChooseOption);
         }
 
         private void OnDestroy()
         {
-            EventBus<MessageChoosesData>.Unsubscribe(ChooseOption);
+            eventChannel.RemoveListener<MessageChoosesData>(ChooseOption);
         }
 
         public void GiveData(MessageChoiceSO option)
@@ -38,9 +40,14 @@ namespace TYU.Script.Virtual_OS.GgaturiTok
         }
     }
 
-    public struct MessageChoosesData
+    public class MessageChoosesData : GameEvent
     {
-        public MessageSO data;
+        public MessageChoosesData(MessageSO data)
+        {
+            Data = data;
+        }
+
+        public MessageSO Data { get; private set; }
     }
 
 }
