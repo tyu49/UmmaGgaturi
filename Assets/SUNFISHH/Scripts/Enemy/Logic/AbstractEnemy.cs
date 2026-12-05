@@ -22,9 +22,12 @@ namespace SUNFISHH.Scripts.Enemy
 
         [Header("Feedback")]
         [SerializeField] private FeedbackPlayer hitFeedback;
+        [SerializeField] private FeedbackPlayer deadFeedback;
+        [SerializeField] private FeedbackPlayer healFeedback;
 
         public float Hp { get; private set; }
         public bool IsDead { get; private set; }
+        public bool KilledByPlayer { get; private set; }
         public Transform TargetTrm { get; private set; }
         public BoxCollider2D Range { get; private set; }
         public Animator AnimCompo { get; private set; }
@@ -61,6 +64,8 @@ namespace SUNFISHH.Scripts.Enemy
             base.Awake();
             _collider = GetComponent<Collider2D>();
             if (hitFeedback == null) hitFeedback = GetComponentInChildren<FeedbackPlayer>();
+            if (deadFeedback == null) deadFeedback = FindFeedback("DeadFeedback");
+            if (healFeedback == null) healFeedback = FindFeedback("HealFeedback");
             if (!TryGetComponent(out StatusEffectModule status)) status = gameObject.AddComponent<StatusEffectModule>();
             Status = status;
             Status.OnBurnTick += HandleBurnTick;
@@ -72,6 +77,12 @@ namespace SUNFISHH.Scripts.Enemy
         }
 
         private void HandleBurnTick(float damage) => TakeDamage(damage, transform.position, false);
+
+        private FeedbackPlayer FindFeedback(string childName)
+        {
+            var child = transform.Find(childName);
+            return child != null ? child.GetComponent<FeedbackPlayer>() : null;
+        }
 
         public void Init(BoxCollider2D range, Transform target)
         {
@@ -87,6 +98,7 @@ namespace SUNFISHH.Scripts.Enemy
             TargetTrm = target;
             Hp = data.MaxHp;
             IsDead = false;
+            KilledByPlayer = false;
             LastAttackTime = float.NegativeInfinity;
             SpawnTime = Time.time;
             _proliferated = false;
@@ -367,12 +379,7 @@ namespace SUNFISHH.Scripts.Enemy
 
             if (Hp <= 0)
             {
-                IsDead = true;
-                Status.Clear();
-                StateMachine.ChangeState(EnemyStateType.Dead);
-                if (data.DeathSplitChance > 0f && UnityEngine.Random.value < data.DeathSplitChance)
-                    ProliferateRequested?.Invoke(this);
-                Died?.Invoke(this);
+                Die(true);
             }
             else if (interrupt)
             {
@@ -383,7 +390,50 @@ namespace SUNFISHH.Scripts.Enemy
 
             Debug.Log($"{Data.EnemyName} HP -{damage}");
         }
-        
+
+        // byPlayer = false 면 처치로 치지 않음 (자폭 등)
+        protected void Die(bool byPlayer)
+        {
+            if (IsDead || StateMachine == null) return;
+
+            IsDead = true;
+            KilledByPlayer = byPlayer;
+            Status.Clear();
+            StateMachine.ChangeState(EnemyStateType.Dead);
+            if (deadFeedback != null) deadFeedback.PlayAllFeedback();
+            if (byPlayer && data.DeathSplitChance > 0f && UnityEngine.Random.value < data.DeathSplitChance)
+                ProliferateRequested?.Invoke(this);
+            Died?.Invoke(this);
+        }
+
+        public void SelfDestruct() => Die(false);
+
+        public void Heal(float amount)
+        {
+            if (IsDead || StateMachine == null || amount <= 0f) return;
+
+            float healed = Mathf.Min(amount, data.MaxHp - Hp);
+            if (healed <= 0f) return;
+
+            Hp += healed;
+            if (healFeedback != null) healFeedback.PlayAllFeedback(healed);
+        }
+
+        public bool IsHurt => !IsDead && Hp < data.MaxHp;
+
+        // 같은 창 안의 살아있는 다른 몬스터
+        public int FindAllies(float radius, List<AbstractEnemy> result)
+        {
+            result.Clear();
+            foreach (var col in Physics2D.OverlapCircleAll(transform.position, radius, 1 << gameObject.layer))
+            {
+                if (!col.TryGetComponent(out AbstractEnemy ally)) continue;
+                if (ally == this || ally.IsDead || ally.StateMachine == null || ally.Range != Range) continue;
+                result.Add(ally);
+            }
+            return result.Count;
+        }
+
         private void CheckProliferate()
         {
             if (_proliferated || IsDead || !data.CanProliferate) return;

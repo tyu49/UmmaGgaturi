@@ -304,13 +304,21 @@ namespace SUNFISHH.Scripts.Player
         {
             if (!ApplyDamage(damage)) return;
 
-            Vector2 dir = (Vector2)transform.position - hitFrom;
-            dir = dir.sqrMagnitude > 0.0001f ? dir.normalized : Vector2.up;
-            Vector2 to = (Vector2)transform.position + dir * _knockbackDistance;
-            if (_curRange != null) to = ClampInRect(GetWorldRect(_curRange), to);
-            moveCompo.Knockback(to, _knockbackDuration);
+            Push(hitFrom, _knockbackDistance, _knockbackDuration);
 
             if (_hitFeedback != null) _hitFeedback.PlayAllFeedback(damage);
+        }
+
+        // from 반대 방향으로 밀어냄
+        public void Push(Vector2 from, float distance, float duration)
+        {
+            if (IsDead || IsDashing) return;
+
+            Vector2 dir = (Vector2)transform.position - from;
+            dir = dir.sqrMagnitude > 0.0001f ? dir.normalized : Vector2.up;
+            Vector2 to = (Vector2)transform.position + dir * distance;
+            if (_curRange != null) to = ClampInRect(GetWorldRect(_curRange), to);
+            moveCompo.Knockback(to, duration);
         }
         
         private bool ApplyDamage(float damage)

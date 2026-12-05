@@ -77,7 +77,7 @@ namespace SUNFISHH.Scripts.System
         {
             enemy.Died -= HandleEnemyDied;
             _neglected.Remove(enemy);
-            AddDanger(killDanger);
+            if (enemy.KilledByPlayer) AddDanger(killDanger);
         }
 
         private void HandleStabilityChanged(int current, int max)

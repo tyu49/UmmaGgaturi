@@ -12,6 +12,7 @@ namespace SUNFISHH.Scripts.Feedback
         [SerializeField] private float rise = 60f;
         [SerializeField] private float duration = 0.6f;
         [SerializeField] private float randomX = 20f;
+        [SerializeField] private string prefix; // 회복 텍스트면 "+"
 
         [Header("Critical")]
         [SerializeField] private string critPrefix = "치명타! !";
@@ -38,7 +39,7 @@ namespace SUNFISHH.Scripts.Feedback
             var pool = _pool;
             text.transform.SetAsLastSibling();
             bool crit = _feedbackPlayer.IsCritical;
-            string damage = _feedbackPlayer.LastDamage.ToString("0.#");
+            string damage = prefix + _feedbackPlayer.LastDamage.ToString("0.#");
             text.text = crit ? critPrefix + damage : damage;
             text.color = crit ? critColor : _color;
             text.transform.localScale = Vector3.one * (crit ? critScale : 1f);
