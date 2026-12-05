@@ -10,16 +10,25 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f1aace49cea980a45ae3e2b7f4847a14, type: 3}
-  m_Name: TestEnemy
+  m_Name: WarningError
   m_EditorClassIdentifier: Assembly-CSharp::SUNFISHH.Scripts.Enemy.EnemyDataSO
-  <EnemyName>k__BackingField: Enemy!
-  <MaxHp>k__BackingField: 3
+  <EnemyName>k__BackingField: WarningError
+  <DisplayName>k__BackingField: "\uACBD\uACE0 \uC624\uB958"
+  <Xp>k__BackingField: 4
+  <MaxHp>k__BackingField: 30
+  <MoveSpeed>k__BackingField: 192
   <DetectRange>k__BackingField: 400
   <AttackRange>k__BackingField: 60
   <AttackCoolTime>k__BackingField: 1
-  <AttackDamage>k__BackingField: 1
+  <AttackDamage>k__BackingField: 12
+  <Weakness>k__BackingField: 1
   <HitStunTime>k__BackingField: 0.2
   <KnockbackDistance>k__BackingField: 20
-  <DeadDestroyDelay>k__BackingField: 0.5
-  <WanderWaitMin>k__BackingField: 0.1
-  <WanderWaitMax>k__BackingField: 0.3
+  <DeadDestroyDelay>k__BackingField: 0.8
+  <WanderWaitMin>k__BackingField: 0.5
+  <WanderWaitMax>k__BackingField: 1.5
+  <CanProliferate>k__BackingField: 0
+  <ProliferateTime>k__BackingField: 10
+  <DeathSplitChance>k__BackingField: 0
+  <MaxCount>k__BackingField: 15
+  <ArriveDistance>k__BackingField: 2

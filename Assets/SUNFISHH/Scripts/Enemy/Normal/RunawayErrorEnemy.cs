@@ -20,8 +20,7 @@ namespace SUNFISHH.Scripts.Enemy
         {
             return TryAttackTarget(explodeRadius);
         }
-
-        // 점화 후엔 맞아도 멈추지 않음
+        
         public override void TakeDamage(float damage, Vector2 hitFrom, bool interrupt = true, bool isCritical = false)
         {
             bool fusing = StateMachine != null && StateMachine.CurrentType == EnemyStateType.Attack;

@@ -12,7 +12,7 @@ namespace SUNFISHH.Scripts.Feedback
         [SerializeField] private float rise = 60f;
         [SerializeField] private float duration = 0.6f;
         [SerializeField] private float randomX = 20f;
-        [SerializeField] private string prefix; // 회복 텍스트면 "+"
+        [SerializeField] private string prefix; 
 
         [Header("Critical")]
         [SerializeField] private string critPrefix = "치명타! !";
@@ -35,14 +35,25 @@ namespace SUNFISHH.Scripts.Feedback
         {
             if (_feedbackPlayer == null || !EnsurePool()) return;
 
+            bool crit = _feedbackPlayer.IsCritical;
+            string damage = prefix + _feedbackPlayer.LastDamage.ToString("0.#");
+            Spawn(crit ? critPrefix + damage : damage, crit ? critColor : _color, crit ? critScale : 1f);
+        }
+
+        // 숫자 대신 문구 표시
+        public void ShowText(string message, Color color, float scale = 1.2f)
+        {
+            if (EnsurePool()) Spawn(message, color, scale);
+        }
+
+        private void Spawn(string message, Color color, float scale)
+        {
             var text = _pool.GetPoolItem();
             var pool = _pool;
             text.transform.SetAsLastSibling();
-            bool crit = _feedbackPlayer.IsCritical;
-            string damage = prefix + _feedbackPlayer.LastDamage.ToString("0.#");
-            text.text = crit ? critPrefix + damage : damage;
-            text.color = crit ? critColor : _color;
-            text.transform.localScale = Vector3.one * (crit ? critScale : 1f);
+            text.text = message;
+            text.color = color;
+            text.transform.localScale = Vector3.one * scale;
 
             Vector3 start = transform.position + new Vector3(Random.Range(-randomX, randomX), 0f, 0f);
             text.transform.position = start;

@@ -6,6 +6,7 @@ using SUNFISHH.Scripts.Enemy;
 using SUNFISHH.Scripts.Feedback;
 using SUNFISHH.Scripts.Player.Weapon;
 using SUNFISHH.Scripts.Status;
+using SUNFISHH.Scripts.Upgrade;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -56,10 +57,13 @@ namespace SUNFISHH.Scripts.Player
         public StatusEffectModule Status => _status;
 
         public event Action Defeated;
+        public bool InputLocked { get; set; }
 
         protected override void Awake()
         {
             base.Awake();
+            _moveRange.RemoveAll(range => range == null);
+            if (_moveRange.Count == 0) Debug.LogError($"{name}: _moveRange 비어있음", this);
             if (!TryGetComponent(out moveCompo)) moveCompo = gameObject.AddComponent<AgentMover>();
             if (!TryGetComponent(out _stability)) _stability = gameObject.AddComponent<StabilityModule>();
             if (!TryGetComponent(out _status)) _status = gameObject.AddComponent<StatusEffectModule>();
@@ -96,7 +100,7 @@ namespace SUNFISHH.Scripts.Player
 
         private void Update()
         {
-            if (IsDead || Time.timeScale <= 0f) return;
+            if (IsDead || InputLocked || Time.timeScale <= 0f) return;
 
             var maxRange = AbstractWindow.MaxRange;
             if (maxRange != null && _curRange != maxRange) ChangeRange(maxRange);
@@ -145,7 +149,6 @@ namespace SUNFISHH.Scripts.Player
         private bool IsDashPressed()
         {
             return Mouse.current.rightButton.wasPressedThisFrame
-                   || Keyboard.current.spaceKey.wasPressedThisFrame
                    || Keyboard.current.shiftKey.wasPressedThisFrame;
         }
 
@@ -297,7 +300,15 @@ namespace SUNFISHH.Scripts.Player
 
         public void OnEnemyAttacked(AbstractEnemy enemy, int damage)
         {
-            TakeDamage(damage, enemy.transform.position);
+            TakeDamage(damage, enemy.transform.position, enemy.Data);
+        }
+
+        // 시그니처 감소 적용
+        public void TakeDamage(int damage, Vector2 hitFrom, EnemyDataSO source)
+        {
+            if (source != null && damage > 0)
+                damage = Mathf.Max(1, Mathf.RoundToInt(damage * SignatureAnalyzer.TakenMultiplierOf(source)));
+            TakeDamage(damage, hitFrom);
         }
 
         public void TakeDamage(int damage, Vector2 hitFrom)
@@ -345,6 +356,13 @@ namespace SUNFISHH.Scripts.Player
         }
 
         #endregion
+
+        public T GetWeapon<T>() where T : AbstractWeapon
+        {
+            foreach (var weapon in _weaponCompo)
+                if (weapon is T found) return found;
+            return null;
+        }
 
         private void ChangeWeapon(int index)
         {

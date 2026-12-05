@@ -889,15 +889,41 @@ MonoBehaviour:
   - prefab: {fileID: 6120457718823904511, guid: 7c685459df398394b872de2035c79dc3, type: 3}
     weight: 0.3
     prewarm: 10
+  - prefab: {fileID: 9048618518338563058, guid: a812c69c3c0b2e54e90ffdceeeed4a68, type: 3}
+    weight: 1
+    prewarm: 2
+  - prefab: {fileID: 2669297766158396312, guid: a6967f417f8bc280a0fa7574070dcd9c, type: 3}
+    weight: 0.7
+    prewarm: 2
+  - prefab: {fileID: 284032105654543136, guid: 6a7fbc7ced8f52446fecae781bbcaf79, type: 3}
+    weight: 0.8
+    prewarm: 2
+  - prefab: {fileID: 798762658665903233, guid: 96f8d26c0f86ea3d33ea9e5f03f086f1, type: 3}
+    weight: 0.4
+    prewarm: 2
+  - prefab: {fileID: 3693608367568872022, guid: 3f171fdaf46faf17966818255b4bce24, type: 3}
+    weight: 0.6
+    prewarm: 2
+  - prefab: {fileID: 3261678681501783030, guid: 43b32ba11fa306b10dd54ad5c7106db0, type: 3}
+    weight: 0.6
+    prewarm: 2
+  - prefab: {fileID: 1448144404483888951, guid: 6effcb8cc207015a625ba350e5ac399e, type: 3}
+    weight: 0.4
+    prewarm: 2
+  - prefab: {fileID: 1088509805397649429, guid: 4b2d5733440aa17476ad1c411117f2f6, type: 3}
+    weight: 0.5
+    prewarm: 2
   windowRange: {fileID: 2310369982785574230}
   spawnParent: {fileID: 8988126678180633818}
   target: {fileID: 0}
   rangeLayer:
     serializedVersion: 2
     m_Bits: 1024
-  dangerSource: 1
+  dangerSource: -1
   maxDanger: 100
   testDanger01: 0
+  maxDamageRate: 1.5
+  minCoolTimeRate: 0.7
   startCount: 1
   maxCount: 30
   minTargetCount: 1

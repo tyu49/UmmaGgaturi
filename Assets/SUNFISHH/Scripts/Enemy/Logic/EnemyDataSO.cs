@@ -8,6 +8,8 @@ namespace SUNFISHH.Scripts.Enemy
     {
         [field: Header("Info")]
         [field: SerializeField] public string EnemyName { get; private set; } = "Enemy";
+        [field: SerializeField] public string DisplayName { get; private set; } // 시그니처 알림 이름
+        [field: SerializeField, Min(0)] public int Xp { get; private set; } = 1;
 
         [field: Header("Stat")]
         [field: SerializeField, Min(1)] public int MaxHp { get; private set; } = 3;

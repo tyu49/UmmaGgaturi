@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5a03244c212426c47a8abf4c7199b16c, type: 3}
+  m_Name: UpgradeSettings
+  m_EditorClassIdentifier: Assembly-CSharp::SUNFISHH.Scripts.Upgrade.UpgradeSettingsSO
+  <Upgrades>k__BackingField:
+  - {fileID: 11400000, guid: 610f410f437f22e47b13fa763d9b57fb, type: 2}
+  - {fileID: 11400000, guid: 8c60be57eaf3ffe48b1460c437679748, type: 2}
+  - {fileID: 11400000, guid: bca3e03d422c58644987064d52cc17ff, type: 2}
+  - {fileID: 11400000, guid: 4ccab674cd94efa4da892d2cec96e2ba, type: 2}
+  - {fileID: 11400000, guid: 9e136483892c8a343a0f4ec3ed075808, type: 2}
+  - {fileID: 11400000, guid: fa95229bf25862148a1688fbe6bcab75, type: 2}
+  - {fileID: 11400000, guid: e56656e65e6501f488aae39c32ff20c9, type: 2}
+  <ChoiceCount>k__BackingField: 3
+  <ForceRecoveryWhenEmpty>k__BackingField: 1
+  <XpCurve>k__BackingField: 0f0000001900000028000000i
+  <XpGrowth>k__BackingField: 1.25
+  <LevelUpHeal>k__BackingField: 15
+  <VersionFormat>k__BackingField: "\uC815\uC758 v1.{0} \uC124\uCE58!"
+  <SelectInputLock>k__BackingField: 0.3
+  <PauseOnSelect>k__BackingField: 1
+  <NoticeDuration>k__BackingField: 3.5
+  <CombatClearHeal>k__BackingField: 25
+  <CombatClearDangerReduce>k__BackingField: 10
+  <ResetOnRestart>k__BackingField: 1
+  <KeepBetweenStages>k__BackingField: 1

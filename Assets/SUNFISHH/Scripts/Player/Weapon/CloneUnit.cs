@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using SUNFISHH.Scripts.Enemy;
 using SUNFISHH.Scripts.System;
+using SUNFISHH.Scripts.UI;
 using UnityEngine;
 
 namespace SUNFISHH.Scripts.Player.Weapon
@@ -18,7 +19,8 @@ namespace SUNFISHH.Scripts.Player.Weapon
         [SerializeField] private float _shotRadius = 5f;
 
         [Header("UI")]
-        [SerializeField] private RectTransform _hpFill; 
+        [SerializeField] private RectTransform _hpFill;
+        [SerializeField] private BarAnimator _hpBar;
 
         private BoxCollider2D _range;
         private LayerMask _whatIsEnemy;
@@ -45,7 +47,8 @@ namespace SUNFISHH.Scripts.Player.Weapon
             MaxHp = maxHp;
             Hp = hp;
             _nextShotTime = Time.time + 0.25f;
-            RefreshHpBar();
+            if (_hpBar != null) _hpBar.Snap(Hp / MaxHp);
+            else RefreshHpBar();
         }
 
         private void Update()
@@ -111,6 +114,11 @@ namespace SUNFISHH.Scripts.Player.Weapon
 
         private void RefreshHpBar()
         {
+            if (_hpBar != null)
+            {
+                _hpBar.SetValue(MaxHp > 0f ? Hp / MaxHp : 0f);
+                return;
+            }
             if (_hpFill == null) return;
             _hpFill.anchorMax = new Vector2(MaxHp > 0f ? Hp / MaxHp : 0f, _hpFill.anchorMax.y);
         }

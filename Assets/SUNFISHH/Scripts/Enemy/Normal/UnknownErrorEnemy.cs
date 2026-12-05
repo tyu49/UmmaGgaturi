@@ -44,7 +44,7 @@ namespace SUNFISHH.Scripts.Enemy
             shot.transform.SetAsLastSibling();
             shot.transform.position = pos + dir * shotRadius;
             shot.SetDespawnHandler(pool.Return);
-            shot.Fire(dir * shotSpeed, shotLife, AttackDamage, shotRadius, whatIsPlayer, VaccineType.None, GetWorldRect(Range), true);
+            shot.Fire(dir * shotSpeed, shotLife, AttackDamage, shotRadius, whatIsPlayer, VaccineType.None, GetWorldRect(Range), true, Data);
             return true;
         }
 
@@ -55,8 +55,7 @@ namespace SUNFISHH.Scripts.Enemy
                 Debug.LogWarning($"[{name}] shotPrefab이 비어있음");
                 return null;
             }
-
-            // 씬이 바뀌어 컨테이너가 사라졌으면 풀을 새로 만듦
+            
             if (_container == null)
             {
                 _pools.Clear();

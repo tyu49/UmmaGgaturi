@@ -14,6 +14,7 @@ namespace SUNFISHH.Scripts.Player.Weapon
         private float _damage;
         private LayerMask _whatIsTarget;
         private VaccineType _type;
+        private EnemyDataSO _source;
         private Rect _bounds;
         private bool _isDead;
         private Action<Projectile> _despawnHandler;
@@ -27,7 +28,7 @@ namespace SUNFISHH.Scripts.Player.Weapon
         public void SetDespawnHandler(Action<Projectile> handler) => _despawnHandler = handler;
 
         public void Fire(Vector2 velocity, float life, float damage, float radius, LayerMask whatIsTarget,
-            VaccineType type, Rect bounds, bool fromEnemy = false)
+            VaccineType type, Rect bounds, bool fromEnemy = false, EnemyDataSO source = null)
         {
             _velocity = velocity;
             _endTime = Time.time + life;
@@ -37,6 +38,7 @@ namespace SUNFISHH.Scripts.Player.Weapon
             _type = type;
             _bounds = bounds;
             FromEnemy = fromEnemy;
+            _source = source;
             _isDead = false;
         }
 
@@ -64,7 +66,7 @@ namespace SUNFISHH.Scripts.Player.Weapon
             if (FromEnemy)
             {
                 if (!col.TryGetComponent(out PlayerAgent player)) return false;
-                player.TakeDamage(Mathf.CeilToInt(_damage), hitFrom);
+                player.TakeDamage(Mathf.CeilToInt(_damage), hitFrom, _source);
                 return true;
             }
 

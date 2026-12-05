@@ -2,6 +2,8 @@ using System;
 using System.Collections.Generic;
 using SUNFISHH.Scripts.Player;
 using SUNFISHH.Scripts.System;
+using SUNFISHH.Scripts.Upgrade;
+using TYU.Script;
 using TYU.Script.Virtual_OS.Virus;
 using UnityEngine;
 
@@ -240,6 +242,7 @@ namespace SUNFISHH.Scripts.Enemy
             enemy.UnbindTarget(_player);
             _alive.Remove(enemy);
             _entryIndex.Remove(enemy);
+            if (enemy.KilledByPlayer) EventBus<EnemyKilledEvent>.Publish(new EnemyKilledEvent(enemy));
         }
     }
 }

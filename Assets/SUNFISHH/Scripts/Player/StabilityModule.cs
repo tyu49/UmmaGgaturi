@@ -9,6 +9,7 @@ namespace SUNFISHH.Scripts.Player
         [SerializeField] private float _invincibleTime = 1f;
 
         public int MaxStability => _maxStability;
+        public int BaseMaxStability { get; private set; }
         public int CurStability { get; private set; }
         public float InvincibleTime => _invincibleTime;
         public bool IsDead => CurStability <= 0;
@@ -21,6 +22,7 @@ namespace SUNFISHH.Scripts.Player
 
         private void Awake()
         {
+            BaseMaxStability = _maxStability;
             ResetStability();
         }
 
@@ -34,6 +36,23 @@ namespace SUNFISHH.Scripts.Player
         public void SetInvincible(float duration)
         {
             _invincibleUntil = Mathf.Max(_invincibleUntil, Time.time + duration);
+        }
+
+        public void Heal(int amount)
+        {
+            if (IsDead || amount <= 0 || CurStability >= _maxStability) return;
+
+            CurStability = Mathf.Min(_maxStability, CurStability + amount);
+            OnStabilityChanged?.Invoke(CurStability, _maxStability);
+        }
+
+        public void SetMaxStability(int max, bool keepRatio = false)
+        {
+            max = Mathf.Max(1, max);
+            float ratio = (float)CurStability / _maxStability;
+            _maxStability = max;
+            CurStability = keepRatio ? Mathf.Clamp(Mathf.RoundToInt(ratio * max), 0, max) : Mathf.Min(CurStability, max);
+            OnStabilityChanged?.Invoke(CurStability, _maxStability);
         }
 
         public bool TakeDamage(int damage)

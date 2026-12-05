@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14e18945293217c4ea9a813ee22a4977, type: 3}
+  m_Name: SignatureSettings
+  m_EditorClassIdentifier: Assembly-CSharp::SUNFISHH.Scripts.Upgrade.SignatureSettingsSO
+  <KillsPerTier>k__BackingField: 10
+  <MaxTier>k__BackingField: 5
+  <DamageBonusPerTier>k__BackingField: 0.05
+  <DamageReducePerTier>k__BackingField: 0.05
+  <NoticeFormat>k__BackingField: "\uC2DC\uADF8\uB2C8\uCC98 \uBD84\uC11D: {0} +{1}%!"

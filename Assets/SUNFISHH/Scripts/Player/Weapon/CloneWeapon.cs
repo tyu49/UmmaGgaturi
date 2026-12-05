@@ -18,6 +18,19 @@ namespace SUNFISHH.Scripts.Player.Weapon
         private PoolManager<Projectile> _shotPool;
 
         public override VaccineType Type => VaccineType.Clone;
+        public int BaseMaxCount { get; private set; }
+        public float BaseCloneMaxHp { get; private set; }
+
+        protected override void Awake()
+        {
+            base.Awake();
+            BaseMaxCount = _maxCount;
+            BaseCloneMaxHp = _cloneMaxHp;
+        }
+
+        // 새로 놓는 분신부터 적용
+        public void SetMaxCount(int count) => _maxCount = Mathf.Max(1, count);
+        public void SetCloneMaxHp(float hp) => _cloneMaxHp = Mathf.Max(1f, hp);
 
         public override void TryAttack(int attackPower) { }
 

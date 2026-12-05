@@ -21,9 +21,9 @@ namespace SUNFISHH.Scripts.Enemy
         [SerializeField] private bool initOnStart;
 
         [Header("Feedback")]
-        [SerializeField] private FeedbackPlayer hitFeedback;
-        [SerializeField] private FeedbackPlayer deadFeedback;
-        [SerializeField] private FeedbackPlayer healFeedback;
+        private FeedbackPlayer _hitFeedback;
+        private FeedbackPlayer _deadFeedback;
+        private FeedbackPlayer _healFeedback;
 
         public float Hp { get; private set; }
         public bool IsDead { get; private set; }
@@ -40,14 +40,14 @@ namespace SUNFISHH.Scripts.Enemy
         public bool CanAttack => Time.time >= LastAttackTime + data.AttackCoolTime * _coolTimeRate;
         public int AttackDamage => Mathf.RoundToInt(data.AttackDamage * _damageRate);
 
-        public event Action<AbstractEnemy, int> Attacked;   // 공격 판정 순간 (적, 데미지)
+        public event Action<AbstractEnemy, int> Attacked;   
         public event Action<AbstractEnemy> Died;
-        public event Action<AbstractEnemy> ProliferateRequested; // 같은 종류 1마리 추가 요청
+        public event Action<AbstractEnemy> ProliferateRequested; 
 
         private bool _proliferated;
         private float _damageRate = 1f;
         private float _coolTimeRate = 1f;
-        private Transform _mainTarget; // 플레이어
+        private Transform _mainTarget;
 
         private Action<AbstractEnemy> _despawnHandler;
         private readonly HashSet<int> _animBoolParams = new();
@@ -63,9 +63,9 @@ namespace SUNFISHH.Scripts.Enemy
         {
             base.Awake();
             _collider = GetComponent<Collider2D>();
-            if (hitFeedback == null) hitFeedback = GetComponentInChildren<FeedbackPlayer>();
-            if (deadFeedback == null) deadFeedback = FindFeedback("DeadFeedback");
-            if (healFeedback == null) healFeedback = FindFeedback("HealFeedback");
+            _hitFeedback = GetComponentInChildren<FeedbackPlayer>();
+            _deadFeedback = FindFeedback("DeadFeedback"); 
+            _healFeedback = FindFeedback("HealFeedback");
             if (!TryGetComponent(out StatusEffectModule status)) status = gameObject.AddComponent<StatusEffectModule>();
             Status = status;
             Status.OnBurnTick += HandleBurnTick;
@@ -386,12 +386,11 @@ namespace SUNFISHH.Scripts.Enemy
                 StateMachine.ChangeState(EnemyStateType.Hit);
             }
 
-            if (hitFeedback != null) hitFeedback.PlayAllFeedback(damage, isCritical);
+            if (_hitFeedback != null) _hitFeedback.PlayAllFeedback(damage, isCritical);
 
             Debug.Log($"{Data.EnemyName} HP -{damage}");
         }
-
-        // byPlayer = false 면 처치로 치지 않음 (자폭 등)
+        
         protected void Die(bool byPlayer)
         {
             if (IsDead || StateMachine == null) return;
@@ -400,7 +399,7 @@ namespace SUNFISHH.Scripts.Enemy
             KilledByPlayer = byPlayer;
             Status.Clear();
             StateMachine.ChangeState(EnemyStateType.Dead);
-            if (deadFeedback != null) deadFeedback.PlayAllFeedback();
+            if (_deadFeedback != null) _deadFeedback.PlayAllFeedback();
             if (byPlayer && data.DeathSplitChance > 0f && UnityEngine.Random.value < data.DeathSplitChance)
                 ProliferateRequested?.Invoke(this);
             Died?.Invoke(this);
@@ -416,12 +415,11 @@ namespace SUNFISHH.Scripts.Enemy
             if (healed <= 0f) return;
 
             Hp += healed;
-            if (healFeedback != null) healFeedback.PlayAllFeedback(healed);
+            if (_healFeedback != null) _healFeedback.PlayAllFeedback(healed);
         }
 
         public bool IsHurt => !IsDead && Hp < data.MaxHp;
 
-        // 같은 창 안의 살아있는 다른 몬스터
         public int FindAllies(float radius, List<AbstractEnemy> result)
         {
             result.Clear();

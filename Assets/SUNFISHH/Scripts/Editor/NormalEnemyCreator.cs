@@ -43,6 +43,8 @@ namespace SUNFISHH.Scripts.EditorTool
             public float CoolTime;
             public VaccineType Weakness;
             public float Weight;
+            public int Xp;
+            public string DisplayName;
             public Action<GameObject, AbstractEnemy> Setup;
         }
 
@@ -50,11 +52,11 @@ namespace SUNFISHH.Scripts.EditorTool
         private static readonly Spec[] Specs =
         {
             new() { Name = "WarningError", Script = typeof(WarningErrorEnemy), Sprite = "Enemy01.png",
-                Hp = 30, Speed = 192, Damage = 12, Detect = 400, AttackRange = 60, CoolTime = 1f, Weakness = VaccineType.Scanner, Weight = 1f,
+                Hp = 30, Speed = 192, Damage = 12, Detect = 400, AttackRange = 60, CoolTime = 1f, Weakness = VaccineType.Scanner, Weight = 1f, Xp = 4, DisplayName = "경고 오류",
                 Setup = (go, e) => SetFields(e, ("dashWindup", 0.2f), ("dashSpeed", 500f), ("dashTime", 0.15f), ("contactRange", 40f)) },
 
             new() { Name = "UnknownError", Script = typeof(UnknownErrorEnemy), Sprite = "Enemy02.png",
-                Hp = 40, Speed = 128, Damage = 8, Detect = 450, AttackRange = 350, CoolTime = 2f, Weakness = VaccineType.Firewall, Weight = 0.7f,
+                Hp = 40, Speed = 128, Damage = 8, Detect = 450, AttackRange = 350, CoolTime = 2f, Weakness = VaccineType.Firewall, Weight = 0.7f, Xp = 2, DisplayName = "미확인 오류",
                 Setup = (go, e) =>
                 {
                     SetFields(e, ("keepDistance", 250f), ("shotSpeed", 400f));
@@ -62,15 +64,15 @@ namespace SUNFISHH.Scripts.EditorTool
                 } },
 
             new() { Name = "BlockError", Script = typeof(BlockErrorEnemy), Sprite = "Enemy03.png",
-                Hp = 70, Speed = 96, Damage = 7, Detect = 400, AttackRange = 100, CoolTime = 1f, Weakness = VaccineType.Patch, Weight = 0.8f,
+                Hp = 70, Speed = 96, Damage = 7, Detect = 400, AttackRange = 100, CoolTime = 1f, Weakness = VaccineType.Patch, Weight = 0.8f, Xp = 4, DisplayName = "차단 오류",
                 Setup = (go, e) => SetRef(e, "waveVisual", CreateCircle(go, "WaveVisual", 100f, new Color(0.3f, 0.6f, 1f, 0.45f)).transform) },
 
             new() { Name = "RecoveryError", Script = typeof(RecoveryErrorEnemy), Sprite = "Enemy04.png",
-                Hp = 45, Speed = 112, Damage = 0, Detect = 400, AttackRange = 150, CoolTime = 3f, Weakness = VaccineType.Clone, Weight = 0.4f,
+                Hp = 45, Speed = 112, Damage = 0, Detect = 400, AttackRange = 150, CoolTime = 3f, Weakness = VaccineType.Clone, Weight = 0.4f, Xp = 3, DisplayName = "복구 오류",
                 Setup = (go, e) => SetRef(e, "supportRing", CreateRing(go, "SupportRing", new Color(0.3f, 1f, 0.4f, 0.5f))) },
 
             new() { Name = "OverloadError", Script = typeof(OverloadErrorEnemy), Sprite = "Enemy05.png",
-                Hp = 50, Speed = 120, Damage = 18, Detect = 400, AttackRange = 150, CoolTime = 2.5f, Weakness = VaccineType.Firewall, Weight = 0.6f,
+                Hp = 50, Speed = 120, Damage = 18, Detect = 400, AttackRange = 150, CoolTime = 2.5f, Weakness = VaccineType.Firewall, Weight = 0.6f, Xp = 3, DisplayName = "과부하 오류",
                 Setup = (go, e) =>
                 {
                     SetFields(e, ("dashWindup", 1f), ("dashSpeed", 900f), ("dashTime", 0.3f), ("contactRange", 40f));
@@ -78,7 +80,7 @@ namespace SUNFISHH.Scripts.EditorTool
                 } },
 
             new() { Name = "RepelError", Script = typeof(RepelErrorEnemy), Sprite = "Enemy06.png",
-                Hp = 55, Speed = 120, Damage = 6, Detect = 400, AttackRange = 100, CoolTime = 1.5f, Weakness = VaccineType.Scanner, Weight = 0.6f,
+                Hp = 55, Speed = 120, Damage = 6, Detect = 400, AttackRange = 100, CoolTime = 1.5f, Weakness = VaccineType.Scanner, Weight = 0.6f, Xp = 3, DisplayName = "반발 오류",
                 Setup = (go, e) =>
                 {
                     SetFields(e, ("pushDistance", 120f));
@@ -86,7 +88,7 @@ namespace SUNFISHH.Scripts.EditorTool
                 } },
 
             new() { Name = "LockError", Script = typeof(LockErrorEnemy), Sprite = "Enemy07_Fix.png",
-                Hp = 80, Speed = 88, Damage = 0, Detect = 400, AttackRange = 150, CoolTime = 4f, Weakness = VaccineType.Patch, Weight = 0.4f,
+                Hp = 80, Speed = 88, Damage = 0, Detect = 400, AttackRange = 150, CoolTime = 4f, Weakness = VaccineType.Patch, Weight = 0.4f, Xp = 4, DisplayName = "잠금 오류",
                 Setup = (go, e) =>
                 {
                     SetFields(e, ("shieldAmount", 15f), ("shieldMax", 30f));
@@ -94,13 +96,51 @@ namespace SUNFISHH.Scripts.EditorTool
                 } },
 
             new() { Name = "RunawayError", Script = typeof(RunawayErrorEnemy), Sprite = "Enemy08.png",
-                Hp = 25, Speed = 168, Damage = 30, Detect = 400, AttackRange = 60, CoolTime = 3f, Weakness = VaccineType.Clone, Weight = 0.5f,
+                Hp = 25, Speed = 168, Damage = 30, Detect = 400, AttackRange = 60, CoolTime = 3f, Weakness = VaccineType.Clone, Weight = 0.5f, Xp = 2, DisplayName = "폭주 오류",
                 Setup = (go, e) =>
                 {
                     SetFields(e, ("fuseTime", 1.5f), ("explodeRadius", 120f));
                     SetRef(e, "rangeVisual", CreateCircle(go, "RangeVisual", 120f, new Color(1f, 0.15f, 0.1f, 0.35f)).transform);
                 } },
         };
+
+        // 생성 테이블 밖의 몬스터 (이름, 경험치, 표시 이름)
+        private static readonly (string name, int xp, string displayName)[] ExtraXp =
+        {
+            ("SecurityError", 4, "보안 오류"),
+            ("VulnerabilityError", 4, "취약점 오류"),
+        };
+
+        [MenuItem("SUNFISHH/Enemy/4. 경험치·표시 이름 채우기")]
+        public static void FillXp()
+        {
+            int count = 0;
+            foreach (var spec in Specs)
+                if (SetXp(spec.Name, spec.Xp, spec.DisplayName)) count++;
+            foreach (var (enemyName, xp, displayName) in ExtraXp)
+                if (SetXp(enemyName, xp, displayName)) count++;
+
+            AssetDatabase.SaveAssets();
+            Debug.Log($"[NormalEnemyCreator] 경험치 설정 {count}개");
+        }
+
+        // 폴더 위치와 상관없이 같은 이름의 Data를 찾음
+        private static bool SetXp(string assetName, int xp, string displayName)
+        {
+            bool found = false;
+            foreach (var guid in AssetDatabase.FindAssets($"t:EnemyDataSO {assetName}", new[] { ROOT }))
+            {
+                var path = AssetDatabase.GUIDToAssetPath(guid);
+                if (Path.GetFileNameWithoutExtension(path) != assetName) continue;
+
+                var so = new SerializedObject(AssetDatabase.LoadAssetAtPath<EnemyDataSO>(path));
+                so.FindProperty("<Xp>k__BackingField").intValue = xp;
+                so.FindProperty("<DisplayName>k__BackingField").stringValue = displayName;
+                so.ApplyModifiedPropertiesWithoutUndo();
+                found = true;
+            }
+            return found;
+        }
 
         [MenuItem("SUNFISHH/Enemy/1. 기본 적에 사망·회복·보호막 표시 추가")]
         public static void SetupBasePrefab()
@@ -235,6 +275,8 @@ namespace SUNFISHH.Scripts.EditorTool
             so.FindProperty("<AttackCoolTime>k__BackingField").floatValue = spec.CoolTime;
             so.FindProperty("<Weakness>k__BackingField").enumValueIndex = (int)spec.Weakness;
             so.FindProperty("<DeadDestroyDelay>k__BackingField").floatValue = 0.8f;
+            so.FindProperty("<Xp>k__BackingField").intValue = spec.Xp;
+            so.FindProperty("<DisplayName>k__BackingField").stringValue = spec.DisplayName;
             so.ApplyModifiedPropertiesWithoutUndo();
             return data;
         }

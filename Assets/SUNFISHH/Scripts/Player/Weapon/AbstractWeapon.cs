@@ -1,5 +1,6 @@
 ﻿using System.Collections;
 using SUNFISHH.Scripts.Enemy;
+using SUNFISHH.Scripts.Upgrade;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -75,6 +76,7 @@ namespace SUNFISHH.Scripts.Player.Weapon
         
         public static void DealDamage(AbstractEnemy enemy, float damage, Vector2 hitFrom, VaccineType type, bool interrupt = true)
         {
+            damage *= UpgradeManager.AttackMultiplier * SignatureAnalyzer.DamageMultiplierOf(enemy.Data);
             bool isWeak = type != VaccineType.None && enemy.Data != null && enemy.Data.Weakness == type;
             enemy.TakeDamage(isWeak ? damage * WEAKNESS_MULTIPLIER : damage, hitFrom, interrupt, isWeak);
         }

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using SUNFISHH.Scripts.System;
+using SUNFISHH.Scripts.Upgrade;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
@@ -26,10 +27,17 @@ namespace SUNFISHH.Scripts.Player.Weapon
         private BoxCollider2D _drawRange;
 
         public override VaccineType Type => VaccineType.Firewall;
+        public int BaseMaxCount { get; private set; }
+        public float BaseDuration { get; private set; }
+
+        public void SetMaxCount(int count) => _maxCount = Mathf.Max(1, count);
+        public void SetDuration(float duration) => _duration = Mathf.Max(0.1f, duration);
 
         protected override void Awake()
         {
             base.Awake();
+            BaseMaxCount = _maxCount;
+            BaseDuration = _duration;
             _preview = CreateImage("FirewallPreview", transform, _previewColor);
             _preview.enabled = false;
         }
@@ -85,7 +93,7 @@ namespace SUNFISHH.Scripts.Player.Weapon
 
             float damage = attackPower * _bonusAttackPower;
             var wall = CreateWall();
-            wall.Init(a, b, _thickness, _duration, damage, damage * _burnDamageRatio, _whatIsEnemy);
+            wall.Init(a, b, _thickness, _duration, damage, damage * _burnDamageRatio * UpgradeManager.AttackMultiplier, _whatIsEnemy);
             _walls.Add(wall);
         }
 
