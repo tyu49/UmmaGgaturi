@@ -5,7 +5,6 @@ using UnityEngine;
 
 namespace SUNFISHH.Scripts.Player.Weapon
 {
-    // 창 안에서만 날아가는 투사체. 방화벽이 FromEnemy 투사체를 막음
     public class Projectile : MonoBehaviour
     {
         public static readonly List<Projectile> Actives = new();

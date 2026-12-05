@@ -15,8 +15,7 @@ namespace SUNFISHH.Scripts.Install
         public VirusEnum VirusType => virusType;
 
         private void Awake() => _box = GetComponent<VirusCheckerBox>();
-
-        // 위험 항목은 체크 시, 일반 항목은 해제 시 +
+        
         public float GetDanger() => _box.IsVirusWhenActivate == _box.CurrentState ? danger : 0f;
     }
 }

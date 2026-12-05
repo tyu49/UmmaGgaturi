@@ -7,7 +7,6 @@ using UnityEngine.UI;
 
 namespace SUNFISHH.Scripts.Player.Weapon
 {
-    // 방화벽 벽 한 개. 적 이동/적 투사체 차단, 닿으면 피해 + 화상
     public class FirewallWall : MonoBehaviour
     {
         [SerializeField] private float _tickInterval = 0.5f;
@@ -56,8 +55,7 @@ namespace SUNFISHH.Scripts.Player.Weapon
             AbstractWeapon.SetLine((RectTransform)transform, a, b, thickness);
             UpdateVisual();
         }
-
-        // 적 Update 이후에 밀어내야 해서 LateUpdate
+        
         private void LateUpdate()
         {
             if (_isDead) return;
@@ -114,8 +112,7 @@ namespace SUNFISHH.Scripts.Player.Weapon
                     p.Despawn();
             }
         }
-
-        // 끝나기 직전 페이드 + 남은 시간 텍스트
+        
         private void UpdateVisual()
         {
             float remain = Mathf.Max(0f, _endTime - Time.time);

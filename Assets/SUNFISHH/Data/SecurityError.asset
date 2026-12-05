@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: SecurityError
   m_EditorClassIdentifier: Assembly-CSharp::SUNFISHH.Scripts.Enemy.EnemyDataSO
   <EnemyName>k__BackingField: SecurityError
-  <MaxHp>k__BackingField: 5
-  <MoveSpeed>k__BackingField: 50
+  <MaxHp>k__BackingField: 60
+  <MoveSpeed>k__BackingField: 80
   <DetectRange>k__BackingField: 400
   <AttackRange>k__BackingField: 60
   <AttackCoolTime>k__BackingField: 1
-  <AttackDamage>k__BackingField: 1
+  <AttackDamage>k__BackingField: 9
   <HitStunTime>k__BackingField: 0.2
   <KnockbackDistance>k__BackingField: 20
   <DeadDestroyDelay>k__BackingField: 0.5

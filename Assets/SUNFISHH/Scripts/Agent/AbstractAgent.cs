@@ -27,8 +27,7 @@ namespace SUNFISHH.Scripts.Player
         {
             moveCompo.Move();
         }
-
-        // 콜라이더의 월드 사각형을 transform에서 바로 계산
+        
         public static Rect GetWorldRect(BoxCollider2D col)
         {
             Transform t = col.transform;

@@ -44,11 +44,12 @@ Shader "SUNFISHH/EffectBlackKey"
                 return o;
             }
 
-            float4 frag(v2f i) : SV_Target
+            fixed4 frag(v2f i) : SV_Target
             {
-                // 텍스처가 premultiplied 알파
-                float4 c = tex2D(_MainTex, i.uv);
-                return float4(max(c.rgb, 0) * i.color.rgb, saturate(c.a)) * i.color.a;
+                fixed3 rgb = tex2D(_MainTex, i.uv).rgb;
+                // 밝기를 알파로 사용
+                fixed a = max(rgb.r, max(rgb.g, rgb.b));
+                return fixed4(rgb * i.color.rgb, a) * i.color.a;
             }
             ENDCG
         }

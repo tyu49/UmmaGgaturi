@@ -65,7 +65,6 @@ namespace SUNFISHH.Scripts.Feedback
                 return false;
             }
             
-            // 컨테이너가 사라지면 풀 새로 만들기
             if (_container == null)
             {
                 _pools.Clear();

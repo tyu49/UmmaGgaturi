@@ -8,7 +8,7 @@ namespace SUNFISHH.Scripts.Enemy
         [Header("Wave")]
         [SerializeField] private float waveWindup = 0.6f;
         [SerializeField] private float waveTime = 0.3f;
-        [SerializeField] private Transform waveVisual; // 공격 범위(AttackRange) 크기로 맞춰둘 것
+        [SerializeField] private Transform waveVisual; // 공격 범위 크기로 맞춰둘 것
 
         [Header("Slow")]
         [SerializeField] private float slowDuration = 2f;
