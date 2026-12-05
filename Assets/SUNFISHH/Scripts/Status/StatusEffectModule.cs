@@ -29,7 +29,8 @@ namespace SUNFISHH.Scripts.Status
 
         public bool Has(StatusType type) => _statuses.ContainsKey(type);
         
-        public void Apply(StatusType type, float duration, float value = 0f)
+        // maxValue: 보호막 최대치
+        public void Apply(StatusType type, float duration, float value = 0f, float maxValue = float.MaxValue)
         {
             if (duration <= 0f) return;
             float endTime = Time.time + duration;
@@ -37,14 +38,14 @@ namespace SUNFISHH.Scripts.Status
             if (_statuses.TryGetValue(type, out var data))
             {
                 data.EndTime = Mathf.Max(data.EndTime, endTime);
-                data.Value = type == StatusType.Shield ? data.Value + value : Mathf.Max(data.Value, value);
+                data.Value = type == StatusType.Shield ? Mathf.Min(data.Value + value, maxValue) : Mathf.Max(data.Value, value);
             }
             else
             {
                 _statuses[type] = new StatusData
                 {
                     EndTime = endTime,
-                    Value = value,
+                    Value = Mathf.Min(value, maxValue),
                     NextTickTime = Time.time + _burnTickInterval
                 };
             }
