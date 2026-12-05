@@ -591,6 +591,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TYU.Script.Virtual_OS.GgaturiTok.MessageSendingOption
   text: {fileID: 3601640029843445999}
+  eventChannel: {fileID: 0}
 --- !u!114 &3683982918267411366
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -812,7 +813,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3129134805638243027}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -9720}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -924,7 +925,8 @@ MonoBehaviour:
   areaTrm: {fileID: 6785300481286558524}
   sender: {fileID: 5118813793930653539}
   firstMessage: {fileID: 11400000, guid: 948d587c4ad904c40b85b2aa54f514a9, type: 2}
-  tsedsfs: {fileID: 0}
+  eventChannel: {fileID: 0}
+  isMain: 0
 --- !u!114 &7019333508144703274
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1546,7 +1548,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9752c0eefd5c4f55a3b787de9173cf6d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TYU.Script.Virtual_OS.GgaturiTok.MessageSender
-  optionSelectGroup: {fileID: 6191051622907695051}
+  eventChannel: {fileID: 0}
   options:
   - {fileID: 5901587842113035292}
   - {fileID: 5027789596698686538}
@@ -2227,6 +2229,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TYU.Script.Virtual_OS.GgaturiTok.MessageSendingOption
   text: {fileID: 2217621876702504061}
+  eventChannel: {fileID: 0}
 --- !u!114 &233712362822187589
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2740,6 +2743,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TYU.Script.Virtual_OS.GgaturiTok.MessageSendingOption
   text: {fileID: 5217654938887314792}
+  eventChannel: {fileID: 0}
 --- !u!114 &1753098520357539913
 MonoBehaviour:
   m_ObjectHideFlags: 0
