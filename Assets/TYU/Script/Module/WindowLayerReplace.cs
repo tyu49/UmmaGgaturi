@@ -5,6 +5,15 @@ using UnityEngine.Rendering;
 
 public class WindowLayerReplace : MonoBehaviour, IPointerDownHandler
 {
-    public void Replace() => transform.SetAsLastSibling();
-    public void OnPointerDown(PointerEventData eventData) => transform.SetAsLastSibling();
+    public void Replace()
+    {
+        if (!isActiveAndEnabled) return;
+        transform.SetAsLastSibling();
+    }
+
+    public void OnPointerDown(PointerEventData eventData)
+    {
+        if (!isActiveAndEnabled) return;
+        transform.SetAsLastSibling();
+    }
 }

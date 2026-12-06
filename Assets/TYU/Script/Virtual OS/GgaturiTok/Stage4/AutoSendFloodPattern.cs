@@ -15,7 +15,8 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
         [SerializeField] private Material previewNoiseMaterial;
         [SerializeField, Min(1)] private int minWaveCount = 2;
         [SerializeField, Min(1)] private int maxWaveCount = 7;
-        [SerializeField, Min(0.1f)] private float waveInterval = 0.68f;
+        [SerializeField, Min(0.02f)] private float initialCharInterval = 0.075f;
+        [SerializeField, Min(0.1f)] private float waveInterval = 0.46f;
         [SerializeField, Min(1f)] private float bubbleSpeed = 525f;
 
         [Header("Visual Effects")]
@@ -32,8 +33,8 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
             // 패링 성공 횟수당 1회 감소 (0회 패링 = 최대 7회 ~ 5회 패링 = 최소 2회)
             int totalWaves = Mathf.Clamp(maxWaveCount - boss.LastParriedCount, minWaveCount, maxWaveCount);
 
-            float inputHeight = effects.Units(40f);
-            Vector2 previewCenter = new Vector2(arena.center.x, arena.yMin + inputHeight * 0.5f + effects.Units(4f));
+            float inputHeight = effects.ScaledUnits(40f);
+            Vector2 previewCenter = new Vector2(arena.center.x, arena.yMin + inputHeight * 0.5f + effects.ScaledUnits(4f));
             var preview = effects.Show("Auto-send preview", previewCenter, new Vector2(arena.width * 0.82f, inputHeight),
                 new Color32(46, 12, 34, 245));
             if (previewNoiseMaterial != null)
@@ -46,11 +47,11 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
             for (int i = 1; i <= message.Length; i++)
             {
                 previewText.text = message.Substring(0, i) + "_";
-                yield return new WaitForSeconds(0.16f);
+                yield return new WaitForSeconds(initialCharInterval);
             }
 
-            Vector2 size = new Vector2(effects.Units(172f), effects.Units(56f));
-            float baseSpeed = effects.Units(bubbleSpeed) * boss.PatternStrength;
+            Vector2 size = new Vector2(effects.ProjectileUnits(172f), effects.ProjectileUnits(56f));
+            float baseSpeed = effects.ScaledUnits(bubbleSpeed) * boss.PatternStrength;
             float nextWaveAt = Time.time;
             float clearTextAt = float.PositiveInfinity;
             float hideInputAt = float.PositiveInfinity;
@@ -72,7 +73,7 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
                     hideInputAt = float.PositiveInfinity;
                 }
 
-                float typingStart = nextWaveAt - waveInterval * 0.62f;
+                float typingStart = nextWaveAt - waveInterval * 0.72f;
                 if (sent > 0 && sent < totalWaves && now >= typingStart && now < nextWaveAt)
                 {
                     float progress = Mathf.InverseLerp(typingStart, nextWaveAt, now);
@@ -83,8 +84,8 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
                 if (sent < totalWaves && now >= nextWaveAt)
                 {
                     previewText.text = message;
-                    effects.PlayBurst(sendBurstFx, previewCenter, 0f, burstFxScale);
-                    clearTextAt = now + 0.14f;
+                    effects.PlayBurst(sendBurstFx, previewCenter, 0f, effects.ScaledFx(burstFxScale));
+                    clearTextAt = now + 0.09f;
 
                     int spawnCount = Random.Range(2, 4);
                     var spawnedYs = new List<float>(spawnCount);
@@ -106,13 +107,13 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
                         var bubble = Instantiate(bubblePrefab, effects.Parent);
                         var rect = (RectTransform)bubble.transform;
                         bool rightTail = direction < 0f;
-                        bubble.ApplyBubbleVisual(rightTail ? bubblePlayerSprite : bubbleNpcSprite, rightTail);
+                        bubble.ApplyBubbleVisual(rightTail ? bubblePlayerSprite : bubbleNpcSprite, rightTail, ILoveYouPatternEffects.ProjectileScale);
                         ILoveYouPatternEffects.Place(rect, new Vector2(x, y), size);
                         bubble.GetComponent<BoxCollider2D>().size = rect.rect.size;
                         bubble.Init(boss.Range, null);
 
                         float clampedSpawnX = Mathf.Clamp(x, arena.xMin + size.x * 0.35f, arena.xMax - size.x * 0.35f);
-                        effects.PlayBurst(spawnBurstFx, new Vector2(clampedSpawnX, y), direction > 0f ? 0f : 180f, burstFxScale * 0.72f);
+                        effects.PlayBurst(spawnBurstFx, new Vector2(clampedSpawnX, y), direction > 0f ? 0f : 180f, effects.ProjectileFx(burstFxScale * 0.72f));
 
                         float speed = baseSpeed * Random.Range(0.86f, 1.16f);
                         active.Add((bubble, direction, speed));
@@ -120,7 +121,7 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
 
                     sent++;
                     if (sent >= totalWaves)
-                        hideInputAt = now + 0.18f;
+                        hideInputAt = now + 0.12f;
                     else
                         nextWaveAt = now + waveInterval * Random.Range(0.88f, 1.12f);
                 }
@@ -142,7 +143,7 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
                     bool hit = swept.Contains(effects.PlayerPosition);
                     if (hit)
                     {
-                        effects.PlayBurst(sendBurstFx, effects.PlayerPosition, 0f, burstFxScale);
+                        effects.PlayBurst(sendBurstFx, effects.PlayerPosition, 0f, effects.ProjectileFx(burstFxScale));
                         effects.HitPlayer(from);
                         if (boss.Player == null)
                             yield break;

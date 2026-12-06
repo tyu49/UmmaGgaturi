@@ -119,6 +119,16 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &113527128 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3014531518505570247, guid: 79378367fcff4974388caff0150467cf, type: 3}
+  m_PrefabInstance: {fileID: 1312396116598942907}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &129354716 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4500316885038317026, guid: 79378367fcff4974388caff0150467cf, type: 3}
+  m_PrefabInstance: {fileID: 1312396116598942907}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &173686126
 GameObject:
   m_ObjectHideFlags: 0
@@ -170,6 +180,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1804852737}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &414988108 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1022646799835679718, guid: 79378367fcff4974388caff0150467cf, type: 3}
+  m_PrefabInstance: {fileID: 1312396116598942907}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &431398540
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -670,7 +685,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TYU.Script.Virtual_OS.Virus.Viruses.MemezGameBattle
   desktopCanvas: {fileID: 1802386525}
   desktopScaler: {fileID: 1802386524}
-  desktop: {fileID: 0}
+  desktop: {fileID: 2065061508}
+  desktopWindowRoots:
+  - {fileID: 113527128}
+  - {fileID: 797346167}
+  - {fileID: 129354716}
   battleTemplate: {fileID: 1804852733}
   firstBattle: {fileID: 11400000, guid: ada745de2f65dab49b32817ccad6c2c7, type: 2}
 --- !u!4 &726054715
@@ -688,6 +707,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &797346167 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 381515011538827885, guid: 79378367fcff4974388caff0150467cf, type: 3}
+  m_PrefabInstance: {fileID: 1312396116598942907}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &830611149
 GameObject:
   m_ObjectHideFlags: 0
@@ -2319,6 +2343,18 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 360273656434415723, guid: 79378367fcff4974388caff0150467cf, type: 3}
   m_PrefabInstance: {fileID: 1312396116598942907}
   m_PrefabAsset: {fileID: 0}
+--- !u!225 &2065061508
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 414988108}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &2126496743
 GameObject:
   m_ObjectHideFlags: 0
@@ -2483,7 +2519,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1022646799835679718, guid: 79378367fcff4974388caff0150467cf, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2065061508}
   m_SourcePrefab: {fileID: 100100000, guid: 79378367fcff4974388caff0150467cf, type: 3}
 --- !u!1001 &1883397732902485039
 PrefabInstance:

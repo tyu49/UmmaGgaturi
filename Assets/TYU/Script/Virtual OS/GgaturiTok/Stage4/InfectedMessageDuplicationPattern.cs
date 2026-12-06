@@ -35,15 +35,16 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
             {
                 var bubble = Instantiate(bubblePrefab, effects.Parent);
                 float x = (i + 0.5f) / bubbleCount;
-                var position = new Vector2(Mathf.Lerp(area.xMin + effects.Units(95f), area.xMax - effects.Units(95f), x),
+                float marginX = effects.ProjectileUnits(95f);
+                var position = new Vector2(Mathf.Lerp(area.xMin + marginX, area.xMax - marginX, x),
                     Mathf.Lerp(area.yMin, area.yMax, Random.Range(0.33f, 0.72f)));
                 var rect = (RectTransform)bubble.transform;
                 bool rightTail = i % 2 == 1;
-                bubble.ApplyBubbleVisual(rightTail ? bubblePlayerSprite : bubbleNpcSprite, rightTail);
-                ILoveYouPatternEffects.Place(rect, position, new Vector2(effects.Units(172f), effects.Units(56f)));
+                bubble.ApplyBubbleVisual(rightTail ? bubblePlayerSprite : bubbleNpcSprite, rightTail, ILoveYouPatternEffects.ProjectileScale);
+                ILoveYouPatternEffects.Place(rect, position, new Vector2(effects.ProjectileUnits(172f), effects.ProjectileUnits(56f)));
                 bubble.GetComponent<BoxCollider2D>().size = rect.rect.size;
                 bubble.Init(boss.Range, null);
-                var warnFx = effects.PlayTracked(warningFx, bubble.transform, 0f, warningFxScale);
+                var warnFx = effects.PlayTracked(warningFx, bubble.transform, 0f, effects.ProjectileFx(warningFxScale));
                 bubble.AttachTrackedFx(warnFx);
                 bubbles.Add((bubble, bubble.GetComponent<Image>(), position, warnFx, bubble.transform));
             }
@@ -56,7 +57,7 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
                 float blink = Mathf.PingPong(Time.time * Mathf.Lerp(6f, 16f, progress), 1f);
                 Color color = Color.Lerp(new Color32(255, 196, 212, 255), new Color32(255, 92, 134, 255), blink);
                 float scalePulse = 1f + blink * (0.06f + progress * 0.08f);
-                float jitter = progress * effects.Units(3.5f);
+                float jitter = progress * effects.ScaledUnits(3.5f);
 
                 for (int i = 0; i < bubbles.Count; i++)
                 {
@@ -94,7 +95,7 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
                 bubble.ClearAttachedFxImmediate();
                 ILoveYouFxPlayer.ReleaseImmediate(warnFx, owner);
                 Vector2 center = bubble.transform.position;
-                effects.PlayBurst(explodeFx, center, Random.Range(0f, 360f), explodeFxScale);
+                effects.PlayBurst(explodeFx, center, Random.Range(0f, 360f), effects.ProjectileFx(explodeFxScale));
 
                 for (int i = 0; i < heartsPerBubble; i++)
                 {
@@ -103,13 +104,13 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
                     shots.Add(effects.FireHeart(
                         center,
                         direction,
-                        effects.Units(250f * boss.PatternStrength),
-                        effects.Units(13f),
+                        effects.ScaledUnits(250f * boss.PatternStrength),
+                        effects.ProjectileUnits(13f),
                         font,
                         heartTrailFx,
-                        heartFxScale,
+                        effects.ProjectileFx(heartFxScale),
                         heartHitFx,
-                        heartFxScale * 0.95f));
+                        effects.ProjectileFx(heartFxScale * 0.95f)));
                 }
 
                 bubble.gameObject.SetActive(false);

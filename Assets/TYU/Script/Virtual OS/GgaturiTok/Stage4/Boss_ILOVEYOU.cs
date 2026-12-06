@@ -12,12 +12,18 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
         [SerializeField] private ILoveYouAttackPattern[] followUpPatterns = new ILoveYouAttackPattern[4];
         [SerializeField] private UnityEngine.UI.Graphic moodGraphic;
 
+        [Header("Independent Corruption Cooldown")]
+        [SerializeField, Min(0.5f)] private float corruptionInitialDelay = 4.0f;
+        [SerializeField, Min(0.5f)] private float corruptionMinCooldown = 5.5f;
+        [SerializeField, Min(0.5f)] private float corruptionMaxCooldown = 8.5f;
+
         private readonly List<ILoveYouAttackPattern> _followUps = new();
         private readonly List<ILoveYouAttackPattern> _remainingFollowUps = new();
         private ILoveYouAttackPattern _concurrentCorruption;
         private ILoveYouAttackPattern _previousFollowUp;
         private int _followUpsBeforeVolley;
         private float _nextPatternStrength = 1f;
+        private float _nextCorruptionAt = float.PositiveInfinity;
         private Color _normalColor;
 
         public enum BossMood
@@ -31,6 +37,7 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
         public ILoveYouAttackPattern ActivePattern { get; private set; }
         public ILoveYouAttackPattern ActiveConcurrentPattern { get; private set; }
         public float PatternStrength { get; private set; } = 1f;
+        public float ArenaScale { get; private set; } = 1f;
         public int LastParriedCount { get; private set; }
         public BossMood CurrentMood { get; private set; } = BossMood.Normal;
 
@@ -62,7 +69,7 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
                 if (pattern == null || pattern == loveLetterVolley)
                     continue;
 
-                // 대화창 오염은 러브레터를 제외한 다른 후속 공격과 동시 발동할 수 있도록 분리 보관합니다.
+                // 대화창 오염은 독자적인 쿨타임으로 러브레터 이외 공격에 끼어들기 발동합니다.
                 if (pattern is ChatCorruptionPattern && _concurrentCorruption == null)
                 {
                     _concurrentCorruption = pattern;
@@ -73,7 +80,6 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
                     _followUps.Add(pattern);
             }
 
-            // 만약 대화창 오염 외 다른 후속 패턴이 없다면 기본 목록에 유지합니다.
             if (_followUps.Count == 0 && _concurrentCorruption != null)
             {
                 _followUps.Add(_concurrentCorruption);
@@ -84,12 +90,24 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
             _previousFollowUp = null;
             _followUpsBeforeVolley = 0;
             LastParriedCount = 0;
+            _nextCorruptionAt = Time.time + corruptionInitialDelay;
             ResetPatternStrength();
             Init(range, player.transform);
             BindTarget(player);
+            UpdateArenaScale(range);
             Player = player;
             player.Stability.OnDead += StopPatterns;
             return true;
+        }
+
+        private void UpdateArenaScale(BoxCollider2D range)
+        {
+            Rect b = AbstractAgent.GetWorldRect(range);
+            float pxScale = Mathf.Max(Mathf.Abs(range.transform.lossyScale.x), 0.0001f);
+            float wRatio = (b.width / pxScale) / 1500f;
+            float hRatio = (b.height / pxScale) / 900f;
+            ArenaScale = Mathf.Clamp(Mathf.Min(wRatio, hRatio), 0.48f, 1.0f);
+            transform.localScale = Vector3.one * ArenaScale;
         }
 
         public void StopPatterns()
@@ -107,6 +125,7 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
                 ActivePattern.Cancel();
 
             LastParriedCount = 0;
+            _nextCorruptionAt = float.PositiveInfinity;
             ResetPatternStrength();
         }
 
@@ -130,6 +149,19 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
             Damaged?.Invoke(hitFrom);
         }
 
+        private void TickPatterns()
+        {
+            if (Player == null || IsDead)
+                return;
+
+            // 메인 패턴 실행
+            if (ActivePattern == null)
+                RunNextPattern();
+
+            // 대화창 오염 독립 쿨타임 끼어들기 체크 (러브레터 진행 중에는 발동 불가)
+            TryInterruptWithCorruption();
+        }
+
         private void RunNextPattern()
         {
             if (Player == null || ActivePattern != null)
@@ -142,7 +174,7 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
                 return;
             }
 
-            // 러브레터 공격 시작 시 진행 중인 대화창 오염은 반드시 중단하여 겹치지 않도록 보장합니다.
+            // 러브레터 공격 시작 시 진행 중인 대화창 오염은 중단하여 겹치지 않도록 보장합니다.
             if (pattern == loveLetterVolley)
                 CancelConcurrentPattern();
 
@@ -159,22 +191,18 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
             {
                 UnsubscribeFromPattern(pattern);
                 StopPatterns();
-                return;
             }
-
-            // 러브레터 이외의 공격 발동 시 대화창 오염을 동시 발동할 수 있습니다.
-            if (pattern != loveLetterVolley)
-                TryStartConcurrentCorruption();
         }
 
-        private void TryStartConcurrentCorruption()
+        private void TryInterruptWithCorruption()
         {
-            if (_concurrentCorruption == null || !_concurrentCorruption.isActiveAndEnabled || ActiveConcurrentPattern != null)
+            if (_concurrentCorruption == null || !_concurrentCorruption.isActiveAndEnabled)
                 return;
 
-            // 매 후속 패턴마다 약 65% 확률로 대화창 오염을 동시 발동(또는 마지막 후속 턴에 미발동이면 높게 유도)
-            bool shouldTrigger = _followUpsBeforeVolley == 0 ? UnityEngine.Random.value < 0.75f : UnityEngine.Random.value < 0.55f;
-            if (!shouldTrigger)
+            if (ActiveConcurrentPattern != null || ActivePattern == loveLetterVolley)
+                return;
+
+            if (Time.time < _nextCorruptionAt)
                 return;
 
             ActiveConcurrentPattern = _concurrentCorruption;
@@ -183,10 +211,21 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
             {
                 _concurrentCorruption.Ended -= OnConcurrentPatternEnded;
                 ActiveConcurrentPattern = null;
+                ScheduleNextCorruption();
                 return;
             }
 
-            PatternStarted?.Invoke(ActivePattern);
+            if (ActivePattern != null)
+                PatternStarted?.Invoke(ActivePattern);
+            else
+                PatternStarted?.Invoke(_concurrentCorruption);
+        }
+
+        private void ScheduleNextCorruption()
+        {
+            float lo = Mathf.Min(corruptionMinCooldown, corruptionMaxCooldown);
+            float hi = Mathf.Max(corruptionMinCooldown, corruptionMaxCooldown);
+            _nextCorruptionAt = Time.time + UnityEngine.Random.Range(lo, hi);
         }
 
         private void CancelConcurrentPattern()
@@ -205,6 +244,10 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
             pattern.Ended -= OnConcurrentPatternEnded;
             if (ActiveConcurrentPattern == pattern)
                 ActiveConcurrentPattern = null;
+
+            ScheduleNextCorruption();
+            if (ActivePattern != null)
+                PatternStarted?.Invoke(ActivePattern);
         }
 
         private ILoveYouAttackPattern NextPattern()
@@ -290,7 +333,7 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
                 _boss = boss;
             }
 
-            public override void UpdateState() => _boss.RunNextPattern();
+            public override void UpdateState() => _boss.TickPatterns();
         }
     }
 }

@@ -1,8 +1,12 @@
 using System.Collections;
+using System.Collections.Generic;
 using Latte_Lover.LHS_PackageImport._03._Scripts;
+using PrimeTween;
 using SUNFISHH.Scripts;
+using SUNFISHH.Scripts.Feedback;
 using SUNFISHH.Scripts.Stage;
 using SUNFISHH.Scripts.System;
+using TMPro;
 using TYU.Script._LumenLib.CoreSystem.EventChannelSystem.Runtime;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -15,9 +19,11 @@ namespace TYU.Script.Virtual_OS.Virus.Viruses
         [SerializeField] private Canvas desktopCanvas;
         [SerializeField] private CanvasScaler desktopScaler;
         [SerializeField] private CanvasGroup desktop;
+        [SerializeField] private GameObject[] desktopWindowRoots;
         [SerializeField] private GameObject battleTemplate;
         [SerializeField] private EventChannelSO firstBattle;
 
+        private readonly List<GameObject> _suspendedWindowRoots = new();
         private GameObject _battle;
         private StageFlow _flow;
         private GameObject _poolRoot;
@@ -71,6 +77,13 @@ namespace TYU.Script.Virtual_OS.Virus.Viruses
                 break;
             }
 
+            foreach (var root in desktopWindowRoots)
+            {
+                if (root == null || !root.activeSelf) continue;
+                _suspendedWindowRoots.Add(root);
+                root.SetActive(false);
+            }
+
             // CombatSYS uses one world unit per screen pixel for mouse movement and 2D hit tests.
             _renderMode = desktopCanvas.renderMode;
             _canvasScale = desktopCanvas.scaleFactor;
@@ -114,12 +127,16 @@ namespace TYU.Script.Virtual_OS.Virus.Viruses
         {
             if (!_cleared && _flow.Boss is IStageBoss boss) boss.End();
             if (EffectManager.instance != null) EffectManager.instance.ResetPixel();
+            foreach (var pulse in _battle.GetComponentsInChildren<RingPulse>(true))
+                Tween.StopAll(pulse);
             _battle.SetActive(false);
             Destroy(_battle);
             _battle = null;
             _flow = null;
             if (_poolRoot != null)
             {
+                foreach (var text in _poolRoot.GetComponentsInChildren<TextMeshProUGUI>(true))
+                    Tween.StopAll(text);
                 _poolRoot.SetActive(false);
                 Destroy(_poolRoot);
                 _poolRoot = null;
@@ -128,6 +145,12 @@ namespace TYU.Script.Virtual_OS.Virus.Viruses
             desktopCanvas.renderMode = _renderMode;
             desktopCanvas.scaleFactor = _canvasScale;
             desktopScaler.enabled = _scalerEnabled;
+            foreach (var root in _suspendedWindowRoots)
+            {
+                if (root != null) root.SetActive(true);
+            }
+            _suspendedWindowRoots.Clear();
+
             desktop.alpha = _desktopAlpha;
             desktop.interactable = _desktopInteractable;
             desktop.blocksRaycasts = _desktopBlocksRaycasts;

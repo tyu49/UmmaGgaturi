@@ -10,6 +10,8 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
 {
     internal sealed class ILoveYouPatternEffects
     {
+        public const float ProjectileScale = 1.8f;
+
         private readonly Boss_ILOVEYOU _boss;
         private readonly RectTransform _root;
         private readonly List<(EffectPlayer Fx, Object Owner)> _trackedFx = new();
@@ -19,6 +21,8 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
             _boss = boss;
             _root = new GameObject(name + " Effects", typeof(RectTransform), typeof(RectMask2D)).GetComponent<RectTransform>();
             _root.SetParent(boss.transform.parent, false);
+            _root.localRotation = Quaternion.identity;
+            _root.localScale = Vector3.one;
             _root.gameObject.layer = boss.gameObject.layer;
             Place(_root, Bounds.center, Bounds.size);
         }
@@ -27,6 +31,26 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
         public Rect Bounds => AbstractAgent.GetWorldRect(_boss.Range);
         public Vector2 PlayerPosition => _boss.Player.transform.position;
         public float Units(float pixels) => pixels * Mathf.Abs(_boss.Range.transform.lossyScale.x);
+
+        /// <summary>
+        /// 기준 전투 공간(1500x900) 대비 현재 까투리톡 BattleRange의 크기에 비례한 탄막/말풍선/이펙트 스케일 계수입니다.
+        /// </summary>
+        public float ArenaScale
+        {
+            get
+            {
+                Rect b = Bounds;
+                float pxScale = Mathf.Max(Mathf.Abs(_boss.Range.transform.lossyScale.x), 0.0001f);
+                float wRatio = (b.width / pxScale) / 1500f;
+                float hRatio = (b.height / pxScale) / 900f;
+                return Mathf.Clamp(Mathf.Min(wRatio, hRatio), 0.42f, 1.0f);
+            }
+        }
+
+        public float ScaledUnits(float pixels) => Units(pixels * ArenaScale);
+        public float ScaledFx(float fxScale) => fxScale * ArenaScale * Mathf.Abs(_boss.Range.transform.lossyScale.x);
+        public float ProjectileUnits(float pixels) => ScaledUnits(pixels * ProjectileScale);
+        public float ProjectileFx(float fxScale) => ScaledFx(fxScale * ProjectileScale);
         public int Damage => Mathf.Max(1, Mathf.RoundToInt(_boss.AttackDamage * _boss.PatternStrength));
 
         public Image Show(string name, Vector2 center, Vector2 size, Color color, Sprite sprite = null)
@@ -138,7 +162,7 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
                     var shot = shots[i];
                     var from = shot.Position;
                     shot.Move();
-                    bool hit = Crosses(from, shot.Position, PlayerPosition, shot.Radius + Units(9f));
+                    bool hit = Crosses(from, shot.Position, PlayerPosition, shot.Radius + ScaledUnits(9f));
                     if (hit)
                     {
                         HitPlayer(from);
@@ -194,11 +218,14 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
             float hitScale = 0.4f)
         {
             var image = Show("Heart bullet", origin, Vector2.one * (radius * 2.2f), Color.clear);
+            float maxFont = Mathf.Clamp(24f * ProjectileScale, 24f, 64f);
             var shadow = Label(image, font, "♥", 0f);
+            shadow.fontSizeMax = maxFont;
             shadow.color = new Color32(105, 8, 42, 235);
-            shadow.rectTransform.anchoredPosition = new Vector2(1.5f, -1.5f);
+            shadow.rectTransform.anchoredPosition = new Vector2(2f, -2f);
 
             var label = Label(image, font, "♥", 0f);
+            label.fontSizeMax = maxFont;
             label.color = new Color32(255, 24, 96, 255);
 
             var velocity = direction.normalized * speed;
