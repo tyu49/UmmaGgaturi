@@ -62,6 +62,7 @@ Shader "TYU/UI/ILOVEYOU Warning Noise"
                 fixed4 color : COLOR;
             };
 
+            sampler2D _MainTex;
             fixed4 _Tint;
             fixed4 _DropoutTint;
             float _Intensity;
@@ -101,7 +102,8 @@ Shader "TYU/UI/ILOVEYOU Warning Noise"
                 float movingLine = step(0.96, frac(input.uv.y - _Time.y * 0.8));
                 float strength = (0.14 * grain * grain + 0.06 * scanline + 0.13 * movingLine + 0.27 * streak);
                 fixed4 tint = lerp(_Tint, _DropoutTint, streak);
-                float alpha = min(strength * _Intensity, 0.4) * input.color.a * tint.a;
+                fixed4 spriteSample = tex2D(_MainTex, input.uv);
+                float alpha = min(strength * _Intensity, 0.4) * input.color.a * tint.a * spriteSample.a;
 
                 #ifdef UNITY_UI_CLIP_RECT
                 alpha *= UnityGet2DClipping(input.localPosition, _ClipRect);

@@ -26,7 +26,7 @@ public class GgaturiTokController : AbstractWindow
         base.Setting();
     }
 
-    private void OnDestroy()
+    protected virtual void OnDestroy()
     {
         eventChannel.RemoveListener<MessageChoosesData>(GetSenderMessage);
         
