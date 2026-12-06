@@ -7,9 +7,9 @@ namespace SUNFISHH.Scripts.Feedback
     public class UIFxVisual : MonoBehaviour
     {
         [SerializeField] private GameObject prefab;
-        [SerializeField] private Image image; 
-        [SerializeField] private float scale = 1f;
-        [SerializeField] private float clearDistance = 150f; 
+        [SerializeField] private Image image;
+        [SerializeField] private float clearDistance = 150f;
+        [SerializeField] private float trailTime = 1.5f;
 
         private GameObject _inst;
         private SpriteRenderer _sprite;
@@ -36,9 +36,8 @@ namespace SUNFISHH.Scripts.Feedback
                 if (prefab == null || UIEffectCamera.Instance == null) return;
                 _inst = Instantiate(prefab, UIEffectCamera.Instance.StageRoot);
                 _trails = _inst.GetComponentsInChildren<TrailRenderer>(true);
+                if (trailTime > 0f) foreach (var trail in _trails) trail.time = trailTime;
                 _sprite = _inst.GetComponentInChildren<SpriteRenderer>(true);
-                // FX 레이어는 어두운 픽셀이 빠지므로 스프라이트는 UI 이미지로만 그림
-                if (_sprite != null) _sprite.enabled = false;
             }
             _inst.SetActive(true);
             Follow(true);
@@ -46,9 +45,7 @@ namespace SUNFISHH.Scripts.Feedback
 
         private void LateUpdate()
         {
-            if (_inst == null) return;
-            Follow(false);
-            if (image != null && _sprite != null && _sprite.sprite != null) image.sprite = _sprite.sprite;
+            if (_inst != null) Follow(false);
         }
 
         private void OnDisable()
@@ -64,13 +61,27 @@ namespace SUNFISHH.Scripts.Feedback
 
         private void Follow(bool clear)
         {
-            Vector2 pos = transform.position;
+            Sprite frame = _sprite != null ? _sprite.sprite : null;
+            if (image != null && frame != null) image.sprite = frame;
+
+            var rt = image != null ? image.rectTransform : (RectTransform)transform;
+            Vector2 pos = rt.TransformPoint(rt.rect.center);
             clear |= (pos - _lastPos).sqrMagnitude > clearDistance * clearDistance;
             _lastPos = pos;
 
             float dir = _flip != null && _flip.lossyScale.x < 0f ? -1f : 1f;
+            float scale = 1f;
+            if (frame != null)
+            {
+                Vector2 size = frame.rect.size;
+                float fit = Mathf.Min(rt.rect.width / size.x, rt.rect.height / size.y);
+                float drawn = size.x * fit * Mathf.Abs(rt.lossyScale.x);
+                scale = drawn / (frame.bounds.size.x * UIEffectCamera.PixelsPerUnit);
+            }
             _inst.transform.localScale = new Vector3(scale * dir, scale, 1f);
             _inst.transform.position = UIEffectCamera.ToFx(pos);
+            if (_sprite != null) _inst.transform.position += UIEffectCamera.ToFx(pos) - _sprite.bounds.center;
+
             if (!clear) return;
             foreach (var trail in _trails) trail.Clear();
         }

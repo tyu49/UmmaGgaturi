@@ -24,6 +24,7 @@ namespace SUNFISHH.Scripts.Stage
         [SerializeField] private UpgradeNotice notice;
         [SerializeField] private VirusEnum dangerSource = VirusEnum.MEMEZ;
         [SerializeField] private float shakeFrequency = 25f;
+        [SerializeField] private StageIntro intro; // 비우면 기존 알림 방식
 
         [Header("Test")]
         [SerializeField] private bool startOnPlay = true;
@@ -91,8 +92,13 @@ namespace SUNFISHH.Scripts.Stage
 
         private IEnumerator IntroRoutine()
         {
-            Context.Notice(settings.IntroTitle, string.Format(settings.IntroSubFormat, Mathf.CeilToInt(settings.IntroTime)));
-            yield return new WaitForSeconds(settings.IntroTime);
+            if (intro != null)
+                yield return intro.Play(Context, notice);
+            else
+            {
+                Context.Notice(settings.IntroTitle, string.Format(settings.IntroSubFormat, Mathf.CeilToInt(settings.IntroTime)));
+                yield return new WaitForSeconds(settings.IntroTime);
+            }
 
             Context.Notice(settings.StartTitle, settings.StartSub);
             Context.Shake(settings.StartShakeTime, settings.StartShakeStrength);

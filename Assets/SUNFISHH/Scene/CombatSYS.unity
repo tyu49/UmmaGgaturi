@@ -4124,6 +4124,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1312494409}
   - component: {fileID: 1312494408}
+  - component: {fileID: 1312494410}
   m_Layer: 0
   m_Name: StageFlow
   m_TagString: Untagged
@@ -4131,6 +4132,18 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &1312494410
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1312494407}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b26ab3f3fdd32c2292a2910e60673de, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SUNFISHH.Scripts.Stage.StageIntro
 --- !u!114 &1312494408
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4156,6 +4169,7 @@ MonoBehaviour:
   notice: {fileID: 511929853}
   dangerSource: 1
   shakeFrequency: 25
+  intro: {fileID: 1312494410}
   startOnPlay: 1
   useVirusManagerDanger: 0
   trapCount: 0

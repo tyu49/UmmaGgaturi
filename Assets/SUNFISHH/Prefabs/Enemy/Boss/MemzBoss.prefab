@@ -500,5 +500,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SUNFISHH.Scripts.Feedback.UIFxVisual
   prefab: {fileID: 2147523019730363472, guid: 2467249236701f944bf728ad98086904, type: 3}
   image: {fileID: 0}
-  scale: 0.9
   clearDistance: 150
+  trailTime: 1.5

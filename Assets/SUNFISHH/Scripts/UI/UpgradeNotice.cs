@@ -93,6 +93,11 @@ namespace SUNFISHH.Scripts.UI
             }, Ease.Linear, useUnscaledTime: true);
         }
         
+        public void SetSub(string sub)
+        {
+            if (subText != null) subText.SetText(sub);
+        }
+
         private void PlayScan()
         {
             if (scanLine == null || _player == null || _player.CurRange == null) return;

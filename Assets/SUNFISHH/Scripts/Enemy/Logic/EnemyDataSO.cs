@@ -8,7 +8,7 @@ namespace SUNFISHH.Scripts.Enemy
     {
         [field: Header("Info")]
         [field: SerializeField] public string EnemyName { get; private set; } = "Enemy";
-        [field: SerializeField] public string DisplayName { get; private set; } // 시그니처 알림 이름
+        [field: SerializeField] public string DisplayName { get; private set; } 
         [field: SerializeField, Min(0)] public int Xp { get; private set; } = 1;
 
         [field: Header("Stat")]
@@ -20,7 +20,7 @@ namespace SUNFISHH.Scripts.Enemy
         [field: SerializeField] public int AttackDamage { get; private set; } = 1;
 
         [field: Header("Weakness")]
-        [field: SerializeField] public VaccineType Weakness { get; private set; } // 상성 백신 (2배 피해)
+        [field: SerializeField] public VaccineType Weakness { get; private set; }
 
         [field: Header("Attack")]
         public bool UseAnimationEvents { get; private set; }
