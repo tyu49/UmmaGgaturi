@@ -62,7 +62,8 @@ namespace TYU.Script.Virtual_OS.Application
         public bool CheckTbApp(ApplicationSO data) => tBManager.CheckApp(data);
         public TaskBarApplication MakeTbApp(ApplicationSO data, AbstractWindow window) => tBManager.MakeNewApp(data, window);
 
-        internal bool CanOpenWindow(AbstractWindow window) => _battleWindow == null || _battleWindow == window;
+        internal bool CanOpenWindow(AbstractWindow window) =>
+            WindowCanvas.gameObject.activeInHierarchy && (_battleWindow == null || _battleWindow == window);
 
         internal void EnterBattleWindowMode(AbstractWindow battleWindow)
         {

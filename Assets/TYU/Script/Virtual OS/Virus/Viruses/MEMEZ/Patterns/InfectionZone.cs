@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using Latte_Lover.LHS_PackageImport._03._Scripts;
+using PrimeTween;
 using SUNFISHH.Scripts.Feedback;
 using SUNFISHH.Scripts.Player.Weapon;
 using UnityEngine;
@@ -117,6 +118,11 @@ namespace TYU.Script.Virtual_OS.Virus.Viruses
             if (!_alive) return;
             _alive = false;
             StopAllCoroutines();
+            if (warningRing != null)
+            {
+                Tween.StopAll(warningRing);
+                warningRing.gameObject.SetActive(false);
+            }
             FxTracker.Release(_fx, this);
             _fx = null;
             _despawn?.Invoke(this);

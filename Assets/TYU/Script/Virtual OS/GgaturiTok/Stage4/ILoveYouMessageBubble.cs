@@ -31,11 +31,12 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
         /// <summary>
         /// 실제 까투리톡 말풍선 스프라이트(BubbleNpc / BubblePlayer)와 꼬리 방향에 맞춰 외형과 텍스트 여백을 정렬합니다.
         /// </summary>
-        public void ApplyBubbleVisual(Sprite sprite, bool rightTail)
+        public void ApplyBubbleVisual(Sprite sprite, bool rightTail, float sizeScale = 1f)
         {
             if (sprite == null)
                 return;
 
+            float scale = Mathf.Max(0.5f, sizeScale);
             var img = GetComponent<Image>();
             if (img != null)
             {
@@ -55,11 +56,16 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
             var label = transform.Find("Label")?.GetComponent<TextMeshProUGUI>();
             if (label != null)
             {
+                label.fontSizeMin = Mathf.Round(9f * scale);
+                label.fontSizeMax = Mathf.Round(16f * scale);
                 var rt = label.rectTransform;
                 rt.anchorMin = Vector2.zero;
                 rt.anchorMax = Vector2.one;
-                rt.offsetMin = new Vector2(rightTail ? 12f : 22f, 8f);
-                rt.offsetMax = new Vector2(rightTail ? -22f : -12f, -8f);
+                float sideSmall = 10f * scale;
+                float sideTail = 18f * scale;
+                float padY = 6f * scale;
+                rt.offsetMin = new Vector2(rightTail ? sideSmall : sideTail, padY);
+                rt.offsetMax = new Vector2(rightTail ? -sideTail : -sideSmall, -padY);
             }
         }
 
