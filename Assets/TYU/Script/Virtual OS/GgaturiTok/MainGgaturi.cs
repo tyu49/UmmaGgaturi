@@ -3,15 +3,18 @@ using UnityEngine;
 
 namespace TYU.Script.Virtual_OS.GgaturiTok
 {
+    [DefaultExecutionOrder(-10)]
     public class MainGgaturi : GgaturiTokController
     {
         [SerializeField ]private GameObject chat;
         [SerializeField] private MessageSO data;
         [SerializeField] private CanvasGroup titleBarControls;
+        [SerializeField] private BoxCollider2D battleRange;
 
         private bool _battleWindowLocked;
         private bool _restoreWindowedMode;
         private bool _titleBarWasInteractable;
+        private RectTransform _battleArea;
 
         protected override bool CanDrag => !_battleWindowLocked && base.CanDrag;
 
@@ -21,12 +24,13 @@ namespace TYU.Script.Virtual_OS.GgaturiTok
             EventBus<CombatEndEvent>.Subscribe(MakeSecondStageMessages);
         }
 
-        internal void LockBattleWindow()
+        internal void LockBattleWindow(RectTransform battleArea)
         {
             if (_battleWindowLocked)
                 return;
 
             _battleWindowLocked = true;
+            _battleArea = battleArea;
             _restoreWindowedMode = !IsMax;
             if (titleBarControls != null)
             {
@@ -46,11 +50,34 @@ namespace TYU.Script.Virtual_OS.GgaturiTok
                 return;
 
             _battleWindowLocked = false;
+            _battleArea = null;
+            if (battleRange != null)
+                battleRange.enabled = false;
+
             if (_restoreWindowedMode && IsMax)
                 base.MaxWindow();
 
             if (titleBarControls != null)
                 titleBarControls.interactable = _titleBarWasInteractable;
+        }
+
+        public override void OnWindowUpdate()
+        {
+            if (_battleArea == null || battleRange == null)
+                return;
+
+            var window = (RectTransform)transform;
+            if (window.anchorMin != Vector2.zero || window.anchorMax != Vector2.one || window.sizeDelta != Vector2.zero)
+                return;
+
+            // AbstractWindow expands its Range to the whole window before calling this hook.
+            var boxTransform = battleRange.transform;
+            var rect = _battleArea.rect;
+            Vector2 min = boxTransform.InverseTransformPoint(_battleArea.TransformPoint(rect.min));
+            Vector2 max = boxTransform.InverseTransformPoint(_battleArea.TransformPoint(rect.max));
+            battleRange.size = max - min;
+            battleRange.offset = (min + max) * 0.5f;
+            battleRange.enabled = true;
         }
 
         public override void MinWindow()

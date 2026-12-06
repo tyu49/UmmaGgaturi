@@ -4562,6 +4562,7 @@ MonoBehaviour:
   scroll: {fileID: 3871531517506840280}
   playerMessage: {fileID: 671521477758730686, guid: 13d99988d2c014740b4173ce8589457f, type: 3}
   receivedMessage: {fileID: 5284813488992265252, guid: b81ab3480f32dd34ebeea2dd4e784392, type: 3}
+  girlfriendHeader: {fileID: 6568861567806774257}
   portrait: {fileID: 4657679306982486491}
   portraitNoise: {fileID: 2432967316813672744}
   corruption: {fileID: 1218216685935856417}

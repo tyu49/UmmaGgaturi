@@ -12,6 +12,7 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
         [SerializeField] private ScrollRect scroll;
         [SerializeField] private TokMessage playerMessage;
         [SerializeField] private TokMessage receivedMessage;
+        [SerializeField] private TMP_Text girlfriendHeader;
         [SerializeField] private Graphic portrait;
         [SerializeField] private RectTransform portraitNoise;
         [SerializeField] private GameObject corruption;
@@ -31,8 +32,13 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
         private Color _portraitColor;
         private string _warningText;
 
+        internal RectTransform BattleArea => (RectTransform)scroll.transform.parent;
+
         private void Awake()
         {
+            if (girlfriendHeader != null)
+                ILoveYouChatContacts.AddHeartTo(girlfriendHeader);
+
             _portraitColor = portrait.color;
             _warningText = warning.text;
         }

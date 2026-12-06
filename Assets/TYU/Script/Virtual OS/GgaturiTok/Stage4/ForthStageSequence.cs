@@ -16,6 +16,7 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
         [SerializeField] private MailPage conversationTab;
         [SerializeField] private CanvasGroup conversation;
         [SerializeField] private CanvasGroup history;
+        [SerializeField] private ILoveYouChatContacts contacts;
         [SerializeField] private ScrollRect originalScroll;
         [SerializeField] private ILoveYouChatOverlay overlayPrefab;
         [SerializeField] private MessageSO[] incomingMessages;
@@ -143,6 +144,9 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
             else
                 _previousSelection = null;
 
+            if (contacts != null)
+                contacts.BeginInfection();
+
             yield return new WaitForSecondsRealtime(0.7f);
 
             _overlay = Instantiate(overlayPrefab, conversation.transform.parent, false);
@@ -178,7 +182,7 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
             if (_battleApplications != null)
                 _battleApplications.EnterBattleWindowMode(chat);
 
-            chat.LockBattleWindow();
+            chat.LockBattleWindow(_overlay.BattleArea);
         }
 
         [ContextMenu("Clear ILOVEYOU Chat")]
@@ -289,6 +293,9 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
             if (_conversationState.Restore())
                 originalScroll.content.anchoredPosition = _scrollPosition;
             _historyState.Restore();
+            if (contacts != null)
+                contacts.RestorePrider();
+
             _conversationState = default;
             _historyState = default;
 
