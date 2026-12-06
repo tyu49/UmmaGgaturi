@@ -87,7 +87,29 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
             corruption.SetActive(false);
             RestoreWarningText();
             scroll.gameObject.SetActive(false);
-            portrait.transform.parent.gameObject.SetActive(false);
+
+            // 오른쪽 상단 캐릭터 초상화는 끄지 않고 원형 그대로 전투 오브젝트/탄막/파티클 맨 앞에 보존합니다.
+            if (portrait != null)
+            {
+                portrait.color = _portraitColor;
+                if (portraitNoise != null)
+                    portraitNoise.gameObject.SetActive(false);
+
+                var portraitFrame = portrait.transform.parent;
+                if (portraitFrame != null)
+                {
+                    portraitFrame.gameObject.SetActive(true);
+                    portraitFrame.SetAsLastSibling();
+                    var frameCanvas = portraitFrame.GetComponent<Canvas>();
+                    if (frameCanvas == null)
+                        frameCanvas = portraitFrame.gameObject.AddComponent<Canvas>();
+                    frameCanvas.overrideSorting = true;
+                    frameCanvas.sortingOrder = 25;
+
+                    foreach (var graphic in portraitFrame.GetComponentsInChildren<Graphic>(true))
+                        graphic.raycastTarget = false;
+                }
+            }
         }
 
         private void SetWarningText(string text)

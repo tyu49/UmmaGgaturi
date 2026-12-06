@@ -1198,6 +1198,7 @@ GameObject:
   - component: {fileID: 5538568362039041210}
   - component: {fileID: 3176219941788938770}
   - component: {fileID: 4986721798421027102}
+  - component: {fileID: 8175700346689419629}
   m_Layer: 5
   m_Name: Panel
   m_TagString: Untagged
@@ -1280,246 +1281,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SUNFISHH.Scripts.TestWindow
   dragRange: {fileID: 2216870093662511026}
   duration: 0.05
-  minWin:
-    startFromCurrent: 0
-    startValue: {x: 0, y: 0}
-    endValue: {x: 0, y: 0}
-    settings:
-      duration: 1
-      ease: 0
-      customEase:
-        serializedVersion: 2
-        m_Curve: []
-        m_PreInfinity: 2
-        m_PostInfinity: 2
-        m_RotationOrder: 4
-      cycles: 1
-      cycleMode: 0
-      startDelay: 0
-      endDelay: 0
-      useUnscaledTime: 0
-      _useFixedUpdate: 0
-      _updateType: 0
-  rtnWin:
-    startFromCurrent: 0
-    startValue: {x: 0, y: 0}
-    endValue: {x: 0, y: 0}
-    settings:
-      duration: 1
-      ease: 0
-      customEase:
-        serializedVersion: 2
-        m_Curve: []
-        m_PreInfinity: 2
-        m_PostInfinity: 2
-        m_RotationOrder: 4
-      cycles: 1
-      cycleMode: 0
-      startDelay: 0
-      endDelay: 0
-      useUnscaledTime: 0
-      _useFixedUpdate: 0
-      _updateType: 0
-  openMax:
-    startFromCurrent: 0
-    startValue: {x: 0, y: 0}
-    endValue: {x: 0, y: 0}
-    settings:
-      duration: 1
-      ease: 0
-      customEase:
-        serializedVersion: 2
-        m_Curve: []
-        m_PreInfinity: 2
-        m_PostInfinity: 2
-        m_RotationOrder: 4
-      cycles: 1
-      cycleMode: 0
-      startDelay: 0
-      endDelay: 0
-      useUnscaledTime: 0
-      _useFixedUpdate: 0
-      _updateType: 0
-  openMin:
-    startFromCurrent: 0
-    startValue: {x: 0, y: 0}
-    endValue: {x: 0, y: 0}
-    settings:
-      duration: 0
-      ease: 0
-      customEase:
-        serializedVersion: 2
-        m_Curve: []
-        m_PreInfinity: 2
-        m_PostInfinity: 2
-        m_RotationOrder: 4
-      cycles: 0
-      cycleMode: 0
-      startDelay: 0
-      endDelay: 0
-      useUnscaledTime: 0
-      _useFixedUpdate: 0
-      _updateType: 0
-  openPos:
-    startFromCurrent: 0
-    startValue: {x: 0, y: 0}
-    endValue: {x: 0, y: 0}
-    settings:
-      duration: 1
-      ease: 0
-      customEase:
-        serializedVersion: 2
-        m_Curve: []
-        m_PreInfinity: 2
-        m_PostInfinity: 2
-        m_RotationOrder: 4
-      cycles: 1
-      cycleMode: 0
-      startDelay: 0
-      endDelay: 0
-      useUnscaledTime: 0
-      _useFixedUpdate: 0
-      _updateType: 0
-  openDelta:
-    startFromCurrent: 0
-    startValue: {x: 0, y: 0}
-    endValue: {x: 0, y: 0}
-    settings:
-      duration: 0
-      ease: 0
-      customEase:
-        serializedVersion: 2
-        m_Curve: []
-        m_PreInfinity: 2
-        m_PostInfinity: 2
-        m_RotationOrder: 4
-      cycles: 0
-      cycleMode: 0
-      startDelay: 0
-      endDelay: 0
-      useUnscaledTime: 0
-      _useFixedUpdate: 0
-      _updateType: 0
-  closeMax:
-    startFromCurrent: 0
-    startValue: {x: 0, y: 0}
-    endValue: {x: 0, y: 0}
-    settings:
-      duration: 1
-      ease: 0
-      customEase:
-        serializedVersion: 2
-        m_Curve: []
-        m_PreInfinity: 2
-        m_PostInfinity: 2
-        m_RotationOrder: 4
-      cycles: 1
-      cycleMode: 0
-      startDelay: 0
-      endDelay: 0
-      useUnscaledTime: 0
-      _useFixedUpdate: 0
-      _updateType: 0
-  closeMin:
-    startFromCurrent: 0
-    startValue: {x: 0, y: 0}
-    endValue: {x: 0, y: 0}
-    settings:
-      duration: 0
-      ease: 0
-      customEase:
-        serializedVersion: 2
-        m_Curve: []
-        m_PreInfinity: 2
-        m_PostInfinity: 2
-        m_RotationOrder: 4
-      cycles: 0
-      cycleMode: 0
-      startDelay: 0
-      endDelay: 0
-      useUnscaledTime: 0
-      _useFixedUpdate: 0
-      _updateType: 0
-  closePos:
-    startFromCurrent: 0
-    startValue: {x: 0, y: 0}
-    endValue: {x: 0, y: 0}
-    settings:
-      duration: 0
-      ease: 0
-      customEase:
-        serializedVersion: 2
-        m_Curve: []
-        m_PreInfinity: 2
-        m_PostInfinity: 2
-        m_RotationOrder: 4
-      cycles: 0
-      cycleMode: 0
-      startDelay: 0
-      endDelay: 0
-      useUnscaledTime: 0
-      _useFixedUpdate: 0
-      _updateType: 0
-  closeDelta:
-    startFromCurrent: 0
-    startValue: {x: 0, y: 0}
-    endValue: {x: 0, y: 0}
-    settings:
-      duration: 1
-      ease: 0
-      customEase:
-        serializedVersion: 2
-        m_Curve: []
-        m_PreInfinity: 2
-        m_PostInfinity: 2
-        m_RotationOrder: 4
-      cycles: 1
-      cycleMode: 0
-      startDelay: 0
-      endDelay: 0
-      useUnscaledTime: 0
-      _useFixedUpdate: 0
-      _updateType: 0
-  openWin:
-    startFromCurrent: 0
-    startValue: {x: 0, y: 0}
-    endValue: {x: 0, y: 0}
-    settings:
-      duration: 1
-      ease: 0
-      customEase:
-        serializedVersion: 2
-        m_Curve: []
-        m_PreInfinity: 2
-        m_PostInfinity: 2
-        m_RotationOrder: 4
-      cycles: 1
-      cycleMode: 0
-      startDelay: 0
-      endDelay: 0
-      useUnscaledTime: 0
-      _useFixedUpdate: 0
-      _updateType: 0
-  closeWin:
-    startFromCurrent: 0
-    startValue: {x: 0, y: 0}
-    endValue: {x: 0, y: 0}
-    settings:
-      duration: 1
-      ease: 0
-      customEase:
-        serializedVersion: 2
-        m_Curve: []
-        m_PreInfinity: 2
-        m_PostInfinity: 2
-        m_RotationOrder: 4
-      cycles: 1
-      cycleMode: 0
-      startDelay: 0
-      endDelay: 0
-      useUnscaledTime: 0
-      _useFixedUpdate: 0
-      _updateType: 0
   openWinAlpha:
     startFromCurrent: 0
     startValue: 0
@@ -1560,6 +1321,20 @@ MonoBehaviour:
       useUnscaledTime: 0
       _useFixedUpdate: 0
       _updateType: 0
+--- !u!114 &8175700346689419629
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8535952395565522216}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a9d02b7b272538a49981be3cc789eb8c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TYU.Script.Module.WindowCursorConfinement
+  confinementBounds: {fileID: 0}
+  yieldDuringCombat: 1
 --- !u!1 &9075761184069766884
 GameObject:
   m_ObjectHideFlags: 0

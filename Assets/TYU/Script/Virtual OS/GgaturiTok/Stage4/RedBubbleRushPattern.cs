@@ -46,9 +46,9 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
             Rect arena = effects.Bounds;
             Vector2 player = effects.PlayerPosition;
 
-            // 글씨 비율에 맞춘 컴팩트한 말풍선 크기 (위->아래 돌진은 가로를 넉넉히 늘려 "사랑해!"가 끝까지 표시되도록 함)
-            Vector2 horizontalSize = new(effects.Units(174f), effects.Units(62f));
-            Vector2 verticalSize = new(effects.Units(212f), effects.Units(64f));
+            // 까투리톡 전투 공간 비율(ArenaScale)과 탄막 배율(1.8x)에 맞춘 돌진 말풍선 크기
+            Vector2 horizontalSize = new(effects.ProjectileUnits(174f), effects.ProjectileUnits(62f));
+            Vector2 verticalSize = new(effects.ProjectileUnits(212f), effects.ProjectileUnits(64f));
 
             var units = new List<RushUnit>(RushCount);
             var usedVerticalX = new List<float>();
@@ -119,11 +119,11 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
                 label.color = new Color32(72, 6, 24, 255);
                 label.textWrappingMode = TextWrappingModes.NoWrap;
                 label.fontSizeMin = 16f;
-                label.fontSizeMax = 28f;
-                label.rectTransform.offsetMin = new Vector2(rightTail ? 12f : 24f, 8f);
-                label.rectTransform.offsetMax = new Vector2(rightTail ? -24f : -12f, -8f);
+                label.fontSizeMax = 42f;
+                label.rectTransform.offsetMin = new Vector2(rightTail ? 16f : 30f, 10f);
+                label.rectTransform.offsetMax = new Vector2(rightTail ? -30f : -16f, -10f);
 
-                var warnFx = effects.PlayTracked(warningFx, bubble.transform, 0f, warningFxScale);
+                var warnFx = effects.PlayTracked(warningFx, bubble.transform, 0f, effects.ProjectileFx(warningFxScale));
                 Vector2 rushDir = (end - start).normalized;
                 float rushAngle = Mathf.Atan2(rushDir.y, rushDir.x) * Mathf.Rad2Deg;
 
@@ -164,7 +164,7 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
                 u.Bubble.rectTransform.localScale = Vector3.one;
                 // 트레일이 글씨 중앙을 덮지 않도록 말풍선 뒤쪽(진행 반대 방향)으로 오프셋 배치
                 Vector2 trailOffset = -u.Dir * (Mathf.Abs(u.Dir.x) > 0.5f ? u.Size.x * 0.42f : u.Size.y * 0.42f);
-                effects.PlayTracked(rushTrailFx, u.Bubble.transform, u.Angle, rushTrailScale, trailOffset);
+                effects.PlayTracked(rushTrailFx, u.Bubble.transform, u.Angle, effects.ProjectileFx(rushTrailScale), trailOffset);
             }
 
             float duration = rushTime / boss.PatternStrength;
@@ -185,7 +185,7 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
                     if (!u.Hit && swept.Contains(effects.PlayerPosition))
                     {
                         u.Hit = true;
-                        effects.PlayBurst(hitImpactFx, effects.PlayerPosition, u.Angle, hitFxScale);
+                        effects.PlayBurst(hitImpactFx, effects.PlayerPosition, u.Angle, effects.ProjectileFx(hitFxScale));
                         effects.HitPlayer(position);
                         if (boss.Player == null)
                             yield break;

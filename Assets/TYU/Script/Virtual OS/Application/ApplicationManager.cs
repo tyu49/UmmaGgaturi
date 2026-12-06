@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
-using NUnit.Framework.Internal;
 using SUNFISHH.Scripts;
+using SUNFISHH.Scripts.System;
 using TYU.Script.Virtual_OS.Mail;
 using TYU.Script.Virtual_OS.TaskBar;
 using UnityEngine;
@@ -19,6 +19,9 @@ namespace TYU.Script.Virtual_OS.Application
         [SerializeField]private PointMaker _pointMaker;
         private List<AppPoint> _points;
         private AbstractWindow _battleWindow;
+        private readonly List<Application> _installedApps = new();
+        private readonly Dictionary<int, HashSet<Application>> _stageCheckpoints = new();
+
         private void Awake()
         {
             if (!MakeSingleton()) return;
@@ -27,13 +30,56 @@ namespace TYU.Script.Virtual_OS.Application
             tBManager.Initialize();
             foreach (var app in defaultApps)
                 TryMakeApplication(new MakeNewApp(app));
+            // 체크포인트 0: 게임 시작 직후(기본 앱만 설치된 상태)
+            CaptureCheckpoint(0);
             EventBus<MakeNewApp>.Subscribe(TryMakeApplication);
+            EventBus<CombatEndEvent>.Subscribe(OnCombatEnded);
         }
 
         protected override void OnDestroy()
         {
             base.OnDestroy();
             EventBus<MakeNewApp>.Unsubscribe(TryMakeApplication);
+            EventBus<CombatEndEvent>.Unsubscribe(OnCombatEnded);
+        }
+
+        private void OnCombatEnded(CombatEndEvent result)
+        {
+            // 스테이지 클리어 직후의 설치 앱 목록을 해당 스테이지 체크포인트로 자동 저장합니다.
+            if (result.IsClear)
+                CaptureCheckpoint(result.Stage);
+        }
+
+        public void CaptureCheckpoint(int checkpointStage)
+        {
+            _installedApps.RemoveAll(app => app == null);
+            _stageCheckpoints[checkpointStage] = new HashSet<Application>(_installedApps);
+        }
+
+        /// <summary>
+        /// 지정 체크포인트(0=게임 시작, 1=1스테이지 클리어 직후 등) 이후에 설치된 앱들을 모두 제거합니다.
+        /// </summary>
+        public void RestoreAppsToCheckpoint(int checkpointStage)
+        {
+            if (!_stageCheckpoints.TryGetValue(checkpointStage, out var keepSet)
+                && !_stageCheckpoints.TryGetValue(0, out keepSet))
+                return;
+
+            for (int i = _installedApps.Count - 1; i >= 0; i--)
+            {
+                var app = _installedApps[i];
+                if (app == null)
+                {
+                    _installedApps.RemoveAt(i);
+                    continue;
+                }
+
+                if (keepSet.Contains(app))
+                    continue;
+
+                _installedApps.RemoveAt(i);
+                app.Uninstall();
+            }
         }
 
         public void TryMakeApplication(MakeNewApp data)
@@ -48,6 +94,7 @@ namespace TYU.Script.Virtual_OS.Application
                     {
                         var newApp = Instantiate(data.Data.BaseApp, applicationCanvas.transform);
                         newApp.Initialize(data.Data, point, this);
+                        _installedApps.Add(newApp);
                         if (data.OpenAfterInstall)
                             newApp.Open();
                         isEnd = true;
@@ -61,8 +108,10 @@ namespace TYU.Script.Virtual_OS.Application
 
         public bool CheckTbApp(ApplicationSO data) => tBManager.CheckApp(data);
         public TaskBarApplication MakeTbApp(ApplicationSO data, AbstractWindow window) => tBManager.MakeNewApp(data, window);
+        public void RemoveTbApp(ApplicationSO data) => tBManager.RemoveApp(data);
 
-        internal bool CanOpenWindow(AbstractWindow window) => _battleWindow == null || _battleWindow == window;
+        internal bool CanOpenWindow(AbstractWindow window) =>
+            WindowCanvas.gameObject.activeInHierarchy && (_battleWindow == null || _battleWindow == window);
 
         internal void EnterBattleWindowMode(AbstractWindow battleWindow)
         {

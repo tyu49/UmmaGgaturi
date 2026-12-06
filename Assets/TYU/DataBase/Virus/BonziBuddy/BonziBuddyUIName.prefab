@@ -160,6 +160,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6682187084141144645}
   - component: {fileID: 1961277860443507330}
+  - component: {fileID: 3877616199355576568}
   m_Layer: 5
   m_Name: BonziBuddyUIName
   m_TagString: Untagged
@@ -246,6 +247,20 @@ MonoBehaviour:
       _updateType: 0
   inputField: {fileID: 3692346978757569497}
   submitButton: {fileID: 4860984497329677790}
+--- !u!114 &3877616199355576568
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 953419815810841947}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a9d02b7b272538a49981be3cc789eb8c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TYU.Script.Module.WindowCursorConfinement
+  confinementBounds: {fileID: 0}
+  yieldDuringCombat: 1
 --- !u!1 &1379904097739915008
 GameObject:
   m_ObjectHideFlags: 0

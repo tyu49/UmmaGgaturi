@@ -44,6 +44,19 @@ namespace TYU.Script.Virtual_OS.Virus
         {
             return _virusDangerCount.GetValueOrDefault(type, 0f);
         }
+
+        public void ResetVirusDanger(VirusEnum type)
+        {
+            if (_virusDangerCount.ContainsKey(type))
+                _virusDangerCount[type] = 0f;
+        }
+
+        public void ResetAllVirusDanger()
+        {
+            var keys = new List<VirusEnum>(_virusDangerCount.Keys);
+            for (int i = 0; i < keys.Count; i++)
+                _virusDangerCount[keys[i]] = 0f;
+        }
         
         
     }

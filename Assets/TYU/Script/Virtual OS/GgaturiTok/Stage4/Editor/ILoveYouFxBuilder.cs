@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.IO;
 using Latte_Lover.LHS_PackageImport._03._Scripts;
 using SUNFISHH.Scripts.Feedback;
+using SUNFISHH.Scripts.Player;
 using TMPro;
 using UnityEditor;
 using UnityEditor.SceneManagement;
@@ -22,6 +23,8 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4.Editor
         private const string MAT_DIR = FX_DIR + "/Materials";
         private const string BOSS_PREFAB = LAST_DIR + "/Boss_ILOVEYOU.prefab";
         private const string BUBBLE_PREFAB = LAST_DIR + "/Infected Message Bubble.prefab";
+        private const string KKATURITALK_PREFAB = LAST_DIR + "/KKaturiTalk_Layout Edited - ILOVEYOU.prefab";
+        private const string OVERLAY_PREFAB = LAST_DIR + "/ILoveYouChatOverlay.prefab";
         private const string NOISE_MAT_PATH = LAST_DIR + "/ILoveYouWarningNoise.mat";
         private const string BOSS_TEST_SCENE = "Assets/TYU/Scene/ILOVEYOU_BossTest.unity";
 
@@ -453,12 +456,15 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4.Editor
                     existingLabel.rectTransform.anchoredPosition = new Vector2(0f, -66f);
                 }
 
-                // Boss_ILOVEYOU.moodGraphic 연결
+                // Boss_ILOVEYOU.moodGraphic 및 독립 오염 쿨타임 연결
                 var bossComp = root.GetComponent<Boss_ILOVEYOU>();
                 if (bossComp != null)
                 {
                     var soBoss = new SerializedObject(bossComp);
                     SetProp(soBoss, "moodGraphic", bodyImg);
+                    SetProp(soBoss, "corruptionInitialDelay", 4.0f);
+                    SetProp(soBoss, "corruptionMinCooldown", 5.5f);
+                    SetProp(soBoss, "corruptionMaxCooldown", 8.5f);
                     soBoss.ApplyModifiedPropertiesWithoutUndo();
                 }
 
@@ -512,6 +518,10 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4.Editor
                     var so = new SerializedObject(dup);
                     if (bubbleNpcSprite != null) SetProp(so, "bubbleNpcSprite", bubbleNpcSprite);
                     if (bubblePlayerSprite != null) SetProp(so, "bubblePlayerSprite", bubblePlayerSprite);
+                    SetProp(so, "minBubbleCount", 11);
+                    SetProp(so, "maxBubbleCount", 14);
+                    SetProp(so, "heartSpeed", 500f);
+                    SetProp(so, "warningTime", 3.15f);
                     SetProp(so, "warningFx", fx.BubbleWarning);
                     SetProp(so, "explodeFx", fx.BubbleExplosion);
                     SetProp(so, "heartTrailFx", fx.HeartBullet);
@@ -558,7 +568,8 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4.Editor
                     if (noiseMat != null) SetProp(so, "previewNoiseMaterial", noiseMat);
                     SetProp(so, "minWaveCount", 2);
                     SetProp(so, "maxWaveCount", 7);
-                    SetProp(so, "waveInterval", 0.68f);
+                    SetProp(so, "initialCharInterval", 0.075f);
+                    SetProp(so, "waveInterval", 0.46f);
                     SetProp(so, "bubbleSpeed", 525f);
                     SetProp(so, "sendBurstFx", fx.HitBurst);
                     SetProp(so, "spawnBurstFx", fx.HitBurst);
@@ -576,58 +587,327 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4.Editor
 
         private static void EnsureTestSceneFxRig(FxSet fx)
         {
-            Scene active = SceneManager.GetActiveScene();
-            if (active.path != BOSS_TEST_SCENE)
+            if (AssetDatabase.LoadAssetAtPath<SceneAsset>(BOSS_TEST_SCENE) == null)
                 return;
 
-            // UIEffectCamera 배치
-            UIEffectCamera fxCam = Object.FindAnyObjectByType<UIEffectCamera>(FindObjectsInactive.Include);
-            if (fxCam == null)
+            Scene active = SceneManager.GetActiveScene();
+            bool openedAdditively = false;
+            Scene targetScene = active;
+
+            if (active.path != BOSS_TEST_SCENE)
             {
-                var go = new GameObject("UIEffectCamera");
-                fxCam = go.AddComponent<UIEffectCamera>();
-                var soCam = new SerializedObject(fxCam);
-                SetProp(soCam, "pixelsPerUnit", 100f);
-                SetProp(soCam, "sortingOrder", 20);
-                Shader overlay = Shader.Find(SHADER_EFFECT_OVERLAY);
-                if (overlay != null) SetProp(soCam, "overlayShader", overlay);
-                soCam.ApplyModifiedPropertiesWithoutUndo();
+                targetScene = EditorSceneManager.OpenScene(BOSS_TEST_SCENE, OpenSceneMode.Additive);
+                openedAdditively = true;
             }
 
-            // EffectPoolManager 배치 + 12종 프리팹 프리워밍 등록
-            EffectPoolManager pool = Object.FindAnyObjectByType<EffectPoolManager>(FindObjectsInactive.Include);
-            if (pool == null)
+            try
             {
-                var go = new GameObject("EffectPoolManager");
-                pool = go.AddComponent<EffectPoolManager>();
-            }
-
-            var soPool = new SerializedObject(pool);
-            var propArr = soPool.FindProperty("prewarmEffects");
-            if (propArr != null && propArr.isArray)
-            {
-                var list = new List<EffectPlayer>();
-                for (int i = 0; i < propArr.arraySize; i++)
+                // 1) UIEffectCamera 배치
+                UIEffectCamera fxCam = FindInScene<UIEffectCamera>(targetScene);
+                if (fxCam == null)
                 {
-                    var existing = propArr.GetArrayElementAtIndex(i).objectReferenceValue as EffectPlayer;
-                    if (existing != null && !list.Contains(existing))
-                        list.Add(existing);
+                    var go = new GameObject("UIEffectCamera");
+                    SceneManager.MoveGameObjectToScene(go, targetScene);
+                    fxCam = go.AddComponent<UIEffectCamera>();
+                    var soCam = new SerializedObject(fxCam);
+                    SetProp(soCam, "pixelsPerUnit", 100f);
+                    SetProp(soCam, "sortingOrder", 20);
+                    Shader overlay = Shader.Find(SHADER_EFFECT_OVERLAY);
+                    if (overlay != null) SetProp(soCam, "overlayShader", overlay);
+                    soCam.ApplyModifiedPropertiesWithoutUndo();
                 }
 
-                foreach (var item in fx.All())
+                // 2) EffectPoolManager 배치 + 12종 프리워밍 등록
+                EffectPoolManager pool = FindInScene<EffectPoolManager>(targetScene);
+                if (pool == null)
                 {
-                    if (item != null && !list.Contains(item))
-                        list.Add(item);
+                    var go = new GameObject("EffectPoolManager");
+                    SceneManager.MoveGameObjectToScene(go, targetScene);
+                    pool = go.AddComponent<EffectPoolManager>();
                 }
 
-                propArr.arraySize = list.Count;
-                for (int i = 0; i < list.Count; i++)
-                    propArr.GetArrayElementAtIndex(i).objectReferenceValue = list[i];
-                soPool.ApplyModifiedPropertiesWithoutUndo();
+                var soPool = new SerializedObject(pool);
+                var propArr = soPool.FindProperty("prewarmEffects");
+                if (propArr != null && propArr.isArray)
+                {
+                    var list = new List<EffectPlayer>();
+                    for (int i = 0; i < propArr.arraySize; i++)
+                    {
+                        var existing = propArr.GetArrayElementAtIndex(i).objectReferenceValue as EffectPlayer;
+                        if (existing != null && !list.Contains(existing))
+                            list.Add(existing);
+                    }
+
+                    foreach (var item in fx.All())
+                    {
+                        if (item != null && !list.Contains(item))
+                            list.Add(item);
+                    }
+
+                    propArr.arraySize = list.Count;
+                    for (int i = 0; i < list.Count; i++)
+                        propArr.GetArrayElementAtIndex(i).objectReferenceValue = list[i];
+                    soPool.ApplyModifiedPropertiesWithoutUndo();
+                }
+
+                // 3) 까투리톡 실제 전투 공간 배치 및 ILoveYouBattleTest 연동
+                SetupKkaturiTalkBattleTest(targetScene);
+
+                EditorSceneManager.MarkSceneDirty(targetScene);
+                EditorSceneManager.SaveScene(targetScene);
+            }
+            finally
+            {
+                if (openedAdditively)
+                    EditorSceneManager.CloseScene(targetScene, true);
+            }
+        }
+
+        private static void SetupKkaturiTalkBattleTest(Scene scene)
+        {
+            var battleTest = FindInScene<ILoveYouBattleTest>(scene);
+            if (battleTest == null)
+                return;
+
+            var kkaturiPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(KKATURITALK_PREFAB);
+            var overlayPrefab = AssetDatabase.LoadAssetAtPath<ILoveYouChatOverlay>(OVERLAY_PREFAB);
+            if (kkaturiPrefab == null)
+                return;
+
+            var soTest = new SerializedObject(battleTest);
+            var roundTemplateRt = soTest.FindProperty("roundTemplate")?.objectReferenceValue as RectTransform;
+            Transform canvasTransform = battleTest.transform;
+
+            // 전투와 까투리톡 창이 동일한 캔버스 좌표계(Screen Space - Overlay)에서 동작하도록 통일합니다.
+            if (canvasTransform.TryGetComponent<Canvas>(out var rootCanvas))
+            {
+                rootCanvas.renderMode = RenderMode.ScreenSpaceOverlay;
+                rootCanvas.worldCamera = null;
+                rootCanvas.sortingOrder = 0;
             }
 
-            EditorSceneManager.MarkSceneDirty(active);
-            EditorSceneManager.SaveScene(active);
+            // TestScene.unity의 CanvasScaler(1920x1080, ScaleWithScreenSize, MatchWidth)와 동일하게 맞춤
+            if (canvasTransform.TryGetComponent<CanvasScaler>(out var scaler))
+            {
+                scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+                scaler.referenceResolution = new Vector2(1920f, 1080f);
+                scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
+                scaler.matchWidthOrHeight = 0f;
+            }
+
+            // TestScene의 Virtaul OS / Windows(1440 x 1030, 하단 50px TaskBar 여백)와 동일한 크기·비율의 호스트 생성
+            var hostTr = canvasTransform.Find("KKaturiTalk VirtualOS Host");
+            RectTransform hostRt;
+            if (hostTr == null)
+            {
+                var hostGo = new GameObject("KKaturiTalk VirtualOS Host", typeof(RectTransform));
+                hostGo.layer = canvasTransform.gameObject.layer;
+                hostGo.transform.SetParent(canvasTransform, false);
+                hostRt = (RectTransform)hostGo.transform;
+            }
+            else
+            {
+                hostRt = (RectTransform)hostTr;
+            }
+
+            // 1920x1080 기준 4:3 Virtaul OS(1440x1080)에서 하단 TaskBar 50px를 제외한 1440x1030 영역
+            hostRt.anchorMin = new Vector2(0.5f, 0.5f);
+            hostRt.anchorMax = new Vector2(0.5f, 0.5f);
+            hostRt.pivot = new Vector2(0.5f, 0.5f);
+            hostRt.sizeDelta = new Vector2(1440f, 1030f);
+            hostRt.anchoredPosition = new Vector2(0f, 25f);
+            hostRt.localScale = Vector3.one;
+
+            // 창 레이어(WindowLayer)와 전투 레이어(BattleLayer)를 완전히 분리해
+            // 창 클릭/BringToFront 시에도 전투 오브젝트가 창 뒤로 가려지지 않도록 합니다.
+            RectTransform windowLayerRt = EnsureStretchLayer(hostRt, "WindowLayer", canvasTransform.gameObject.layer);
+            RectTransform battleLayerRt = EnsureStretchLayer(hostRt, "BattleLayer", canvasTransform.gameObject.layer);
+            windowLayerRt.SetSiblingIndex(0);
+            battleLayerRt.SetSiblingIndex(1);
+
+            MainGgaturi chatWin = FindInScene<MainGgaturi>(scene);
+            if (chatWin == null)
+            {
+                var inst = (GameObject)PrefabUtility.InstantiatePrefab(kkaturiPrefab, windowLayerRt);
+                inst.name = "KKaturiTalk_Layout Edited - ILOVEYOU";
+                chatWin = inst.GetComponent<MainGgaturi>();
+            }
+            else if (chatWin.transform.parent != windowLayerRt)
+            {
+                chatWin.transform.SetParent(windowLayerRt, false);
+            }
+
+            if (chatWin == null)
+                return;
+
+            // ForthStageSequence 종료 후 LockBattleWindow -> MaxWindow()와 동일한 1440x1030 최대화 상태
+            var chatRt = (RectTransform)chatWin.transform;
+            chatRt.anchorMin = Vector2.zero;
+            chatRt.anchorMax = Vector2.one;
+            chatRt.offsetMin = Vector2.zero;
+            chatRt.offsetMax = Vector2.zero;
+            chatRt.localScale = Vector3.one;
+
+            // Round Template을 전투 전용 레이어(BattleLayer)에 배치해 항상 까투리톡 창 위에서 렌더링합니다.
+            if (roundTemplateRt != null)
+            {
+                if (roundTemplateRt.parent != battleLayerRt)
+                    roundTemplateRt.SetParent(battleLayerRt, false);
+                roundTemplateRt.anchorMin = Vector2.zero;
+                roundTemplateRt.anchorMax = Vector2.one;
+                roundTemplateRt.offsetMin = Vector2.zero;
+                roundTemplateRt.offsetMax = Vector2.zero;
+                roundTemplateRt.localPosition = Vector3.zero;
+                roundTemplateRt.localScale = Vector3.one;
+                roundTemplateRt.SetAsLastSibling();
+
+                // Player Stability / Boss Health HUD가 우측 상단 캐릭터 초상화(PortraitFrame)와 겹치지 않도록 좌·중앙 상단에 배치합니다.
+                var stabilityRt = roundTemplateRt.Find("Player Stability") as RectTransform;
+                if (stabilityRt != null)
+                {
+                    stabilityRt.anchorMin = new Vector2(0.22f, 1f);
+                    stabilityRt.anchorMax = new Vector2(0.51f, 1f);
+                    stabilityRt.pivot = new Vector2(0.5f, 1f);
+                    stabilityRt.anchoredPosition = new Vector2(0f, -130f);
+                    stabilityRt.sizeDelta = new Vector2(-12f, 56f);
+                    stabilityRt.SetAsLastSibling();
+                }
+
+                var bossHpRt = roundTemplateRt.Find("Boss Health") as RectTransform;
+                if (bossHpRt != null)
+                {
+                    bossHpRt.anchorMin = new Vector2(0.54f, 1f);
+                    bossHpRt.anchorMax = new Vector2(0.84f, 1f);
+                    bossHpRt.pivot = new Vector2(0.5f, 1f);
+                    bossHpRt.anchoredPosition = new Vector2(0f, -130f);
+                    bossHpRt.sizeDelta = new Vector2(-12f, 56f);
+                    bossHpRt.SetAsLastSibling();
+                }
+            }
+
+            // 기존 흰 배경 Chat Window의 배경만 어둡게 정리하고, 좌우로 삐져나오던 구 Chat Arena를 비활성화합니다.
+            var legacyChatWin = canvasTransform.Find("Chat Window");
+            if (legacyChatWin != null)
+            {
+                if (legacyChatWin.TryGetComponent<Image>(out var legacyBg))
+                    legacyBg.color = new Color(0.06f, 0.05f, 0.09f, 1f);
+
+                var legacyArena = legacyChatWin.Find("Chat Arena");
+                if (legacyArena != null)
+                    legacyArena.gameObject.SetActive(false);
+
+                // 호스트를 Chat Window 바로 위로 배치하되, Result Panel과 Controls/HUD는 최상단에 유지
+                hostRt.SetSiblingIndex(legacyChatWin.GetSiblingIndex() + 1);
+
+                var controls = (legacyChatWin.Find("Controls") ?? canvasTransform.Find("Controls")) as RectTransform;
+                if (controls != null)
+                {
+                    controls.SetParent(canvasTransform, false);
+                    controls.anchorMin = new Vector2(0f, 0f);
+                    controls.anchorMax = new Vector2(1f, 0f);
+                    controls.pivot = new Vector2(0.5f, 0f);
+                    controls.anchoredPosition = Vector2.zero;
+                    controls.sizeDelta = new Vector2(0f, 50f);
+                }
+
+                var titleBar = legacyChatWin.Find("Title Bar") as RectTransform;
+                if (titleBar != null)
+                    titleBar.gameObject.SetActive(false);
+            }
+
+            var resultPanel = soTest.FindProperty("resultPanel")?.objectReferenceValue as GameObject;
+            if (resultPanel != null)
+            {
+                resultPanel.transform.SetParent(canvasTransform, false);
+                resultPanel.transform.SetAsLastSibling();
+                // Result Panel이 UIEffectCamera(sortingOrder=20) 및 Player(sortingOrder=1) 위에서 가려지지 않도록 오버라이드 정렬합니다.
+                var resultCanvas = resultPanel.GetComponent<Canvas>();
+                if (resultCanvas == null)
+                    resultCanvas = resultPanel.AddComponent<Canvas>();
+                resultCanvas.overrideSorting = true;
+                resultCanvas.sortingOrder = 30;
+                if (resultPanel.GetComponent<GraphicRaycaster>() == null)
+                    resultPanel.AddComponent<GraphicRaycaster>();
+            }
+
+            var patternText = soTest.FindProperty("patternLabel")?.objectReferenceValue as TMP_Text;
+            if (patternText != null)
+            {
+                var pRt = patternText.rectTransform;
+                pRt.SetParent(canvasTransform, false);
+                pRt.anchorMin = new Vector2(0f, 1f);
+                pRt.anchorMax = new Vector2(0f, 1f);
+                pRt.pivot = new Vector2(0f, 1f);
+                pRt.anchoredPosition = new Vector2(14f, -14f);
+                pRt.sizeDelta = new Vector2(216f, 64f);
+                patternText.alignment = TextAlignmentOptions.TopLeft;
+                patternText.color = new Color32(255, 220, 236, 255);
+            }
+
+            // 테스트 씬에서는 ForthStageSequence가 자동 시퀀스로 충돌하지 않도록 비활성화
+            if (chatWin.TryGetComponent<ForthStageSequence>(out var seq))
+                seq.enabled = false;
+
+            var conversationCg = chatWin.transform.Find("ChatPanel")?.GetComponent<CanvasGroup>();
+            var historyCg = chatWin.transform.Find("HistoryPanel")?.GetComponent<CanvasGroup>();
+            var battleRangeBox = chatWin.transform.Find("ChatPanel/ChatSurface/Battle Range")?.GetComponent<BoxCollider2D>();
+
+            SetProp(soTest, "chatWindow", chatWin);
+            if (conversationCg != null) SetProp(soTest, "conversation", conversationCg);
+            if (historyCg != null) SetProp(soTest, "history", historyCg);
+            if (overlayPrefab != null) SetProp(soTest, "chatOverlayPrefab", overlayPrefab);
+            if (battleRangeBox != null) SetProp(soTest, "battleRange", battleRangeBox);
+            soTest.ApplyModifiedPropertiesWithoutUndo();
+
+            // Round Template 내부 Player의 _moveRange를 까투리톡 Battle Range로 연결
+            if (roundTemplateRt != null && battleRangeBox != null)
+            {
+                var player = roundTemplateRt.GetComponentInChildren<PlayerAgent>(true);
+                if (player != null)
+                {
+                    var soPlayer = new SerializedObject(player);
+                    var moveRangeProp = soPlayer.FindProperty("_moveRange");
+                    if (moveRangeProp != null && moveRangeProp.isArray)
+                    {
+                        moveRangeProp.arraySize = 1;
+                        moveRangeProp.GetArrayElementAtIndex(0).objectReferenceValue = battleRangeBox;
+                        soPlayer.ApplyModifiedPropertiesWithoutUndo();
+                    }
+                }
+            }
+        }
+
+        private static RectTransform EnsureStretchLayer(Transform parent, string name, int layer)
+        {
+            var found = parent.Find(name) as RectTransform;
+            if (found == null)
+            {
+                var go = new GameObject(name, typeof(RectTransform));
+                go.layer = layer;
+                go.transform.SetParent(parent, false);
+                found = (RectTransform)go.transform;
+            }
+
+            found.anchorMin = Vector2.zero;
+            found.anchorMax = Vector2.one;
+            found.offsetMin = Vector2.zero;
+            found.offsetMax = Vector2.zero;
+            found.localPosition = Vector3.zero;
+            found.localRotation = Quaternion.identity;
+            found.localScale = Vector3.one;
+            return found;
+        }
+
+        private static T FindInScene<T>(Scene scene) where T : Component
+        {
+            foreach (var root in scene.GetRootGameObjects())
+            {
+                var found = root.GetComponentInChildren<T>(true);
+                if (found != null)
+                    return found;
+            }
+
+            return null;
         }
 
         // ----------------- 파티클 프리팹/머티리얼 생성 유틸 -----------------

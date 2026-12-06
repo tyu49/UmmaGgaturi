@@ -1,6 +1,8 @@
 using System.Collections;
+using SUNFISHH.Scripts.Player;
 using SUNFISHH.Scripts.System;
 using TYU.Script.Virtual_OS.Application;
+using TYU.Script.Virtual_OS.Combat;
 using TYU.Script.Virtual_OS.Mail;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -8,9 +10,12 @@ using UnityEngine.UI;
 
 namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
 {
-    public sealed class ForthStageSequence : MonoBehaviour
+    public sealed class ForthStageSequence : MonoBehaviour, IStageDefeatHandler
     {
-        private const int StageNumber = 4;
+        private const int StageNumberConst = 4;
+
+        int IStageDefeatHandler.StageNumber => StageNumberConst;
+        bool IStageDefeatHandler.CanHandleDefeat => _chatCleared && !_recovered;
 
         [SerializeField] private MainGgaturi chat;
         [SerializeField] private MailPage conversationTab;
@@ -48,6 +53,7 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
 
         private void OnEnable()
         {
+            CombatDefeatCoordinator.Register(this);
             TryDeliverMessages();
             if (_nextRecoveryMessage != null)
                 StartCoroutine(DeliverRecoveryMessages(waitBeforeNext: true));
@@ -55,6 +61,7 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
 
         private void OnDisable()
         {
+            CombatDefeatCoordinator.Unregister(this);
             StopAllCoroutines();
             _intro = null;
             _infection = null;
@@ -72,13 +79,29 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
 
         private void OnCombatEnded(CombatEndEvent combat)
         {
-            if (combat.Stage != StageNumber || !_chatCleared || _recovered)
+            if (combat.Stage != StageNumberConst || !_chatCleared || _recovered)
                 return;
 
+            // 패배(IsClear == false)는 CombatDefeatCoordinator가 3초 즉시 암전 후 RestorePreBattleState()로 복원합니다.
             if (combat.IsClear)
                 RestoreChat();
-            else
-                RestoreConversation();
+        }
+
+        void IStageDefeatHandler.OnDefeatStarted()
+        {
+            var player = FindAnyObjectByType<PlayerAgent>();
+            if (player != null)
+                player.InputLocked = true;
+
+            var boss = FindAnyObjectByType<Boss_ILOVEYOU>();
+            if (boss != null)
+                boss.StopPatterns();
+        }
+
+        void IStageDefeatHandler.RestorePreBattleState()
+        {
+            RestoreConversation();
+            Cursor.visible = true;
         }
 
         public void ShowIncomingMessages()

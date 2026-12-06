@@ -1568,6 +1568,7 @@ GameObject:
   - component: {fileID: 8612179423085307947}
   - component: {fileID: 1522284421501645794}
   - component: {fileID: 3589684182003941577}
+  - component: {fileID: 1251653379612596053}
   m_Layer: 5
   m_Name: RobIoxInstaller
   m_TagString: Untagged
@@ -1706,6 +1707,7 @@ MonoBehaviour:
   downloadApp: {fileID: 11400000, guid: c3f265d1cd780fc4fbe57891c439f8b6, type: 2}
   VirusType: 0
   loader: {fileID: 7227456161975391709}
+  openOnSceneLoad: 0
 --- !u!114 &3589684182003941577
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1718,6 +1720,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8cdc649cf403eeb419b72a1b56a5f803, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WindowLayerReplace
+--- !u!114 &1251653379612596053
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6744059895060045099}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a9d02b7b272538a49981be3cc789eb8c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TYU.Script.Module.WindowCursorConfinement
+  confinementBounds: {fileID: 0}
+  yieldDuringCombat: 1
 --- !u!1 &7052759009779328916
 GameObject:
   m_ObjectHideFlags: 0
@@ -3129,6 +3145,9 @@ MonoBehaviour:
   fileNameText: {fileID: 7089561006087177774}
   downloadNameText: {fileID: 4429783394154379608}
   group: {fileID: 401092187891926858}
+  progressFill: {fileID: 0}
+  progressPercent: {fileID: 0}
+  blockedOptions: {fileID: 0}
 --- !u!222 &4898664451183344191
 CanvasRenderer:
   m_ObjectHideFlags: 0

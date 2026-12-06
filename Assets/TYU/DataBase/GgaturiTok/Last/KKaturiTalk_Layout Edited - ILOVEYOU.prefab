@@ -286,6 +286,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6676204617382257821, guid: 2bf4527c55c63fe4b81c70e6e1d5fd00, type: 3}
       insertIndex: -1
       addedObject: {fileID: 5470901334986642086}
+    - targetCorrespondingSourceObject: {fileID: 6676204617382257821, guid: 2bf4527c55c63fe4b81c70e6e1d5fd00, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7426710889586838145}
     - targetCorrespondingSourceObject: {fileID: 6676204617382257819, guid: 2bf4527c55c63fe4b81c70e6e1d5fd00, type: 3}
       insertIndex: -1
       addedObject: {fileID: 4732697506521651510}
@@ -295,6 +298,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6676204617382257521, guid: 2bf4527c55c63fe4b81c70e6e1d5fd00, type: 3}
       insertIndex: -1
       addedObject: {fileID: 4372954711265286315}
+    - targetCorrespondingSourceObject: {fileID: 5418111233390007799, guid: 2bf4527c55c63fe4b81c70e6e1d5fd00, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 153139995927882298}
   m_SourcePrefab: {fileID: 100100000, guid: 2bf4527c55c63fe4b81c70e6e1d5fd00, type: 3}
 --- !u!114 &558622871085559826 stripped
 MonoBehaviour:
@@ -422,11 +428,44 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 5128150e1e07cb7489e1530f4ba1e433, type: 2}
   attachment: {fileID: 11400000, guid: c590e2829aa897b409fc4936402207fa, type: 2}
   recoveryMessage: {fileID: 11400000, guid: e55993448830dfc4e966887f782c88ed, type: 2}
+--- !u!114 &7426710889586838145
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 706420020793790255}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a9d02b7b272538a49981be3cc789eb8c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TYU.Script.Module.WindowCursorConfinement
+  confinementBounds: {fileID: 0}
+  yieldDuringCombat: 1
 --- !u!225 &783078681325077892 stripped
 CanvasGroup:
   m_CorrespondingSourceObject: {fileID: 6896449291592085046, guid: 2bf4527c55c63fe4b81c70e6e1d5fd00, type: 3}
   m_PrefabInstance: {fileID: 6155033098808929202}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &2187604328016313925 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5418111233390007799, guid: 2bf4527c55c63fe4b81c70e6e1d5fd00, type: 3}
+  m_PrefabInstance: {fileID: 6155033098808929202}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &153139995927882298
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2187604328016313925}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a9d02b7b272538a49981be3cc789eb8c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TYU.Script.Module.WindowCursorConfinement
+  confinementBounds: {fileID: 0}
+  yieldDuringCombat: 1
 --- !u!224 &2263141133932371689 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 5333206581026370907, guid: 2bf4527c55c63fe4b81c70e6e1d5fd00, type: 3}

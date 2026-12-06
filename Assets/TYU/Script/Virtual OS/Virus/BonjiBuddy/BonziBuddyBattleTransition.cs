@@ -46,5 +46,12 @@ namespace TYU.Script.Virtual_OS.Virus.BonjiBuddy
 
             _previousWeight = null;
         }
+
+        public void ResetTransition()
+        {
+            StopAllCoroutines();
+            _played = false;
+            RestoreTint();
+        }
     }
 }

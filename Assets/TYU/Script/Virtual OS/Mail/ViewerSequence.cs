@@ -94,6 +94,12 @@ namespace TYU.Script.Virtual_OS.Mail
                 closing.CloseWindow();
         }
 
+        public void ResetSequence()
+        {
+            IsInstalled = false;
+            StopSequence();
+        }
+
         private bool ShowWindow(ViewerSequenceWindow window)
         {
             if (AbstractWindow.IsBlockedBy(window))

@@ -97,13 +97,15 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
         {
             _hitFlashTimer = 0.11f;
             _punchTimer = 0.16f;
-            ILoveYouFxPlayer.Play(hitBurstFx, transform.position, Random.Range(0f, 360f), hitScale);
+            float s = boss != null ? boss.ArenaScale : 1f;
+            ILoveYouFxPlayer.Play(hitBurstFx, transform.position, Random.Range(0f, 360f), hitScale * s);
         }
 
         private void HandleDied(AbstractEnemy _)
         {
             ReleaseAura();
-            ILoveYouFxPlayer.Play(deathBurstFx, transform.position, 0f, deathScale);
+            float s = boss != null ? boss.ArenaScale : 1f;
+            ILoveYouFxPlayer.Play(deathBurstFx, transform.position, 0f, deathScale * s);
         }
 
         private void ApplyMood(Boss_ILOVEYOU.BossMood mood, bool forceAuraRefresh)
@@ -186,7 +188,8 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
             if (target == null)
                 return;
 
-            _activeAura = ILoveYouFxPlayer.Play(target, transform.position, 0f, auraScale, transform, Vector2.zero, 0f, this);
+            float s = boss != null ? boss.ArenaScale : 1f;
+            _activeAura = ILoveYouFxPlayer.Play(target, transform.position, 0f, auraScale * s, transform, Vector2.zero, 0f, this);
         }
 
         private void ReleaseAura()

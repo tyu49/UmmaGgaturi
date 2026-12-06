@@ -14,6 +14,7 @@ namespace TYU.Script.Virtual_OS.GgaturiTok
         private bool _battleWindowLocked;
         private bool _restoreWindowedMode;
         private bool _titleBarWasInteractable;
+        private bool _layerReplaceWasEnabled;
         private RectTransform _battleArea;
 
         protected override bool CanDrag => !_battleWindowLocked && base.CanDrag;
@@ -48,6 +49,12 @@ namespace TYU.Script.Virtual_OS.GgaturiTok
                 base.MaxWindow();
 
             BringToFront();
+
+            if (TryGetComponent<WindowLayerReplace>(out var layerReplace))
+            {
+                _layerReplaceWasEnabled = layerReplace.enabled;
+                layerReplace.enabled = false;
+            }
         }
 
         internal void UnlockBattleWindow()
@@ -60,7 +67,10 @@ namespace TYU.Script.Virtual_OS.GgaturiTok
             if (battleRange != null)
                 battleRange.enabled = false;
 
-            if (_restoreWindowedMode && IsMax)
+            if (TryGetComponent<WindowLayerReplace>(out var layerReplace))
+                layerReplace.enabled = _layerReplaceWasEnabled;
+
+            if (_restoreWindowedMode && IsMax && isActiveAndEnabled)
                 base.MaxWindow();
 
             if (titleBarControls != null)

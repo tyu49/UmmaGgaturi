@@ -38,6 +38,16 @@ namespace TYU.Script.Virtual_OS.GgaturiTok
         {
             _currentData = null;
         }
+
+        public void ClearOptions()
+        {
+            _currentData = null;
+            foreach (var item in options)
+            {
+                if (item != null)
+                    item.gameObject.SetActive(false);
+            }
+        }
     }
 
     public class MessageChoosesData : GameEvent

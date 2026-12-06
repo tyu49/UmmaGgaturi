@@ -4530,6 +4530,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c355beb8121d0bf41a1ce88cbd2398b7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TYU.Script.Virtual_OS.Mail.MailPageController
+  _pages: []
 --- !u!1 &5544717452198396309
 GameObject:
   m_ObjectHideFlags: 0
@@ -4543,6 +4544,7 @@ GameObject:
   - component: {fileID: 3913061843715405358}
   - component: {fileID: 7373776109984166704}
   - component: {fileID: 4458979912257591628}
+  - component: {fileID: 1432924336642395857}
   m_Layer: 5
   m_Name: MailWindow
   m_TagString: Untagged
@@ -4686,6 +4688,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8cdc649cf403eeb419b72a1b56a5f803, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WindowLayerReplace
+--- !u!114 &1432924336642395857
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5544717452198396309}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a9d02b7b272538a49981be3cc789eb8c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TYU.Script.Module.WindowCursorConfinement
+  confinementBounds: {fileID: 0}
+  yieldDuringCombat: 1
 --- !u!1 &5577528883110409282
 GameObject:
   m_ObjectHideFlags: 0
@@ -6660,6 +6676,9 @@ MonoBehaviour:
   fileNameText: {fileID: 7098457040458824045}
   downloadNameText: {fileID: 3375476540464351873}
   group: {fileID: 7970435416442703607}
+  progressFill: {fileID: 0}
+  progressPercent: {fileID: 0}
+  blockedOptions: {fileID: 0}
 --- !u!1 &7492014504153811457
 GameObject:
   m_ObjectHideFlags: 0
