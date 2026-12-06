@@ -336,6 +336,7 @@ namespace Latte_Lover.LHS_PackageImport._03._Scripts
         private void Update()
         {
             RestoreUIShakeFrame();
+            RestoreHitFrame();
             if (_invertPlaying)
                 AdvanceScreenInvert(invertUseUnscaledTime ? Time.unscaledDeltaTime : Time.deltaTime);
         }
@@ -403,7 +404,7 @@ namespace Latte_Lover.LHS_PackageImport._03._Scripts
             if (_invertCanvas) _invertCanvas.enabled = _invertAmount > 0;
         }
 
-        private void OnDisable() { ResetScreenInvert(); StopAllUIShakes(); }
+        private void OnDisable() { ResetScreenInvert(); StopAllUIShakes(); StopAllHits(); }
 
         private void DisposeScreenEffects()
         {
@@ -514,8 +515,145 @@ namespace Latte_Lover.LHS_PackageImport._03._Scripts
         private void LateUpdate()
         {
             AdvanceUIShakes(Time.deltaTime, Time.unscaledDeltaTime);
+            AdvanceHits(Time.deltaTime, Time.unscaledDeltaTime);
         }
         #endregion
+
+        private sealed class HitState
+        {
+            public Transform Target;
+            public SpriteRenderer[] Renderers;
+            public Color[] Colors, AppliedColors;
+            public bool[] HiddenStates, AppliedHiddenStates;
+            public Vector3 BasePosition, AppliedPosition;
+            public Quaternion BaseRotation, AppliedRotation;
+            public Vector2 Strength;
+            public float Duration, Elapsed, Frequency, Rotation;
+            public float BlinkElapsed;
+            public int BlinkPhase;
+            public bool Unscaled, Applied, BlinkStarted;
+        }
+
+        private readonly Dictionary<Transform, HitState> _hits = new();
+        private readonly List<Transform> _hitFinished = new();
+
+        public void PlayHit(GameObject target, float duration, Vector2 strength, float frequency = 32f,
+            float rotationDegrees = 3f, bool useUnscaledTime = false)
+        {
+            if (!target) return;
+            StartHit(target.transform, target.GetComponentsInChildren<SpriteRenderer>(true), duration, strength,
+                frequency, rotationDegrees, useUnscaledTime);
+        }
+
+        public void PlayHit(SpriteRenderer target, float duration, Vector2 strength, float frequency = 32f,
+            float rotationDegrees = 3f, bool useUnscaledTime = false)
+        {
+            if (!target) return;
+            StartHit(target.transform, new[] { target }, duration, strength, frequency, rotationDegrees, useUnscaledTime);
+        }
+
+        private void StartHit(Transform target, SpriteRenderer[] renderers, float duration, Vector2 strength,
+            float frequency, float rotationDegrees, bool unscaled)
+        {
+            StopHit(target);
+            if (renderers.Length == 0 || duration <= 0f || float.IsNaN(duration) || float.IsInfinity(duration)) return;
+            if (float.IsNaN(strength.x) || float.IsInfinity(strength.x) || float.IsNaN(strength.y) || float.IsInfinity(strength.y)) return;
+            if (float.IsNaN(frequency) || float.IsInfinity(frequency) || float.IsNaN(rotationDegrees) || float.IsInfinity(rotationDegrees)) return;
+            _hits[target] = new HitState
+            {
+                Target = target, Renderers = renderers, Colors = new Color[renderers.Length],
+                AppliedColors = new Color[renderers.Length], Duration = duration,
+                HiddenStates = new bool[renderers.Length], AppliedHiddenStates = new bool[renderers.Length],
+                Strength = new Vector2(Mathf.Abs(strength.x), Mathf.Abs(strength.y)),
+                Frequency = Mathf.Max(.01f, frequency), Rotation = Mathf.Abs(rotationDegrees), Unscaled = unscaled
+            };
+        }
+
+        public void StopHit(Transform target)
+        {
+            if (ReferenceEquals(target, null) || !_hits.TryGetValue(target, out var state)) return;
+            RestoreHit(state);
+            _hits.Remove(target);
+        }
+
+        public void StopAllHits()
+        {
+            foreach (var state in _hits.Values) RestoreHit(state);
+            _hits.Clear();
+        }
+
+        private static void RestoreHit(HitState state)
+        {
+            if (!state.Applied) return;
+            if (state.Target)
+            {
+                if ((state.Target.localPosition - state.AppliedPosition).sqrMagnitude < .000001f)
+                    state.Target.localPosition = state.BasePosition;
+                if (Quaternion.Angle(state.Target.localRotation, state.AppliedRotation) < .0001f)
+                    state.Target.localRotation = state.BaseRotation;
+            }
+            for (int i = 0; i < state.Renderers.Length; i++)
+            {
+                if (!state.Renderers[i]) continue;
+                if (state.Renderers[i].color == state.AppliedColors[i]) state.Renderers[i].color = state.Colors[i];
+                if (state.Renderers[i].forceRenderingOff == state.AppliedHiddenStates[i]) state.Renderers[i].forceRenderingOff = state.HiddenStates[i];
+            }
+            state.Applied = false;
+        }
+
+        private void RestoreHitFrame()
+        {
+            foreach (var state in _hits.Values) RestoreHit(state);
+        }
+
+        private void AdvanceHits(float scaledDelta, float unscaledDelta)
+        {
+            _hitFinished.Clear();
+            foreach (var pair in _hits)
+            {
+                var state = pair.Value;
+                RestoreHit(state);
+                float delta = Mathf.Max(0, state.Unscaled ? unscaledDelta : scaledDelta);
+                state.Elapsed += delta;
+                float segment = state.Duration / 8;
+                if (state.BlinkStarted)
+                {
+                    state.BlinkElapsed += delta;
+                    if (state.BlinkElapsed >= segment) { state.BlinkElapsed -= segment; state.BlinkPhase++; }
+                }
+                else state.BlinkStarted = true;
+                if (!state.Target || !state.Target.gameObject.activeInHierarchy || state.BlinkPhase >= 8)
+                {
+                    _hitFinished.Add(pair.Key);
+                    continue;
+                }
+                float progress = (state.BlinkPhase + Mathf.Clamp01(state.BlinkElapsed / segment)) / 8;
+                float envelope = (1 - progress) * (1 - progress);
+                float phase = state.Elapsed * state.Frequency * Mathf.PI * 2;
+                state.BasePosition = state.Target.localPosition;
+                state.BaseRotation = state.Target.localRotation;
+                state.AppliedPosition = state.BasePosition + new Vector3(Mathf.Sin(phase + 1.1f) * state.Strength.x,
+                    Mathf.Sin(phase * 1.31f + 2.2f) * state.Strength.y, 0) * envelope;
+                state.AppliedRotation = state.BaseRotation * Quaternion.Euler(0, 0, Mathf.Sin(phase * .83f) * state.Rotation * envelope);
+                state.Target.localPosition = state.AppliedPosition;
+                state.Target.localRotation = state.AppliedRotation;
+                bool hidden = state.BlinkPhase % 2 == 0;
+                for (int i = 0; i < state.Renderers.Length; i++)
+                {
+                    if (!state.Renderers[i]) continue;
+                    state.Colors[i] = state.Renderers[i].color;
+                    state.HiddenStates[i] = state.Renderers[i].forceRenderingOff;
+                    var color = state.Colors[i];
+                    if (hidden) color.a = 0;
+                    state.AppliedColors[i] = color;
+                    state.Renderers[i].color = color;
+                    state.AppliedHiddenStates[i] = hidden || state.HiddenStates[i];
+                    state.Renderers[i].forceRenderingOff = state.AppliedHiddenStates[i];
+                }
+                state.Applied = true;
+            }
+            foreach (var target in _hitFinished) _hits.Remove(target);
+        }
 
         private void OnDestroy()
         {
