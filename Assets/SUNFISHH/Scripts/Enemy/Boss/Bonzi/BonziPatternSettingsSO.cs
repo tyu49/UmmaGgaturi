@@ -19,7 +19,7 @@ namespace SUNFISHH.Scripts.Enemy.Bonzi
         [field: SerializeField] public int AdMaxActive { get; private set; } = 5;
         [field: SerializeField] public float AdDangerInterval { get; private set; } = 5f;
         [field: SerializeField] public float AdDangerAmount { get; private set; } = 3f;
-        [field: SerializeField] public int AdDangerMaxTimes { get; private set; } // 0 = 무제한
+        [field: SerializeField] public int AdDangerMaxTimes { get; private set; }
         [field: SerializeField] public string AdTitle { get; private set; } = "BonziBUDDY";
         [field: SerializeField] public string AdMessage { get; private set; } = "무료 서비스를 이용하시겠습니까?";
 
@@ -34,7 +34,7 @@ namespace SUNFISHH.Scripts.Enemy.Bonzi
         [field: SerializeField] public string HeyText { get; private set; } = "Hey!!";
         [field: SerializeField] public float HeyGrowTime { get; private set; } = 0.3f;
         [field: SerializeField] public float HeyGrowScale { get; private set; } = 1.4f;
-        [field: SerializeField] public float HeyWarnTime { get; private set; } = 0.8f; // 커지는 시간 포함
+        [field: SerializeField] public float HeyWarnTime { get; private set; } = 0.8f;
         [field: SerializeField] public float HeyFlyDistance { get; private set; } = 120f;
         [field: SerializeField] public float HeyFlyTime { get; private set; } = 0.25f;
         [field: SerializeField] public float HeyRadius { get; private set; } = 110f;

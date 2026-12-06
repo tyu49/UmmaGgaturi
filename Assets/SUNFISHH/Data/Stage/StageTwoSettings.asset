@@ -18,10 +18,10 @@ MonoBehaviour:
   - 15
   - 30
   - 45
-  <IntroTime>k__BackingField: 0
-  <IntroTitle>k__BackingField: 
+  <IntroTime>k__BackingField: 3
+  <IntroTitle>k__BackingField: "\uC2DC\uC2A4\uD15C \uC815\uBC00 \uAC80\uC0AC... \uBA54\uBAA8\uB9AC \uC815\uD654"
   <IntroSubFormat>k__BackingField: "{0}\uCD08 \uD6C4 \uC2DC\uC791"
-  <StartTitle>k__BackingField: 
+  <StartTitle>k__BackingField: FINAL WAVE - BonziBUDDY
   <StartSub>k__BackingField: 
   <NoticeColor>k__BackingField: {r: 1, g: 0.3, b: 0.3, a: 1}
   <StartShakeTime>k__BackingField: 0.4
@@ -64,7 +64,7 @@ MonoBehaviour:
     weakness: 4
   - displayName: "\uC9C0\uB8B0\uCC3E\uAE30"
     weakness: 1
-  - displayName: Noblox
+  - displayName: 3D Viewer
     weakness: 2
   <CountRateByTrap>k__BackingField:
   - 1

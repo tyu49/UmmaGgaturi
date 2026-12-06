@@ -10,14 +10,17 @@ namespace TYU.Script.Virtual_OS.Virus.Viruses
         [SerializeField] private RectTransform shakeTarget; // 비어있으면 전투 창들의 부모
         [SerializeField] private float shakeFrequency = 25f;
         [SerializeField] private float shakeRotation = 1f;
+        [SerializeField] private bool once = true; // 전투당 한 번만
 
         private bool _busy;
+        private bool _used;
 
         public override float Cooldown => Settings.GlitchCooldown;
 
         public override void Init(MemezPatternRunner runner)
         {
             base.Init(runner);
+            _used = false;
             if (shakeTarget == null && runner.Ranges.Count > 0)
             {
                 var window = runner.Ranges[0].transform.parent;
@@ -25,10 +28,11 @@ namespace TYU.Script.Virtual_OS.Virus.Viruses
             }
         }
 
-        public override bool CanUse() => base.CanUse() && !_busy && EffectManager.instance != null;
+        public override bool CanUse() => base.CanUse() && !_busy && !(once && _used) && EffectManager.instance != null;
 
         protected override void Execute()
         {
+            _used = true;
             StartCoroutine(GlitchRoutine());
         }
 

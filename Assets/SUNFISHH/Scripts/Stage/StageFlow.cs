@@ -4,6 +4,7 @@ using Latte_Lover.LHS_PackageImport._03._Scripts;
 using SUNFISHH.Scripts.Enemy;
 using SUNFISHH.Scripts.Player;
 using SUNFISHH.Scripts.Player.Weapon;
+using SUNFISHH.Scripts.Sound;
 using SUNFISHH.Scripts.Stage.Objects;
 using SUNFISHH.Scripts.System;
 using SUNFISHH.Scripts.UI;
@@ -23,7 +24,12 @@ namespace SUNFISHH.Scripts.Stage
         [SerializeField] private UpgradeNotice notice;
         [SerializeField] private VirusEnum dangerSource = VirusEnum.MEMEZ;
         [SerializeField] private float shakeFrequency = 25f;
-        [SerializeField] private StageIntro intro; 
+        [SerializeField] private StageIntro intro;
+
+        [Header("Sound")]
+        [SerializeField] private SoundType introSound = SoundType.Fear;
+        [SerializeField] private SoundType bossAppearSound = SoundType.MemzAppear;
+        [SerializeField] private SoundType noticeSound = SoundType.Warning;
 
         [Header("Test")]
         [SerializeField] private bool startOnPlay = true;
@@ -91,6 +97,7 @@ namespace SUNFISHH.Scripts.Stage
 
         private IEnumerator IntroRoutine()
         {
+            SoundManager.Play(introSound);
             if (intro != null)
                 yield return intro.Play(Context, notice);
             else if (settings.IntroTime > 0f) 
@@ -180,6 +187,7 @@ namespace SUNFISHH.Scripts.Stage
             _boss = Instantiate(bossPrefab, parent);
             _boss.SetPosition(bossSpawnPoint != null ? bossSpawnPoint.position : AbstractAgent.GetWorldRect(range).center);
             _boss.Died += HandleBossDied;
+            SoundManager.Play(bossAppearSound);
 
             _stageBoss = (IStageBoss)_boss;
             _stageBoss.Begin(Context, range);
@@ -209,6 +217,7 @@ namespace SUNFISHH.Scripts.Stage
         private void ShowNotice(string title, string sub, Color color)
         {
             if (notice != null) notice.Show(title, sub, color);
+            SoundManager.Play(noticeSound);
         }
 
         private void Shake(float duration, float strength)

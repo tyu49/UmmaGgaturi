@@ -81,7 +81,7 @@ namespace SUNFISHH.Scripts.Enemy.Bonzi
             machine.AddState(EnemyStateType.Attack, move);
         }
 
-        public override bool PerformAttack() => false; // 직접 공격 없음 (패턴 4종만)
+        public override bool PerformAttack() => false;
 
         public override void TakeDamage(float damage, Vector2 hitFrom, bool interrupt = true, bool isCritical = false)
         {

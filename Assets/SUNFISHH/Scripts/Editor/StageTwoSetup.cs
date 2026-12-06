@@ -11,27 +11,33 @@ using SUNFISHH.Scripts.System;
 using TMPro;
 using TYU.Script._LumenLib.CoreSystem.EventChannelSystem.Runtime;
 using TYU.Script.Virtual_OS.Virus;
+using TYU.Script.Virtual_OS.Virus.BonjiBuddy;
 using TYU.Script.Virtual_OS.Virus.Viruses;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.Rendering;
 using UnityEngine.UI;
 using static SUNFISHH.Scripts.EditorTool.StageOneSetup;
 
 namespace SUNFISHH.Scripts.EditorTool
 {
-    // 스테이지 2 BonziBuddy 전투용 데이터·프리팹·CombatSYS2 구성 (StageOneSetup 유틸 재사용)
     public static class StageTwoSetup
     {
         private const string ROOT = "Assets/SUNFISHH";
         private const string ENEMY_BASE = ROOT + "/Prefabs/Enemy/Enemy.prefab";
         private const string ENEMY_SHOT = ROOT + "/Prefabs/Enemy/EnemyShot.prefab";
-        private const string MEMZ_POPUP = ROOT + "/Prefabs/Boss/ErrorPopup.prefab"; // 한글 폰트 참고용
+        private const string MEMZ_POPUP = ROOT + "/Prefabs/Boss/ErrorPopup.prefab";
         private const string ART_POPUP = "Assets/_UmmaGgaturi_Resourse/Prefab/NyanCat/Nyancat_Panel_SystemError.prefab";
         private const string CIRCLE_SPRITE = "Assets/Latte_Lover/LHS_PackageImport/04. Textures/CIrcle1.png";
         private const string BONZI_SPRITE = "Assets/TYU/Sprite/BonjiBuddy/bonzi_idle.png";
         private const string POSE_DIR = "Assets/TYU/Sprite/BonjiBuddy/";
+        private const string BUBBLE_SPRITE = "Assets/TYU/Sprite/BonjiBuddy/exec-d6a5f459-b247-45fa-965a-4ce43814f972.png";
         private const string BATTLE_TEMPLATE = "Bonzi Battle Template";
+        private const string VIEWER_PANEL = ROOT + "/Prefabs/UI/BattlePanel2.prefab";
+        private const string NOBLOX = "Noblox";
+        private const string VIEWER_NAME = "3D Viewer";
+        private const string START_TITLE = "FINAL WAVE - BonziBUDDY";
 
         private const string BOSS_DATA = ROOT + "/Data/Boss/BonziBoss.asset";
         private const string MINI_DATA = ROOT + "/Data/Boss/MiniBuddy.asset";
@@ -39,6 +45,8 @@ namespace SUNFISHH.Scripts.EditorTool
         private const string STAGE_ONE = ROOT + "/Data/Stage/StageOneSettings.asset";
         private const string STAGE_SETTINGS = ROOT + "/Data/Stage/StageTwoSettings.asset";
         private const string CHANNEL = ROOT + "/Data/Stage/SecondBattle.asset";
+        private const string BONZI_CANVAS = "Assets/TYU/DataBase/Virus/BonziBuddy/BonjiBuddyCanvas.prefab";
+        private const string RED_PROFILE = "Assets/TYU/DataBase/Virus/BonziBuddy/BonziBuddyRedVolumeProfile.asset";
 
         private const string BOSS_PREFAB = ROOT + "/Prefabs/Enemy/Boss/BonziBoss.prefab";
         private const string BONZI_DIR = ROOT + "/Prefabs/Boss/Bonzi";
@@ -48,7 +56,7 @@ namespace SUNFISHH.Scripts.EditorTool
         private const string MINI_PREFAB = BONZI_DIR + "/MiniBuddy.prefab";
 
         private const int RANGE_LAYER = 1 << 10;
-        private const float SPEED_UNIT = 80f; // 기획 이동속도 1 = 80 (일반 몬스터 수치 기준)
+        private const float SPEED_UNIT = 80f;
         private static readonly Vector2 REF_SCREEN = new(1920f, 1080f);
         private static readonly Color PURPLE = new(0.55f, 0.25f, 0.85f, 1f);
 
@@ -84,17 +92,32 @@ namespace SUNFISHH.Scripts.EditorTool
 
             LoadOrCreate<BonziPatternSettingsSO>(PATTERN_SETTINGS);
             if (AssetDatabase.LoadAssetAtPath<StageSettingsSO>(STAGE_SETTINGS) == null)
-            {
                 AssetDatabase.CopyAsset(STAGE_ONE, STAGE_SETTINGS);
-                var stage = AssetDatabase.LoadAssetAtPath<StageSettingsSO>(STAGE_SETTINGS);
-                Set(stage, B("IntroTime"), 0f); // 전환 연출(BonziBuddyBattleTransition) 후 바로 전투
-                Set(stage, B("IntroTitle"), "");
-                Set(stage, B("StartTitle"), "");
-                Set(stage, B("StartSub"), "");
-            }
+            SyncStageSettings();
 
             AssetDatabase.SaveAssets();
             Debug.Log("[StageTwoSetup] 데이터 생성 완료");
+        }
+
+        private static void SyncStageSettings()
+        {
+            var one = AssetDatabase.LoadAssetAtPath<StageSettingsSO>(STAGE_ONE);
+            var two = AssetDatabase.LoadAssetAtPath<StageSettingsSO>(STAGE_SETTINGS);
+            Set(two, B("IntroTime"), one.IntroTime);
+            Set(two, B("IntroTitle"), one.IntroTitle);
+            Set(two, B("IntroSubFormat"), one.IntroSubFormat);
+            Set(two, B("StartTitle"), START_TITLE);
+            Set(two, B("StartSub"), one.StartSub);
+
+            var so = new SerializedObject(two);
+            var windows = so.FindProperty(B("Windows"));
+            for (int i = 0; i < windows.arraySize; ++i)
+            {
+                var displayName = windows.GetArrayElementAtIndex(i).FindPropertyRelative("displayName");
+                if (displayName.stringValue == NOBLOX) displayName.stringValue = VIEWER_NAME;
+            }
+            so.ApplyModifiedPropertiesWithoutUndo();
+            EditorUtility.SetDirty(two);
         }
 
         private static void SetData(EnemyDataSO data, string enemyName, int hp, float speed, int damage, float coolTime)
@@ -126,7 +149,6 @@ namespace SUNFISHH.Scripts.EditorTool
             Debug.Log("[StageTwoSetup] 프리팹 생성 완료");
         }
 
-        // 오류 팝업 아트 기반 XP 광고창: 밝은 배경 + 보라 테두리, [X]로만 닫음
         private static void CreateAdPopup()
         {
             var inst = InstantiateVariantSource(ART_POPUP, "AdPopup");
@@ -152,7 +174,6 @@ namespace SUNFISHH.Scripts.EditorTool
             SaveVariant(inst, AD_PREFAB);
         }
 
-        // EnemyShot 복사: 판정은 루트, 보이는 건 회전하는 Visual
         private static void CreateBanana()
         {
             if (AssetDatabase.LoadAssetAtPath<GameObject>(BANANA_PREFAB) != null) return;
@@ -165,7 +186,7 @@ namespace SUNFISHH.Scripts.EditorTool
             if (root.TryGetComponent(out Image dot)) dot.enabled = false;
 
             var visual = NewUI("Visual", root.transform, new Vector2(30f, 12f)).AddComponent<Image>();
-            visual.color = new Color(1f, 0.88f, 0.2f, 1f); // 임시 (아트 필요)
+            visual.color = new Color(1f, 0.88f, 0.2f, 1f);
             visual.raycastTarget = false;
             visual.gameObject.AddComponent<SpinVisual>();
 
@@ -191,14 +212,13 @@ namespace SUNFISHH.Scripts.EditorTool
             var wave = CreateImage("Wave", root.transform, size, circle, new Color(1f, 1f, 1f, 0.7f));
             wave.gameObject.SetActive(false);
 
-            var bubbleSize = new Vector2(130f, 64f);
-            var bubble = CreateImage("Bubble", root.transform, bubbleSize, AssetDatabase.GetBuiltinExtraResource<Sprite>("UI/Skin/UISprite.psd"), Color.white);
-            bubble.type = Image.Type.Sliced;
+            var bubbleSize = new Vector2(180f, 74f);
+            var bubble = CreateImage("Bubble", root.transform, bubbleSize, AssetDatabase.LoadAssetAtPath<Sprite>(BUBBLE_SPRITE), Color.white);
 
             var label = NewUI("Text", bubble.transform, bubbleSize).AddComponent<TextMeshProUGUI>();
             label.text = "Hey!!";
             label.fontSize = 32f;
-            label.fontStyle = FontStyles.Bold;
+            label.fontStyle = FontStyles.Normal;
             label.color = Color.black;
             label.alignment = TextAlignmentOptions.Center;
             label.raycastTarget = false;
@@ -293,17 +313,66 @@ namespace SUNFISHH.Scripts.EditorTool
                 return;
             }
 
-            var old = GameObject.Find("StageTwoInfection"); // 이전 감염 연출 제거
+            var old = GameObject.Find("StageTwoInfection");
             if (old != null) Undo.DestroyObjectImmediate(old);
 
             if (!ConfigureBattle(null)) return;
+            SetupDialog(Object.FindAnyObjectByType<StageFlow>(FindObjectsInactive.Include));
 
             EditorSceneManager.MarkSceneDirty(scene);
             EditorSceneManager.SaveScene(scene);
             Debug.Log("[StageTwoSetup] CombatSYS2 구성 완료");
         }
 
-        // GameScene: MEMZ 전투 템플릿 복제 → 본지 템플릿 + BonziGameBattle (MemezGameBattle 옆)
+        private static void SetupDialog(StageFlow flow)
+        {
+            Set(flow, "startOnPlay", false);
+
+            var sequence = Object.FindAnyObjectByType<BonziBuddySequence>(FindObjectsInactive.Include);
+            if (sequence == null)
+            {
+                var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(BONZI_CANVAS);
+                if (prefab == null) return;
+                var inst = (GameObject)PrefabUtility.InstantiatePrefab(prefab);
+                Undo.RegisterCreatedObjectUndo(inst, "Bonzi Canvas");
+                sequence = inst.GetComponentInChildren<BonziBuddySequence>(true);
+            }
+            var canvas = sequence.GetComponentInParent<Canvas>(true).rootCanvas;
+
+            var volume = Object.FindAnyObjectByType<Volume>(FindObjectsInactive.Include);
+            if (volume == null)
+            {
+                var go = new GameObject("BonziBuddy Global Volume");
+                Undo.RegisterCreatedObjectUndo(go, "Bonzi Volume");
+                volume = go.AddComponent<Volume>();
+                volume.isGlobal = true;
+                volume.priority = 10f;
+                volume.weight = 0f;
+                volume.sharedProfile = AssetDatabase.LoadAssetAtPath<VolumeProfile>(RED_PROFILE);
+            }
+            var transition = canvas.GetComponentInChildren<BonziBuddyBattleTransition>(true);
+            if (transition != null)
+            {
+                Set(transition, "redVolume", volume);
+                Set(transition, "firstBattle", AssetDatabase.LoadAssetAtPath<EventChannelSO>(CHANNEL));
+            }
+
+            var windows = Object.FindAnyObjectByType<WindowManager>(FindObjectsInactive.Include);
+            if (windows == null)
+            {
+                var go = new GameObject("WindowManager");
+                Undo.RegisterCreatedObjectUndo(go, "Window Manager");
+                windows = go.AddComponent<WindowManager>();
+            }
+            Set(windows, "windowParent", canvas.transform);
+
+            var test = Object.FindAnyObjectByType<BonziDialogTest>(FindObjectsInactive.Include);
+            if (test == null) test = Undo.AddComponent<BonziDialogTest>(flow.gameObject);
+            Set(test, "sequence", sequence);
+            Set(test, "flow", flow);
+            Set(test, "channel", AssetDatabase.LoadAssetAtPath<EventChannelSO>(CHANNEL));
+        }
+
         [MenuItem("SUNFISHH/Stage2/4. Setup GameScene")]
         public static void SetupGameScene()
         {
@@ -336,6 +405,9 @@ namespace SUNFISHH.Scripts.EditorTool
             Set(battle, "desktopCanvas", memzSo.FindProperty("desktopCanvas").objectReferenceValue);
             Set(battle, "desktopScaler", memzSo.FindProperty("desktopScaler").objectReferenceValue);
             Set(battle, "desktop", memzSo.FindProperty("desktop").objectReferenceValue);
+            var battleSo = new SerializedObject(battle);
+            battleSo.CopyFromSerializedProperty(memzSo.FindProperty("desktopWindowRoots"));
+            battleSo.ApplyModifiedProperties();
             Set(battle, "battleTemplate", template);
             Set(battle, "channel", AssetDatabase.LoadAssetAtPath<EventChannelSO>(CHANNEL));
 
@@ -346,7 +418,6 @@ namespace SUNFISHH.Scripts.EditorTool
             Debug.Log("[StageTwoSetup] GameScene 본지 전투 구성 완료 (씬 저장은 직접)");
         }
 
-        // root가 null이면 씬 전체, 아니면 그 템플릿 안만
         private static bool ConfigureBattle(GameObject root)
         {
             var flow = FindIn<StageFlow>(root);
@@ -361,9 +432,12 @@ namespace SUNFISHH.Scripts.EditorTool
             Set(flow, "settings", settings);
             Set(flow, "bossPrefab", AssetDatabase.LoadAssetAtPath<BonziBoss>(BOSS_PREFAB));
             Set(flow, "dangerSource", bonzi);
-            Set(flow, "startOnPlay", true); // 템플릿이 켜지면 바로 시작 (MEMZ와 동일)
+            Set(flow, "startOnPlay", true);
             Set(flow, "useVirusManagerDanger", true);
-            Set(flow, "intro", null); // 스테이지1 인트로(창 펼치기·Noblox 위장) 안 씀
+            var intro = FindIn<StageIntro>(root);
+            if (intro == null) intro = Undo.AddComponent<StageIntro>(flow.gameObject);
+            Set(intro, "skinWindowName", VIEWER_NAME);
+            Set(flow, "intro", intro);
 
             var objectSpawner = FindIn<BattleObjectSpawner>(root);
             if (objectSpawner != null) Set(objectSpawner, "settings", settings);
@@ -377,11 +451,55 @@ namespace SUNFISHH.Scripts.EditorTool
             foreach (var spawner in FindAllIn<EnemySpawner>(root))
                 Set(spawner, "dangerSource", bonzi);
 
+            ApplyViewerSkin(flow, settings);
             PlaceBossSpawnPoint(flow, root);
             return true;
         }
 
-        // 가장 오른쪽 아래 창의 오른쪽 아래
+        private static void ApplyViewerSkin(StageFlow flow, StageSettingsSO settings)
+        {
+            var panel = AssetDatabase.LoadAssetAtPath<GameObject>(VIEWER_PANEL);
+            if (panel == null) return;
+
+            var list = new SerializedObject(flow).FindProperty("spawners");
+            for (int i = 0; i < list.arraySize; ++i)
+            {
+                var slot = settings.SlotOf(i);
+                var spawner = list.GetArrayElementAtIndex(i).objectReferenceValue as EnemySpawner;
+                if (slot == null || slot.displayName != VIEWER_NAME || spawner == null || spawner.WindowRange == null) continue;
+
+                var window = spawner.WindowRange.GetComponentInParent<AbstractWindow>(true);
+                if (window != null) CopySkin(panel.transform, window.transform);
+            }
+        }
+
+        private static void CopySkin(Transform from, Transform to)
+        {
+            foreach (var src in from.GetComponentsInChildren<Graphic>(true))
+            {
+                string path = PathOf(src.transform, from);
+                var target = path.Length == 0 ? to : to.Find(path);
+                if (target == null || !target.TryGetComponent(out Graphic dst) || dst.GetType() != src.GetType()) continue;
+
+                Undo.RecordObject(dst, "3D Viewer Skin");
+                dst.color = src.color;
+                if (src is Image srcImage && dst is Image dstImage)
+                {
+                    dstImage.sprite = srcImage.sprite;
+                    dstImage.type = srcImage.type;
+                }
+                if (src is TMP_Text srcText && dst is TMP_Text dstText) dstText.text = srcText.text;
+                PrefabUtility.RecordPrefabInstancePropertyModifications(dst);
+            }
+        }
+
+        private static string PathOf(Transform t, Transform root)
+        {
+            string path = "";
+            for (; t != root; t = t.parent) path = path.Length == 0 ? t.name : t.name + "/" + path;
+            return path;
+        }
+
         private static void PlaceBossSpawnPoint(StageFlow flow, GameObject root)
         {
             var list = new SerializedObject(flow).FindProperty("spawners");
@@ -418,7 +536,6 @@ namespace SUNFISHH.Scripts.EditorTool
             return point;
         }
 
-        // 프리팹 연결 유지한 채 복제 (Ctrl+D와 동일)
         private static GameObject Duplicate(GameObject source, string objName)
         {
             Selection.activeGameObject = source;
@@ -458,7 +575,6 @@ namespace SUNFISHH.Scripts.EditorTool
 
         private static Sprite LoadSprite(string path) => AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>().FirstOrDefault();
 
-        // TYU 본지 표정 스프라이트 (bonzi_xxx.png)
         private static Sprite Pose(string pose) => LoadSprite(POSE_DIR + "bonzi_" + pose + ".png");
 
         private static T FindDeep<T>(GameObject root, string objName) where T : Component
@@ -467,7 +583,6 @@ namespace SUNFISHH.Scripts.EditorTool
             return t != null ? t.GetComponent<T>() : null;
         }
 
-        // stretch 앵커면 REF_SCREEN 기준 크기로 바꿔 가운데 기준 고정 크기로
         private static void FixCenter(RectTransform rt)
         {
             Vector2 size = rt.anchorMin == rt.anchorMax ? rt.sizeDelta : REF_SCREEN * (rt.anchorMax - rt.anchorMin) + rt.sizeDelta;

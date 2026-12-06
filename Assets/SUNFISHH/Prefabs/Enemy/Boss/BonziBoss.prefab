@@ -67,6 +67,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 174382caf9269f74e9042b2d2c7d4545, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SUNFISHH.Scripts.Enemy.Bonzi.AdPopupPattern
+  pose: {fileID: 21300000, guid: 45d53abd2f4763e4cb50144889d56ad3, type: 3}
   popupPrefab: {fileID: 7410920311672519322, guid: d3dd07d6935643941bcf5b0c18b0a277, type: 3}
   prewarm: 3
 --- !u!114 &5260466648979135812
@@ -81,6 +82,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d66aafa78b4fbe34eb51ec5eced76a84, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SUNFISHH.Scripts.Enemy.Bonzi.BananaPattern
+  pose: {fileID: 21300000, guid: c8caeb13e31239a4d88e4b19118de71e, type: 3}
   bananaPrefab: {fileID: 1200000000000000005, guid: f3cfa6f1714a0c3479adc6d9c16fe454, type: 3}
   prewarm: 4
   whatIsPlayer:
@@ -98,6 +100,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 367c971f6cac9834c9959e666b49b720, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SUNFISHH.Scripts.Enemy.Bonzi.HeyShockwavePattern
+  pose: {fileID: 21300000, guid: 60b0e0c6fb37a0841921694611774b61, type: 3}
   wavePrefab: {fileID: 5429689778266607630, guid: eb9646fa5a818a84aa1247962ee0a170, type: 3}
   prewarm: 1
 --- !u!114 &3247743520928395165
@@ -112,6 +115,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e477bf63109b7c64888bd1eeafe26617, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SUNFISHH.Scripts.Enemy.Bonzi.MiniBuddyPattern
+  pose: {fileID: 21300000, guid: 7a37f36a21f1a724f87c3a956a3dbc4c, type: 3}
   buddyPrefab: {fileID: 6303055627902254540, guid: 8e7c78e4e3fbfd04d9ab1fadf23bd715, type: 3}
   prewarm: 2
 --- !u!1001 &2723021691043961945
@@ -297,3 +301,18 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 1024
   initOnStart: 0
+  face: {fileID: 6578010073772170856}
+  idlePose: {fileID: 21300000, guid: 855f86089bbb6264eb8748b634f521e0, type: 3}
+  deadPose: {fileID: 21300000, guid: cf14d01978c3eb845a1f8c881714cd2b, type: 3}
+  poseTime: 0.8
+--- !u!114 &6578010073772170856 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 9116363727459467825, guid: dd414aadb22d76545937d23cb2898687, type: 3}
+  m_PrefabInstance: {fileID: 2723021691043961945}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image

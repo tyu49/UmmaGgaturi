@@ -15,7 +15,7 @@ MonoBehaviour:
   <Id>k__BackingField: 2
   <DisplayName>k__BackingField: "\uBD84\uC2E0 \uC218 \uC99D\uC124"
   <Description>k__BackingField: "\uCD5C\uB300 \uBD84\uC2E0 \uC218 +1"
-  <Icon>k__BackingField: {fileID: -5224361030383443145, guid: 7ef4c6901d190794780eabb7d43f556d, type: 3}
+  <Icon>k__BackingField: {fileID: 21300000, guid: ffe721296a1385b48beb0a6d8b6c90f0, type: 3}
   <Color>k__BackingField: {r: 0.6901961, g: 0.14901961, b: 1, a: 1}
   <MaxRank>k__BackingField: 2
   <ValuePerRank>k__BackingField: 1

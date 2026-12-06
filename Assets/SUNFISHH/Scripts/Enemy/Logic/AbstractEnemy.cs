@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using SUNFISHH.Scripts.Feedback;
 using SUNFISHH.Scripts.Player;
 using SUNFISHH.Scripts.Player.Weapon;
+using SUNFISHH.Scripts.Sound;
 using SUNFISHH.Scripts.Status;
 using UnityEngine;
 
@@ -26,6 +27,7 @@ namespace SUNFISHH.Scripts.Enemy
         private FeedbackPlayer _healFeedback;
 
         public float Hp { get; private set; }
+        public float MaxHp { get; private set; } // 위험도 배율 적용된 최대 체력
         public bool IsDead { get; private set; }
         public bool KilledByPlayer { get; private set; }
         public Transform TargetTrm { get; private set; }
@@ -96,7 +98,7 @@ namespace SUNFISHH.Scripts.Enemy
             _myWindow = range != null ? range.GetComponentInParent<AbstractWindow>(true) : null;
             _mainTarget = target;
             TargetTrm = target;
-            Hp = data.MaxHp;
+            Hp = MaxHp = data.MaxHp;
             IsDead = false;
             KilledByPlayer = false;
             LastAttackTime = float.NegativeInfinity;
@@ -351,7 +353,7 @@ namespace SUNFISHH.Scripts.Enemy
         // 소환 직후 시작 체력 배율 (위험도 스케일)
         public void SetHpRate(float rate)
         {
-            if (data != null) Hp = Mathf.Max(1f, data.MaxHp * rate);
+            if (data != null) Hp = MaxHp = Mathf.Max(1f, data.MaxHp * rate);
         }
 
         public void SetAttackRate(float damageRate, float coolTimeRate)
@@ -416,6 +418,7 @@ namespace SUNFISHH.Scripts.Enemy
             Status.Clear();
             StateMachine.ChangeState(EnemyStateType.Dead);
             if (_deadFeedback != null) _deadFeedback.PlayAllFeedback();
+            if (byPlayer) SoundManager.Play(SoundType.EnemyKill);
             if (byPlayer && data.DeathSplitChance > 0f && UnityEngine.Random.value < data.DeathSplitChance)
                 ProliferateRequested?.Invoke(this);
             Died?.Invoke(this);
@@ -427,14 +430,14 @@ namespace SUNFISHH.Scripts.Enemy
         {
             if (IsDead || StateMachine == null || amount <= 0f) return;
 
-            float healed = Mathf.Min(amount, data.MaxHp - Hp);
+            float healed = Mathf.Min(amount, MaxHp - Hp);
             if (healed <= 0f) return;
 
             Hp += healed;
             if (_healFeedback != null) _healFeedback.PlayAllFeedback(healed);
         }
 
-        public bool IsHurt => !IsDead && Hp < data.MaxHp;
+        public bool IsHurt => !IsDead && Hp < MaxHp;
 
         public int FindAllies(float radius, List<AbstractEnemy> result)
         {

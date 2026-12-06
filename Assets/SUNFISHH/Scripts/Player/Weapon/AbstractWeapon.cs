@@ -1,5 +1,6 @@
 ﻿using System.Collections;
 using SUNFISHH.Scripts.Enemy;
+using SUNFISHH.Scripts.Sound;
 using SUNFISHH.Scripts.Upgrade;
 using UnityEngine;
 using UnityEngine.UI;
@@ -16,6 +17,7 @@ namespace SUNFISHH.Scripts.Player.Weapon
         [SerializeField] protected float _attackRange = 70f;
         [SerializeField] protected float _attackCool = 0.3f;
         [SerializeField] private Color _changeColor = Color.white;
+        [SerializeField] private SoundType _attackSound = SoundType.Attack;
         public Color ChangeColor => _changeColor;
         private float _availableAttackTime;
 
@@ -46,6 +48,7 @@ namespace SUNFISHH.Scripts.Player.Weapon
             _availableAttackTime = Time.time + _attackCool;
 
             Attack(attackPower);
+            SoundManager.Play(_attackSound);
             StartCoroutine(AttackRoutine());
         }
 

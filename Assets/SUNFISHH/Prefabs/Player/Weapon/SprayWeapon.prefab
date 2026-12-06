@@ -120,5 +120,5 @@ MonoBehaviour:
   _attackVisualDur: 0.15
   _effectPrefab: {fileID: 7134821319945514022, guid: 984a254d6c34ac541aded49fb835e2b0, type: 3}
   _effectShader: {fileID: 4800000, guid: 1fa19d3f8dcc440418717721639e2154, type: 3}
-  _effectSize: 280
+  _effectSize: 560
   _effectViewSize: 8

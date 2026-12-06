@@ -2,7 +2,6 @@ using UnityEngine;
 
 namespace SUNFISHH.Scripts.Enemy.Bonzi
 {
-    // 창 안을 천천히 배회
     public class BonziMoveState : EnemyState
     {
         private readonly BonziBoss _boss;

@@ -15,7 +15,7 @@ MonoBehaviour:
   <EnemyName>k__BackingField: MEMZ
   <DisplayName>k__BackingField: MEMZ
   <Xp>k__BackingField: 0
-  <MaxHp>k__BackingField: 400
+  <MaxHp>k__BackingField: 500
   <MoveSpeed>k__BackingField: 60
   <DetectRange>k__BackingField: 3000
   <AttackRange>k__BackingField: 60

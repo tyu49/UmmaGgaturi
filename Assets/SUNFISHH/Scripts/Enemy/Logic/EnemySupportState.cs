@@ -3,7 +3,6 @@ using UnityEngine;
 
 namespace SUNFISHH.Scripts.Enemy
 {
-    // 플레이어 대신 아군 근처에 머물며 주기적으로 지원 (PerformAttack = 지원 행동)
     public class EnemySupportState : EnemyState
     {
         private readonly float _searchRadius;
