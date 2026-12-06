@@ -12,19 +12,18 @@ using UnityEngine;
 
 namespace SUNFISHH.Scripts.Stage
 {
-    // 스테이지 전투: 시작 연출 → 창별 몬스터 + 보스 → 보스 처치
     public class StageFlow : MonoBehaviour
     {
         [SerializeField] private StageSettingsSO settings;
-        [SerializeField] private AbstractEnemy bossPrefab; // IStageBoss 필요
+        [SerializeField] private AbstractEnemy bossPrefab; 
         [SerializeField] private Transform bossSpawnPoint;
-        [SerializeField] private List<EnemySpawner> spawners = new(); // 순서 = settings.Windows
+        [SerializeField] private List<EnemySpawner> spawners = new(); 
         [SerializeField] private BattleObjectSpawner objectSpawner;
         [SerializeField] private StageCombat stageCombat;
         [SerializeField] private UpgradeNotice notice;
         [SerializeField] private VirusEnum dangerSource = VirusEnum.MEMEZ;
         [SerializeField] private float shakeFrequency = 25f;
-        [SerializeField] private StageIntro intro; // 비우면 기존 알림 방식
+        [SerializeField] private StageIntro intro; 
 
         [Header("Test")]
         [SerializeField] private bool startOnPlay = true;
@@ -94,14 +93,17 @@ namespace SUNFISHH.Scripts.Stage
         {
             if (intro != null)
                 yield return intro.Play(Context, notice);
-            else
+            else if (settings.IntroTime > 0f) 
             {
                 Context.Notice(settings.IntroTitle, string.Format(settings.IntroSubFormat, Mathf.CeilToInt(settings.IntroTime)));
                 yield return new WaitForSeconds(settings.IntroTime);
             }
 
-            Context.Notice(settings.StartTitle, settings.StartSub);
-            Context.Shake(settings.StartShakeTime, settings.StartShakeStrength);
+            if (!string.IsNullOrEmpty(settings.StartTitle))
+            {
+                Context.Notice(settings.StartTitle, settings.StartSub);
+                Context.Shake(settings.StartShakeTime, settings.StartShakeStrength);
+            }
 
             foreach (var spawner in spawners) spawner.enabled = true;
             SpawnBoss();
@@ -124,8 +126,7 @@ namespace SUNFISHH.Scripts.Stage
             }
             return trapCount;
         }
-
-        // 창마다 약점이 같은 몬스터만 배정
+        
         private void BuildWindows(int traps)
         {
             int mask = LayerMask.GetMask("Range");

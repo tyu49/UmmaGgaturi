@@ -896,30 +896,9 @@ MonoBehaviour:
     <Delay>k__BackingField: 5
     <MakeNewWindow>k__BackingField: 0
     <Window>k__BackingField: {fileID: 0}
-  - <Image>k__BackingField: {fileID: 21300000, guid: 45d53abd2f4763e4cb50144889d56ad3, type: 3}
-    <HasText>k__BackingField: 1
-    <Text>k__BackingField: "\u314B\u314B\u314B\u314B\u314B\u314B\u314B"
-    <Auto>k__BackingField: 1
-    <Delay>k__BackingField: 0.8
-    <MakeNewWindow>k__BackingField: 0
-    <Window>k__BackingField: {fileID: 0}
-  - <Image>k__BackingField: {fileID: 21300000, guid: 7a37f36a21f1a724f87c3a956a3dbc4c, type: 3}
-    <HasText>k__BackingField: 1
-    <Text>k__BackingField: "\u314B\u314B\u314B\u314B\u314B\u314B\u314B\u314B\u314B\u314B\u314B\u314B"
-    <Auto>k__BackingField: 1
-    <Delay>k__BackingField: 0.8
-    <MakeNewWindow>k__BackingField: 0
-    <Window>k__BackingField: {fileID: 0}
   - <Image>k__BackingField: {fileID: 21300000, guid: c8caeb13e31239a4d88e4b19118de71e, type: 3}
     <HasText>k__BackingField: 1
     <Text>k__BackingField: "\uC774\uC81C...."
-    <Auto>k__BackingField: 1
-    <Delay>k__BackingField: 2
-    <MakeNewWindow>k__BackingField: 0
-    <Window>k__BackingField: {fileID: 0}
-  - <Image>k__BackingField: {fileID: 21300000, guid: a3c5f02dba8829146b0e276ebd981485, type: 3}
-    <HasText>k__BackingField: 1
-    <Text>k__BackingField: "\uC8FD\uC744 \uC2DC\uAC04\uC774\uB2E4!!"
     <Auto>k__BackingField: 1
     <Delay>k__BackingField: 2
     <MakeNewWindow>k__BackingField: 0
@@ -946,7 +925,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TYU.Script.Virtual_OS.Virus.BonjiBuddy.BonziBuddyBattleTransition
   redVolume: {fileID: 0}
-  firstBattle: {fileID: 11400000, guid: ada745de2f65dab49b32817ccad6c2c7, type: 2}
+  firstBattle: {fileID: 11400000, guid: d8b4705cc1844f4b9fad64fe315f38d7, type: 2}
 --- !u!1 &4103338252356237350
 GameObject:
   m_ObjectHideFlags: 0

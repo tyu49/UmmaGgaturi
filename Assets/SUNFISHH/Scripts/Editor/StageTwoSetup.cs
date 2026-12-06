@@ -1,0 +1,447 @@
+using System.IO;
+using System.Linq;
+using SUNFISHH.Scripts.Enemy;
+using SUNFISHH.Scripts.Enemy.Bonzi;
+using SUNFISHH.Scripts.Feedback;
+using SUNFISHH.Scripts.Player;
+using SUNFISHH.Scripts.Player.Weapon;
+using SUNFISHH.Scripts.Stage;
+using SUNFISHH.Scripts.Stage.Objects;
+using SUNFISHH.Scripts.System;
+using TMPro;
+using TYU.Script._LumenLib.CoreSystem.EventChannelSystem.Runtime;
+using TYU.Script.Virtual_OS.Virus;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.UI;
+using static SUNFISHH.Scripts.EditorTool.StageOneSetup;
+
+namespace SUNFISHH.Scripts.EditorTool
+{
+    // 스테이지 2 BonziBuddy 전투용 데이터·프리팹·CombatSYS2 구성 (StageOneSetup 유틸 재사용)
+    public static class StageTwoSetup
+    {
+        private const string ROOT = "Assets/SUNFISHH";
+        private const string ENEMY_BASE = ROOT + "/Prefabs/Enemy/Enemy.prefab";
+        private const string ENEMY_SHOT = ROOT + "/Prefabs/Enemy/EnemyShot.prefab";
+        private const string MEMZ_POPUP = ROOT + "/Prefabs/Boss/ErrorPopup.prefab"; // 한글 폰트 참고용
+        private const string ART_POPUP = "Assets/_UmmaGgaturi_Resourse/Prefab/NyanCat/Nyancat_Panel_SystemError.prefab";
+        private const string CIRCLE_SPRITE = "Assets/Latte_Lover/LHS_PackageImport/04. Textures/CIrcle1.png";
+        private const string BONZI_SPRITE = "Assets/TYU/Sprite/BonjiBuddy/bonzi_idle.png";
+
+        private const string BOSS_DATA = ROOT + "/Data/Boss/BonziBoss.asset";
+        private const string MINI_DATA = ROOT + "/Data/Boss/MiniBuddy.asset";
+        private const string PATTERN_SETTINGS = ROOT + "/Data/Boss/BonziPatternSettings.asset";
+        private const string STAGE_ONE = ROOT + "/Data/Stage/StageOneSettings.asset";
+        private const string STAGE_SETTINGS = ROOT + "/Data/Stage/StageTwoSettings.asset";
+        private const string CHANNEL = ROOT + "/Data/Stage/SecondBattle.asset";
+
+        private const string BOSS_PREFAB = ROOT + "/Prefabs/Enemy/Boss/BonziBoss.prefab";
+        private const string BONZI_DIR = ROOT + "/Prefabs/Boss/Bonzi";
+        private const string AD_PREFAB = BONZI_DIR + "/AdPopup.prefab";
+        private const string BANANA_PREFAB = BONZI_DIR + "/Banana.prefab";
+        private const string HEY_PREFAB = BONZI_DIR + "/HeyShockwave.prefab";
+        private const string MINI_PREFAB = BONZI_DIR + "/MiniBuddy.prefab";
+
+        private const int RANGE_LAYER = 1 << 10;
+        private const float SPEED_UNIT = 80f; // 기획 이동속도 1 = 80 (일반 몬스터 수치 기준)
+        private static readonly Vector2 REF_SCREEN = new(1920f, 1080f);
+        private static readonly Color PURPLE = new(0.55f, 0.25f, 0.85f, 1f);
+
+        [MenuItem("SUNFISHH/Stage2/All (Data + Prefabs + Scene)")]
+        public static void All()
+        {
+            CreateData();
+            CreatePrefabs();
+            SetupScene();
+        }
+
+        #region Data
+
+        [MenuItem("SUNFISHH/Stage2/1. Create Data")]
+        public static void CreateData()
+        {
+            var boss = LoadOrCreate<EnemyDataSO>(BOSS_DATA);
+            SetData(boss, "BonziBUDDY", 550, 1.8f, 16, 1f);
+            Set(boss, B("DetectRange"), 3000f);
+            Set(boss, B("AttackRange"), 60f);
+            Set(boss, B("DeadDestroyDelay"), 1f);
+            Set(boss, B("Xp"), 0);
+
+            var mini = LoadOrCreate<EnemyDataSO>(MINI_DATA);
+            SetData(mini, "MiniBuddy", 20, 2.2f, 6, 1.2f);
+            Set(mini, B("DisplayName"), "가짜 도우미");
+            Set(mini, B("DetectRange"), 600f);
+            Set(mini, B("AttackRange"), 60f);
+            Set(mini, B("HitStunTime"), 0.2f);
+            Set(mini, B("KnockbackDistance"), 20f);
+            Set(mini, B("DeadDestroyDelay"), 0.5f);
+            Set(mini, B("Xp"), 1);
+
+            LoadOrCreate<BonziPatternSettingsSO>(PATTERN_SETTINGS);
+            if (AssetDatabase.LoadAssetAtPath<StageSettingsSO>(STAGE_SETTINGS) == null)
+            {
+                AssetDatabase.CopyAsset(STAGE_ONE, STAGE_SETTINGS);
+                var stage = AssetDatabase.LoadAssetAtPath<StageSettingsSO>(STAGE_SETTINGS);
+                Set(stage, B("IntroTime"), 0f); // 감염 연출 후 바로 전투
+                Set(stage, B("IntroTitle"), "");
+                Set(stage, B("StartTitle"), "");
+                Set(stage, B("StartSub"), "");
+            }
+
+            AssetDatabase.SaveAssets();
+            Debug.Log("[StageTwoSetup] 데이터 생성 완료");
+        }
+
+        private static void SetData(EnemyDataSO data, string enemyName, int hp, float speed, int damage, float coolTime)
+        {
+            Set(data, B("EnemyName"), enemyName);
+            Set(data, B("DisplayName"), enemyName);
+            Set(data, B("MaxHp"), hp);
+            Set(data, B("MoveSpeed"), speed * SPEED_UNIT);
+            Set(data, B("AttackDamage"), damage);
+            Set(data, B("AttackCoolTime"), coolTime);
+            Set(data, B("KnockbackDistance"), 0f);
+            Set(data, B("HitStunTime"), 0f);
+            Set(data, B("CanProliferate"), false);
+        }
+
+        #endregion
+
+        #region Prefabs
+
+        [MenuItem("SUNFISHH/Stage2/2. Create Prefabs")]
+        public static void CreatePrefabs()
+        {
+            CreateAdPopup();
+            CreateBanana();
+            CreateHey();
+            CreateMini();
+            CreateBoss();
+            AssetDatabase.SaveAssets();
+            Debug.Log("[StageTwoSetup] 프리팹 생성 완료");
+        }
+
+        // 오류 팝업 아트 기반 XP 광고창: 밝은 배경 + 보라 테두리, [X]로만 닫음
+        private static void CreateAdPopup()
+        {
+            var inst = InstantiateVariantSource(ART_POPUP, "AdPopup");
+            FixCenter((RectTransform)inst.transform);
+            var popup = GetOrAdd<AdPopup>(inst);
+            var title = Find<TMP_Text>(inst, "Background_TitleBar/Text_Title");
+            var message = Find<TMP_Text>(inst, "Text_Message");
+            Set(popup, "closeButton", Find<Button>(inst, "Background_TitleBar/Button_Close"));
+            Set(popup, "titleText", title);
+            Set(popup, "messageText", message);
+            if (title != null) title.text = "BonziBUDDY";
+            if (message != null) message.text = "무료 서비스를 이용하시겠습니까?";
+
+            if (inst.TryGetComponent(out Image frame)) frame.color = new Color(0.98f, 0.96f, 1f, 1f);
+            var body = FindDeep<Image>(inst, "Background_MessageBody");
+            if (body != null) body.color = new Color(0.98f, 0.96f, 1f, 1f);
+            var confirm = FindDeep<Transform>(inst, "Button_Confirm");
+            if (confirm != null) confirm.gameObject.SetActive(false);
+
+            var outline = GetOrAdd<Outline>(inst);
+            outline.effectColor = PURPLE;
+            outline.effectDistance = new Vector2(4f, -4f);
+            SaveVariant(inst, AD_PREFAB);
+        }
+
+        // EnemyShot 복사: 판정은 루트, 보이는 건 회전하는 Visual
+        private static void CreateBanana()
+        {
+            if (AssetDatabase.LoadAssetAtPath<GameObject>(BANANA_PREFAB) != null) return;
+            EnsureDir(BANANA_PREFAB);
+            AssetDatabase.CopyAsset(ENEMY_SHOT, BANANA_PREFAB);
+
+            var root = PrefabUtility.LoadPrefabContents(BANANA_PREFAB);
+            root.name = "Banana";
+            ((RectTransform)root.transform).sizeDelta = new Vector2(28f, 28f);
+            if (root.TryGetComponent(out Image dot)) dot.enabled = false;
+
+            var visual = NewUI("Visual", root.transform, new Vector2(30f, 12f)).AddComponent<Image>();
+            visual.color = new Color(1f, 0.88f, 0.2f, 1f); // 임시 (아트 필요)
+            visual.raycastTarget = false;
+            visual.gameObject.AddComponent<SpinVisual>();
+
+            PrefabUtility.SaveAsPrefabAsset(root, BANANA_PREFAB);
+            PrefabUtility.UnloadPrefabContents(root);
+        }
+
+        private static void CreateHey()
+        {
+            if (File.Exists(HEY_PREFAB)) return;
+
+            var circle = AssetDatabase.LoadAssetAtPath<Sprite>(CIRCLE_SPRITE);
+            var size = Vector2.one * 220f;
+            var root = NewUI("HeyShockwave", null, size);
+            var hey = root.AddComponent<HeyShockwave>();
+
+            var area = CreateImage("Area", root.transform, size, circle, new Color(1f, 0.25f, 0.25f, 0.18f));
+            var warnImage = CreateImage("Warning", root.transform, size, circle, new Color(1f, 0.35f, 0.35f, 0.6f));
+            var ring = warnImage.gameObject.AddComponent<RingPulse>();
+            Set(ring, "image", warnImage);
+            Set(ring, "duration", 0.3f);
+            warnImage.gameObject.SetActive(false);
+            var wave = CreateImage("Wave", root.transform, size, circle, new Color(1f, 1f, 1f, 0.7f));
+            wave.gameObject.SetActive(false);
+
+            var bubbleSize = new Vector2(130f, 64f);
+            var bubble = CreateImage("Bubble", root.transform, bubbleSize, AssetDatabase.GetBuiltinExtraResource<Sprite>("UI/Skin/UISprite.psd"), Color.white);
+            bubble.type = Image.Type.Sliced;
+
+            var label = NewUI("Text", bubble.transform, bubbleSize).AddComponent<TextMeshProUGUI>();
+            label.text = "Hey!!";
+            label.fontSize = 32f;
+            label.fontStyle = FontStyles.Bold;
+            label.color = Color.black;
+            label.alignment = TextAlignmentOptions.Center;
+            label.raycastTarget = false;
+            var font = PopupFont();
+            if (font != null) label.font = font;
+
+            Set(hey, "bubble", (RectTransform)bubble.transform);
+            Set(hey, "label", label);
+            Set(hey, "warningRing", ring);
+            Set(hey, "warnArea", area);
+            Set(hey, "wave", wave);
+            SaveNew(root, HEY_PREFAB);
+        }
+
+        private static void CreateMini()
+        {
+            var inst = InstantiateVariantSource(ENEMY_BASE, "MiniBuddy");
+            var mini = GetOrAdd<MiniBuddyEnemy>(inst);
+            Set(mini, "data", AssetDatabase.LoadAssetAtPath<EnemyDataSO>(MINI_DATA));
+            Set(mini, "rangeLayer", RANGE_LAYER);
+            Set(mini, "_rangeOffset", new Vector2(20f, 20f));
+            Set(mini, "contactRange", 36f);
+            SetLook(inst, new Vector2(48f, 48f), new Color(0.9f, 0.8f, 1f, 1f));
+            SaveVariant(inst, MINI_PREFAB);
+        }
+
+        private static void CreateBoss()
+        {
+            var inst = InstantiateVariantSource(ENEMY_BASE, "BonziBoss");
+            var boss = GetOrAdd<BonziBoss>(inst);
+            Set(boss, "data", AssetDatabase.LoadAssetAtPath<EnemyDataSO>(BOSS_DATA));
+            Set(boss, "rangeLayer", RANGE_LAYER);
+            Set(boss, "_rangeOffset", new Vector2(60f, 70f));
+            SetLook(inst, new Vector2(120f, 140f), Color.white);
+
+            var patterns = inst.transform.Find("Patterns");
+            if (patterns == null)
+            {
+                patterns = new GameObject("Patterns", typeof(RectTransform)).transform;
+                patterns.SetParent(inst.transform, false);
+            }
+            var go = patterns.gameObject;
+            var runner = GetOrAdd<BonziPatternRunner>(go);
+            Set(runner, "settings", AssetDatabase.LoadAssetAtPath<BonziPatternSettingsSO>(PATTERN_SETTINGS));
+            Set(runner, "dangerSource", (int)VirusEnum.BonziBuddy);
+
+            Set(GetOrAdd<AdPopupPattern>(go), "popupPrefab", AssetDatabase.LoadAssetAtPath<AdPopup>(AD_PREFAB));
+            Set(GetOrAdd<BananaPattern>(go), "bananaPrefab", AssetDatabase.LoadAssetAtPath<Projectile>(BANANA_PREFAB));
+            Set(GetOrAdd<HeyShockwavePattern>(go), "wavePrefab", AssetDatabase.LoadAssetAtPath<HeyShockwave>(HEY_PREFAB));
+            Set(GetOrAdd<MiniBuddyPattern>(go), "buddyPrefab", AssetDatabase.LoadAssetAtPath<MiniBuddyEnemy>(MINI_PREFAB));
+
+            SaveVariant(inst, BOSS_PREFAB);
+        }
+
+        private static void SetLook(GameObject inst, Vector2 size, Color color)
+        {
+            ((RectTransform)inst.transform).sizeDelta = size;
+            var image = Find<Image>(inst, "Image");
+            if (image != null)
+            {
+                image.rectTransform.sizeDelta = size;
+                image.sprite = LoadSprite(BONZI_SPRITE);
+                image.color = color;
+                image.preserveAspect = true;
+            }
+            SetBoxCollider(inst, size * 0.8f);
+        }
+
+        #endregion
+
+        #region Scene
+
+        [MenuItem("SUNFISHH/Stage2/3. Setup CombatSYS2")]
+        public static void SetupScene()
+        {
+            var scene = EditorSceneManager.GetActiveScene();
+            if (scene.name != "CombatSYS2")
+            {
+                Debug.LogWarning("[StageTwoSetup] CombatSYS2 씬을 열고 실행하세요");
+                return;
+            }
+
+            var flow = Object.FindAnyObjectByType<StageFlow>(FindObjectsInactive.Include);
+            if (flow == null)
+            {
+                Debug.LogWarning("[StageTwoSetup] StageFlow 없음");
+                return;
+            }
+
+            var settings = AssetDatabase.LoadAssetAtPath<StageSettingsSO>(STAGE_SETTINGS);
+            int bonzi = (int)VirusEnum.BonziBuddy;
+            Set(flow, "settings", settings);
+            Set(flow, "bossPrefab", AssetDatabase.LoadAssetAtPath<BonziBoss>(BOSS_PREFAB));
+            Set(flow, "dangerSource", bonzi);
+            Set(flow, "startOnPlay", false);
+            Set(flow, "useVirusManagerDanger", true);
+            Set(flow, "intro", null); // 스테이지1 인트로(창 펼치기·Noblox 위장) 안 씀
+
+            var objectSpawner = Object.FindAnyObjectByType<BattleObjectSpawner>(FindObjectsInactive.Include);
+            if (objectSpawner != null) Set(objectSpawner, "settings", settings);
+
+            var combat = Object.FindAnyObjectByType<StageCombat>(FindObjectsInactive.Include);
+            if (combat != null) Set(combat, "stage", 2);
+
+            var danger = Object.FindAnyObjectByType<VirusDangerController>(FindObjectsInactive.Include);
+            if (danger != null) Set(danger, "dangerSource", bonzi);
+
+            foreach (var spawner in Object.FindObjectsByType<EnemySpawner>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+                Set(spawner, "dangerSource", bonzi);
+
+            PlaceBossSpawnPoint(flow);
+            SetupBridge(flow);
+
+            EditorSceneManager.MarkSceneDirty(scene);
+            EditorSceneManager.SaveScene(scene);
+            Debug.Log("[StageTwoSetup] CombatSYS2 구성 완료");
+        }
+
+        // 가장 오른쪽 아래 창의 오른쪽 아래
+        private static void PlaceBossSpawnPoint(StageFlow flow)
+        {
+            var list = new SerializedObject(flow).FindProperty("spawners");
+            EnemySpawner best = null;
+            float bestScore = float.MinValue;
+            for (int i = 0; i < list.arraySize; ++i)
+            {
+                var spawner = list.GetArrayElementAtIndex(i).objectReferenceValue as EnemySpawner;
+                if (spawner == null || spawner.WindowRange == null) continue;
+                Vector2 c = AbstractAgent.GetWorldRect(spawner.WindowRange).center;
+                if (c.x - c.y <= bestScore) continue;
+                bestScore = c.x - c.y;
+                best = spawner;
+            }
+            if (best == null) return;
+
+            var point = EnsureBossSpawnPoint(best);
+            Rect r = AbstractAgent.GetWorldRect(best.WindowRange);
+            point.position = new Vector3(r.xMax - r.width * 0.15f, r.yMin + r.height * 0.2f, point.position.z);
+            Set(flow, "bossSpawnPoint", point);
+        }
+
+        // 감염 화면(붉은 화면 + "죽을 시간이다!!") + StageTwoBridge
+        private static void SetupBridge(StageFlow flow)
+        {
+            var bridge = Object.FindAnyObjectByType<StageTwoBridge>(FindObjectsInactive.Include);
+            if (bridge == null)
+            {
+                var go = new GameObject("StageTwoInfection", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler),
+                    typeof(GraphicRaycaster), typeof(CanvasGroup)) { layer = 5 };
+                Undo.RegisterCreatedObjectUndo(go, "StageTwoInfection");
+
+                var canvas = go.GetComponent<Canvas>();
+                canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+                canvas.sortingOrder = 200;
+                var scaler = go.GetComponent<CanvasScaler>();
+                scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+                scaler.referenceResolution = REF_SCREEN;
+                scaler.matchWidthOrHeight = 0.5f;
+                var group = go.GetComponent<CanvasGroup>();
+                group.alpha = 0f;
+                group.blocksRaycasts = false;
+
+                StretchImage("Red", go.transform, new Color(0.75f, 0f, 0f, 0.55f), true);
+
+                var message = NewUI("Message", go.transform, new Vector2(1600f, 220f)).AddComponent<TextMeshProUGUI>();
+                message.text = "죽을 시간이다!!";
+                message.fontSize = 140f;
+                message.fontStyle = FontStyles.Bold;
+                message.color = new Color(1f, 0.15f, 0.15f, 1f);
+                message.alignment = TextAlignmentOptions.Center;
+                message.raycastTarget = false;
+                var font = PopupFont();
+                if (font != null) message.font = font;
+
+                bridge = go.AddComponent<StageTwoBridge>();
+                Set(bridge, "redScreen", group);
+                Set(bridge, "message", message);
+            }
+            Set(bridge, "flow", flow);
+            Set(bridge, "channel", AssetDatabase.LoadAssetAtPath<EventChannelSO>(CHANNEL));
+        }
+
+        #endregion
+
+        #region Util
+
+        private static Image CreateImage(string objName, Transform parent, Vector2 size, Sprite sprite, Color color)
+        {
+            var image = NewUI(objName, parent, size).AddComponent<Image>();
+            image.sprite = sprite;
+            image.color = color;
+            image.raycastTarget = false;
+            return image;
+        }
+
+        private static Image StretchImage(string objName, Transform parent, Color color, bool raycast)
+        {
+            var image = CreateImage(objName, parent, Vector2.zero, null, color);
+            var rt = image.rectTransform;
+            rt.anchorMin = Vector2.zero;
+            rt.anchorMax = Vector2.one;
+            rt.offsetMin = rt.offsetMax = Vector2.zero;
+            image.raycastTarget = raycast;
+            return image;
+        }
+
+        private static TMP_FontAsset PopupFont()
+        {
+            var popup = AssetDatabase.LoadAssetAtPath<GameObject>(MEMZ_POPUP);
+            var text = popup != null ? popup.GetComponentInChildren<TMP_Text>(true) : null;
+            return text != null ? text.font : null;
+        }
+
+        private static Sprite LoadSprite(string path) => AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>().FirstOrDefault();
+
+        private static T FindDeep<T>(GameObject root, string objName) where T : Component
+        {
+            var t = root.GetComponentsInChildren<Transform>(true).FirstOrDefault(c => c.name == objName);
+            return t != null ? t.GetComponent<T>() : null;
+        }
+
+        // stretch 앵커면 REF_SCREEN 기준 크기로 바꿔 가운데 기준 고정 크기로
+        private static void FixCenter(RectTransform rt)
+        {
+            Vector2 size = rt.anchorMin == rt.anchorMax ? rt.sizeDelta : REF_SCREEN * (rt.anchorMax - rt.anchorMin) + rt.sizeDelta;
+            rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0.5f, 0.5f);
+            rt.sizeDelta = size;
+            rt.anchoredPosition3D = Vector3.zero;
+        }
+
+        private static void SaveNew(GameObject root, string path)
+        {
+            EnsureDir(path);
+            PrefabUtility.SaveAsPrefabAsset(root, path);
+            Object.DestroyImmediate(root);
+        }
+
+        private static void SetBoxCollider(GameObject go, Vector2 size)
+        {
+            var poly = go.GetComponent<PolygonCollider2D>();
+            if (poly == null) return;
+            Vector2 h = size * 0.5f;
+            poly.pathCount = 1;
+            poly.SetPath(0, new[] { new Vector2(-h.x, -h.y), new Vector2(h.x, -h.y), new Vector2(h.x, h.y), new Vector2(-h.x, h.y) });
+        }
+
+        #endregion
+    }
+}
