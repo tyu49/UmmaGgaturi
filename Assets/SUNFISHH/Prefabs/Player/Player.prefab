@@ -313,6 +313,8 @@ GameObject:
   - component: {fileID: 3533710926778073285}
   - component: {fileID: 2854430624368806701}
   - component: {fileID: 5159821806300153129}
+  - component: {fileID: 106632647924872322}
+  - component: {fileID: 5238140298985046368}
   m_Layer: 5
   m_Name: Player
   m_TagString: Player
@@ -474,6 +476,23 @@ MonoBehaviour:
   settings: {fileID: 11400000, guid: bc526b2a9b54dfb4d98fe2919a2f4c1e, type: 2}
   levelText: {fileID: 6062892856424191153}
   levelTextColor: {r: 0, g: 0.94, b: 1, a: 1}
+--- !u!114 &106632647924872322
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6484264094380779984}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 07e2d0aabc2ef02489686abb05dcf66c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SUNFISHH.Scripts.Feedback.DashAfterImageFx
+  source: {fileID: 3563420689178375768}
+  interval: 0.03
+  lifetime: 0.2
+  color: {r: 0.4, g: 1, b: 0.7, a: 1}
+  alpha: 0.5
 --- !u!1 &7021137395357696529
 GameObject:
   m_ObjectHideFlags: 0
@@ -597,3 +616,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b67525d3b9434f9eb2ba67c3c8ee140b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SUNFISHH.Scripts.Player.AgentRenderer
+--- !u!114 &5238140298985046368
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6484264094380779984}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b1ddc53942146b047be27cfc27a290e3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SUNFISHH.Scripts.Player.WindowCursor
+  margin: 8

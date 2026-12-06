@@ -77,7 +77,7 @@ namespace SUNFISHH.Scripts.Player.Weapon
 
             foreach (var col in Physics2D.OverlapCircleAll(transform.position, _attackRange, _whatIsEnemy))
             {
-                if (!col.TryGetComponent(out AbstractEnemy enemy) || enemy.IsDead) continue;
+                if (!col.TryGetComponent(out AbstractEnemy enemy) || enemy.IsDead || !enemy.CanBeDamagedBy(VaccineType.Clone)) continue;
                 if (!rect.Contains(enemy.transform.position)) continue;
 
                 float sqr = (enemy.transform.position - transform.position).sqrMagnitude;

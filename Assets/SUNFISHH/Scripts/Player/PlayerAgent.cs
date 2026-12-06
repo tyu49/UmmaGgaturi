@@ -43,6 +43,12 @@ namespace SUNFISHH.Scripts.Player
         private float _availableDashTime;
         public bool IsDashing { get; private set; }
 
+        [Header("Right Click")]
+        [SerializeField] private bool _rightClickDash = true; // false면 우클릭을 대시 대신 이벤트로 넘김
+        public bool RightClickDash { get => _rightClickDash; set => _rightClickDash = value; }
+        public event Action RightClickPressed;
+        public event Action RightClickReleased;
+
         [Header("Hit")]
         [SerializeField] private float _knockbackDistance = 40f;
         [SerializeField] private float _knockbackDuration = 0.12f;
@@ -59,6 +65,11 @@ namespace SUNFISHH.Scripts.Player
 
         public event Action Defeated;
         public bool InputLocked { get; set; }
+
+        private int _windowMoveLock;
+        public bool WindowMoveLocked => _windowMoveLock > 0;
+        public void LockWindowMove() => _windowMoveLock++;
+        public void UnlockWindowMove() => _windowMoveLock = Mathf.Max(0, _windowMoveLock - 1);
 
         protected override void Awake()
         {
@@ -137,6 +148,8 @@ namespace SUNFISHH.Scripts.Player
                 return;
             }
 
+            if (!_rightClickDash) HandleRightClick();
+
             for (int i = 0; i < _weaponKeys.Length; i++)
             {
                 if (Keyboard.current[_weaponKeys[i]].wasPressedThisFrame)
@@ -159,8 +172,15 @@ namespace SUNFISHH.Scripts.Player
 
         private bool IsDashPressed()
         {
-            return Mouse.current.rightButton.wasPressedThisFrame
+            return (_rightClickDash && Mouse.current.rightButton.wasPressedThisFrame)
                    || Keyboard.current.shiftKey.wasPressedThisFrame;
+        }
+
+        private void HandleRightClick()
+        {
+            var mouse = Mouse.current;
+            if (mouse.rightButton.wasPressedThisFrame) RightClickPressed?.Invoke();
+            if (mouse.rightButton.wasReleasedThisFrame) RightClickReleased?.Invoke();
         }
 
         private void TryDash()
@@ -278,7 +298,9 @@ namespace SUNFISHH.Scripts.Player
         {
             _curRange = next;
             moveCompo.StopKnockback();
-            moveCompo.SetPosition(ClampInRect(GetWorldRect(next), transform.position));
+            Vector2 center = GetWorldRect(next).center;
+            moveCompo.SetPosition(center);
+            Mouse.current?.WarpCursorPosition(RectTransformUtility.WorldToScreenPoint(null, center));
 
             var window = next.GetComponentInParent<AbstractWindow>();
             if (window != null) window.BringToFront();
@@ -286,6 +308,7 @@ namespace SUNFISHH.Scripts.Player
 
         private void KeyBoardValue()
         {
+            if (WindowMoveLocked) return;
             if (Keyboard.current.wKey.wasPressedThisFrame)
             {
                 TryChangeRange(Vector2.up);
@@ -313,8 +336,7 @@ namespace SUNFISHH.Scripts.Player
         {
             TakeDamage(damage, enemy.transform.position, enemy.Data);
         }
-
-        // 시그니처 감소 적용
+        
         public void TakeDamage(int damage, Vector2 hitFrom, EnemyDataSO source)
         {
             if (source != null && damage > 0)

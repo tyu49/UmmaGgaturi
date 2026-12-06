@@ -76,6 +76,7 @@ namespace SUNFISHH.Scripts.Player.Weapon
         
         public static void DealDamage(AbstractEnemy enemy, float damage, Vector2 hitFrom, VaccineType type, bool interrupt = true)
         {
+            if (!enemy.CanBeDamagedBy(type)) return;
             damage *= UpgradeManager.AttackMultiplier * SignatureAnalyzer.DamageMultiplierOf(enemy.Data);
             bool isWeak = type != VaccineType.None && enemy.Data != null && enemy.Data.Weakness == type;
             enemy.TakeDamage(isWeak ? damage * WEAKNESS_MULTIPLIER : damage, hitFrom, interrupt, isWeak);
@@ -100,8 +101,7 @@ namespace SUNFISHH.Scripts.Player.Weapon
             float scale = rt.parent != null ? Mathf.Max(rt.parent.lossyScale.x, 0.0001f) : 1f;
             rt.sizeDelta = worldSize / scale;
         }
-
-        // from → to 를 잇는 막대
+        
         public static void SetLine(RectTransform rt, Vector2 from, Vector2 to, float width)
         {
             Vector2 diff = to - from;

@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 1200000000000000003}
   - component: {fileID: 1200000000000000004}
   - component: {fileID: 1200000000000000005}
+  - component: {fileID: 2751891690214186980}
   m_Layer: 5
   m_Name: CloneShot
   m_TagString: Untagged
@@ -88,3 +89,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 76170fb2e5de45a4fb4484a46e324f28, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SUNFISHH.Scripts.Player.Weapon.Projectile
+--- !u!114 &2751891690214186980
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1200000000000000001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e48e0e70ba8a21479e2eecf22b34cc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SUNFISHH.Scripts.Feedback.FollowFx
+  prefab: {fileID: 5848435822185989759, guid: 4aae8818605e0604e97c99c2291c6e80, type: 3}
+  scale: 1
+  offset: {x: 0, y: 0}
+  alignToMove: 1
+  hideGraphic: 1
+  endPrefab: {fileID: 0}
+  endScale: 1

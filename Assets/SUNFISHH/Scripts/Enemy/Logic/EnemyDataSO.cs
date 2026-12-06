@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace SUNFISHH.Scripts.Enemy
 {
-    [CreateAssetMenu(fileName = "EnemyData", menuName = "CJY/EnemyData", order = 0)]
+    [CreateAssetMenu(fileName = "EnemyData", menuName = "SUNFISHH/EnemyData", order = 0)]
     public class EnemyDataSO : ScriptableObject
     {
         [field: Header("Info")]

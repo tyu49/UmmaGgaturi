@@ -1,68 +1,5 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1001 &2725954057365962751
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 8134871763246341097, guid: dd414aadb22d76545937d23cb2898687, type: 3}
-      propertyPath: m_Name
-      value: RepelError
-      objectReference: {fileID: 0}
-    - target: {fileID: 9116363727459467825, guid: dd414aadb22d76545937d23cb2898687, type: 3}
-      propertyPath: m_Sprite
-      value: 
-      objectReference: {fileID: 21300000, guid: 0da08f02ef9567744ad72f7529555c32, type: 3}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: 336817182667451734, guid: dd414aadb22d76545937d23cb2898687, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1855469428285024346}
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 8134871763246341097, guid: dd414aadb22d76545937d23cb2898687, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 3261678681501783030}
-  m_SourcePrefab: {fileID: 100100000, guid: dd414aadb22d76545937d23cb2898687, type: 3}
---- !u!1 &6138500854718817302 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 8134871763246341097, guid: dd414aadb22d76545937d23cb2898687, type: 3}
-  m_PrefabInstance: {fileID: 2725954057365962751}
-  m_PrefabAsset: {fileID: 0}
---- !u!224 &2411701466792268457 stripped
-RectTransform:
-  m_CorrespondingSourceObject: {fileID: 336817182667451734, guid: dd414aadb22d76545937d23cb2898687, type: 3}
-  m_PrefabInstance: {fileID: 2725954057365962751}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &3261678681501783030
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6138500854718817302}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 97f38d178349bd64d8b8c6b0e1df01c5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SUNFISHH.Scripts.Enemy.RepelErrorEnemy
-  _rangeOffset: {x: 30, y: 30}
-  data: {fileID: 11400000, guid: 5dcb394d5a7bb8863122738f4eb887b9, type: 2}
-  rangeLayer:
-    serializedVersion: 2
-    m_Bits: 1024
-  initOnStart: 0
-  hitFeedback: {fileID: 0}
-  deadFeedback: {fileID: 0}
-  healFeedback: {fileID: 0}
-  waveWindup: 0.5
-  waveTime: 0.3
-  pushDistance: 120
-  pushDuration: 0.2
-  waveVisual: {fileID: 1855469428285024346}
 --- !u!1 &3162264974412715035
 GameObject:
   m_ObjectHideFlags: 0
@@ -138,3 +75,79 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!1001 &2725954057365962751
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1176851772460788618, guid: dd414aadb22d76545937d23cb2898687, type: 3}
+      propertyPath: windup
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1176851772460788618, guid: dd414aadb22d76545937d23cb2898687, type: 3}
+      propertyPath: actionFx
+      value: 
+      objectReference: {fileID: 3015441453832286330, guid: 9a79a01ae68cbc44cab4643d411d2039, type: 3}
+    - target: {fileID: 1176851772460788618, guid: dd414aadb22d76545937d23cb2898687, type: 3}
+      propertyPath: actionScale
+      value: 0.52380955
+      objectReference: {fileID: 0}
+    - target: {fileID: 1176851772460788618, guid: dd414aadb22d76545937d23cb2898687, type: 3}
+      propertyPath: actionFollow
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8134871763246341097, guid: dd414aadb22d76545937d23cb2898687, type: 3}
+      propertyPath: m_Name
+      value: RepelError
+      objectReference: {fileID: 0}
+    - target: {fileID: 9116363727459467825, guid: dd414aadb22d76545937d23cb2898687, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 0da08f02ef9567744ad72f7529555c32, type: 3}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 336817182667451734, guid: dd414aadb22d76545937d23cb2898687, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1855469428285024346}
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8134871763246341097, guid: dd414aadb22d76545937d23cb2898687, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3261678681501783030}
+  m_SourcePrefab: {fileID: 100100000, guid: dd414aadb22d76545937d23cb2898687, type: 3}
+--- !u!224 &2411701466792268457 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 336817182667451734, guid: dd414aadb22d76545937d23cb2898687, type: 3}
+  m_PrefabInstance: {fileID: 2725954057365962751}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &6138500854718817302 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8134871763246341097, guid: dd414aadb22d76545937d23cb2898687, type: 3}
+  m_PrefabInstance: {fileID: 2725954057365962751}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &3261678681501783030
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6138500854718817302}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 97f38d178349bd64d8b8c6b0e1df01c5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SUNFISHH.Scripts.Enemy.RepelErrorEnemy
+  _rangeOffset: {x: 30, y: 30}
+  data: {fileID: 11400000, guid: 5dcb394d5a7bb8863122738f4eb887b9, type: 2}
+  rangeLayer:
+    serializedVersion: 2
+    m_Bits: 1024
+  initOnStart: 0
+  waveWindup: 0.5
+  waveTime: 0.3
+  waveVisual: {fileID: 1855469428285024346}
+  pushDistance: 120
+  pushDuration: 0.2

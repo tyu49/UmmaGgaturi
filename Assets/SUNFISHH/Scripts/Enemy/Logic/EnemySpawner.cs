@@ -29,18 +29,18 @@ namespace SUNFISHH.Scripts.Enemy
         [Header("Danger")]
         [SerializeField] private VirusEnum dangerSource = VirusEnum.MEMEZ;
         [SerializeField] private float maxDanger = 100f;
-        [SerializeField, Range(0f, 1f)] private float testDanger01; // VirusManager 없을 때 사용
+        [SerializeField, Range(0f, 1f)] private float testDanger01; 
 
-        [SerializeField] private float maxDamageRate = 1.5f; // 위험도 최대일 때 공격력 배율
-        [SerializeField] private float minCoolTimeRate = 0.7f; // 위험도 최대일 때 공격 간격 배율
+        [SerializeField] private float maxDamageRate = 1.5f; 
+        [SerializeField] private float minCoolTimeRate = 0.7f;
 
         [Header("Spawn")]
         [SerializeField] private int startCount = 1;
-        [SerializeField] private int maxCount = 20; // 증식 포함 모든 종류 합친 최대 수
-        [SerializeField] private int minTargetCount = 1; // 위험도 0일 때 유지할 수
-        [SerializeField] private int maxTargetCount = 8; // 위험도 최대일 때 유지할 수
-        [SerializeField] private float spawnInterval = 3f; // 위험도 0일 때 간격
-        [SerializeField] private float minSpawnInterval = 0.8f; // 위험도 최대일 때 간격
+        [SerializeField] private int maxCount = 20; 
+        [SerializeField] private int minTargetCount = 1; 
+        [SerializeField] private int maxTargetCount = 8; 
+        [SerializeField] private float spawnInterval = 3f; 
+        [SerializeField] private float minSpawnInterval = 0.8f; 
         [SerializeField] private float proliferateOffset = 30f;
 
         private readonly Dictionary<AbstractEnemy, PoolManager<AbstractEnemy>> _pools = new();
@@ -63,6 +63,84 @@ namespace SUNFISHH.Scripts.Enemy
         }
 
         public int TargetCount => Mathf.Min(maxCount, Mathf.RoundToInt(Mathf.Lerp(minTargetCount, maxTargetCount, Danger01)));
+
+        public BoxCollider2D WindowRange => windowRange;
+        public IReadOnlyList<AbstractEnemy> Alive => _alive;
+
+        private int _baseStartCount = -1;
+        private int _baseMaxCount;
+        private int _baseMinTargetCount;
+        private int _baseMaxTargetCount;
+        
+        public void Configure(SpawnEntry[] entries, float countRate)
+        {
+            if (entries != null && entries.Length > 0) enemies = entries;
+            if (_baseStartCount < 0)
+            {
+                _baseStartCount = startCount;
+                _baseMaxCount = maxCount;
+                _baseMinTargetCount = minTargetCount;
+                _baseMaxTargetCount = maxTargetCount;
+            }
+
+            countRate = Mathf.Max(0f, countRate);
+            startCount = Mathf.RoundToInt(_baseStartCount * countRate);
+            maxCount = Mathf.Max(1, Mathf.RoundToInt(_baseMaxCount * countRate));
+            minTargetCount = Mathf.RoundToInt(_baseMinTargetCount * countRate);
+            maxTargetCount = Mathf.Max(minTargetCount, Mathf.RoundToInt(_baseMaxTargetCount * countRate));
+        }
+
+        public AbstractEnemy SpawnRandomApart(float minDistance, int tries = 10)
+        {
+            var enemy = SpawnRandom();
+            if (enemy != null) PlaceApart(enemy, minDistance, tries);
+            return enemy;
+        }
+        
+        public void PlaceApart(AbstractEnemy enemy, float minDistance, int tries = 10)
+        {
+            float sqr = minDistance * minDistance;
+            Vector2 best = enemy.transform.position;
+            float bestSqr = -1f;
+
+            for (int i = 0; i < tries; ++i)
+            {
+                Vector2 pos = enemy.RandomPointInRange();
+                float near = NearestAliveSqr(pos, enemy);
+                if (near >= sqr)
+                {
+                    best = pos;
+                    break;
+                }
+                if (near <= bestSqr) continue;
+                bestSqr = near;
+                best = pos;
+            }
+            enemy.SetPosition(best);
+        }
+
+        private float NearestAliveSqr(Vector2 pos, AbstractEnemy self)
+        {
+            float best = float.MaxValue;
+            foreach (var e in _alive)
+            {
+                if (e == null || e == self) continue;
+                best = Mathf.Min(best, ((Vector2)e.transform.position - pos).sqrMagnitude);
+            }
+            return best;
+        }
+        
+        public void StopAndClear()
+        {
+            enabled = false;
+            _alive.RemoveAll(e => e == null);
+            foreach (var enemy in _alive.ToArray())
+            {
+                if (enemy.IsDead || enemy.StateMachine == null) continue;
+                enemy.ProliferateRequested -= OnProliferateRequested;
+                enemy.SelfDestruct();
+            }
+        }
 
         private void Start()
         {
@@ -165,13 +243,12 @@ namespace SUNFISHH.Scripts.Enemy
             if (!_pools.TryGetValue(entry.prefab, out var pool))
             {
                 pool = new PoolManager<AbstractEnemy>();
-                pool.SetPool(entry.prefab, 0, spawnParent); // [수정] 프리팹만 등록 (미리 생성 X)
+                pool.SetPool(entry.prefab, 0, spawnParent); 
                 _pools.Add(entry.prefab, pool);
             }
-
-            // [삭제] pool.SetPool(entry.prefab, entry.prewarm, spawnParent);  <- 소환할 때마다 호출돼서 오브젝트가 계속 늘어남
+            
             var enemy = pool.GetPoolItem();
-            enemy.gameObject.SetActive(true); // [추가] PoolManager.GetPoolItem은 꺼진 채로 돌려줌 -> 이게 소환 안 되던 원인
+            enemy.gameObject.SetActive(true); 
             enemy.transform.SetParent(spawnParent, false);
             enemy.SetDespawnHandler(pool.Return);   
             enemy.Init(windowRange, target);
@@ -195,13 +272,12 @@ namespace SUNFISHH.Scripts.Enemy
                 if (e != null && e.Data == data) count++;
             return count;
         }
-
-        // 같은 종류를 원본 근처에 1마리 추가
+        
         private void OnProliferateRequested(AbstractEnemy origin)
         {
             if (_player != null && _player.IsDead) return;
             if (!_entryIndex.TryGetValue(origin, out int index)) return;
-            if (origin.IsDead) _alive.Remove(origin); // 사망 분열은 자기 자리 비우고 계산
+            if (origin.IsDead) _alive.Remove(origin); 
 
             var clone = SpawnByIndex(index);
             if (clone == null) return;
@@ -228,8 +304,7 @@ namespace SUNFISHH.Scripts.Enemy
                 pick -= e.weight;
                 if (pick <= 0f) return i;
             }
-
-            // 부동소수 오차로 끝까지 온 경우 마지막 유효 항목
+            
             for (int i = enemies.Length - 1; i >= 0; --i)
                 if (enemies[i] != null && enemies[i].prefab != null && enemies[i].weight > 0f) return i;
             return -1;

@@ -1,69 +1,5 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1001 &1880573920822211020
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 8134871763246341097, guid: dd414aadb22d76545937d23cb2898687, type: 3}
-      propertyPath: m_Name
-      value: OverloadError
-      objectReference: {fileID: 0}
-    - target: {fileID: 9116363727459467825, guid: dd414aadb22d76545937d23cb2898687, type: 3}
-      propertyPath: m_Sprite
-      value: 
-      objectReference: {fileID: 21300000, guid: e51065e419be9f34c88a09c052971ee2, type: 3}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: 336817182667451734, guid: dd414aadb22d76545937d23cb2898687, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 3103785146817602234}
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 8134871763246341097, guid: dd414aadb22d76545937d23cb2898687, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 3693608367568872022}
-  m_SourcePrefab: {fileID: 100100000, guid: dd414aadb22d76545937d23cb2898687, type: 3}
---- !u!1 &7709593842921499173 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 8134871763246341097, guid: dd414aadb22d76545937d23cb2898687, type: 3}
-  m_PrefabInstance: {fileID: 1880573920822211020}
-  m_PrefabAsset: {fileID: 0}
---- !u!224 &2212878704141180058 stripped
-RectTransform:
-  m_CorrespondingSourceObject: {fileID: 336817182667451734, guid: dd414aadb22d76545937d23cb2898687, type: 3}
-  m_PrefabInstance: {fileID: 1880573920822211020}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &3693608367568872022
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7709593842921499173}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 229d06cbb34eec14d9d8f9a64f885852, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SUNFISHH.Scripts.Enemy.OverloadErrorEnemy
-  _rangeOffset: {x: 30, y: 30}
-  data: {fileID: 11400000, guid: 5e80a07721b9d386d5daf6431b8d7c6f, type: 2}
-  rangeLayer:
-    serializedVersion: 2
-    m_Bits: 1024
-  initOnStart: 0
-  hitFeedback: {fileID: 0}
-  deadFeedback: {fileID: 0}
-  healFeedback: {fileID: 0}
-  dashWindup: 1
-  dashSpeed: 900
-  dashTime: 0.3
-  contactRange: 40
-  indicatorWidth: 6
-  dashIndicator: {fileID: 3103785146817602234}
 --- !u!1 &286874442052970495
 GameObject:
   m_ObjectHideFlags: 0
@@ -139,3 +75,92 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!1001 &1880573920822211020
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1176851772460788618, guid: dd414aadb22d76545937d23cb2898687, type: 3}
+      propertyPath: hitFx
+      value: 
+      objectReference: {fileID: 4922220308749750189, guid: cb789a690796be34a96d529c192e4e0a, type: 3}
+    - target: {fileID: 1176851772460788618, guid: dd414aadb22d76545937d23cb2898687, type: 3}
+      propertyPath: windup
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1176851772460788618, guid: dd414aadb22d76545937d23cb2898687, type: 3}
+      propertyPath: windupScale
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1176851772460788618, guid: dd414aadb22d76545937d23cb2898687, type: 3}
+      propertyPath: hitScale
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1176851772460788618, guid: dd414aadb22d76545937d23cb2898687, type: 3}
+      propertyPath: actionFx
+      value: 
+      objectReference: {fileID: 4926552752495424955, guid: 2d2d52b6a556f7643b9c7c2591a1f1b5, type: 3}
+    - target: {fileID: 1176851772460788618, guid: dd414aadb22d76545937d23cb2898687, type: 3}
+      propertyPath: windupFx
+      value: 
+      objectReference: {fileID: 7631648875264903940, guid: ae6d66671a3696d4d972ec5bda5ac6d0, type: 3}
+    - target: {fileID: 1176851772460788618, guid: dd414aadb22d76545937d23cb2898687, type: 3}
+      propertyPath: actionFaceTarget
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8134871763246341097, guid: dd414aadb22d76545937d23cb2898687, type: 3}
+      propertyPath: m_Name
+      value: OverloadError
+      objectReference: {fileID: 0}
+    - target: {fileID: 9116363727459467825, guid: dd414aadb22d76545937d23cb2898687, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: e51065e419be9f34c88a09c052971ee2, type: 3}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 336817182667451734, guid: dd414aadb22d76545937d23cb2898687, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3103785146817602234}
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8134871763246341097, guid: dd414aadb22d76545937d23cb2898687, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3693608367568872022}
+  m_SourcePrefab: {fileID: 100100000, guid: dd414aadb22d76545937d23cb2898687, type: 3}
+--- !u!224 &2212878704141180058 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 336817182667451734, guid: dd414aadb22d76545937d23cb2898687, type: 3}
+  m_PrefabInstance: {fileID: 1880573920822211020}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &7709593842921499173 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8134871763246341097, guid: dd414aadb22d76545937d23cb2898687, type: 3}
+  m_PrefabInstance: {fileID: 1880573920822211020}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &3693608367568872022
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7709593842921499173}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 229d06cbb34eec14d9d8f9a64f885852, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SUNFISHH.Scripts.Enemy.OverloadErrorEnemy
+  _rangeOffset: {x: 30, y: 30}
+  data: {fileID: 11400000, guid: 5e80a07721b9d386d5daf6431b8d7c6f, type: 2}
+  rangeLayer:
+    serializedVersion: 2
+    m_Bits: 1024
+  initOnStart: 0
+  dashWindup: 1
+  dashSpeed: 900
+  dashTime: 0.3
+  contactRange: 40
+  dashIndicator: {fileID: 3103785146817602234}
+  indicatorWidth: 6

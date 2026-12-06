@@ -236,6 +236,7 @@ GameObject:
   - component: {fileID: 5632006330532773349}
   - component: {fileID: 2976644070294053567}
   - component: {fileID: 2748284016884590313}
+  - component: {fileID: 1176851772460788618}
   m_Layer: 12
   m_Name: Enemy
   m_TagString: Untagged
@@ -345,6 +346,34 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SUNFISHH.Scripts.Status.StatusVisual
   statusType: 3
   visual: {fileID: 4250801555995578589}
+--- !u!114 &1176851772460788618
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8134871763246341097}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f194026c851f79498d2a2fa63efc2a6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SUNFISHH.Scripts.Feedback.EnemyStateFx
+  windup: 0
+  windupFx: {fileID: 0}
+  windupScale: 1
+  actionFx: {fileID: 0}
+  actionScale: 1
+  actionFollow: 1
+  actionFaceTarget: 0
+  hitFx: {fileID: 0}
+  hitScale: 1
+  explodeFx: {fileID: 0}
+  explodeScale: 1
+  aliveFx: {fileID: 0}
+  aliveScale: 1
+  statusType: 3
+  statusFx: {fileID: 733638807143162478, guid: af1fea1e2d825dd46a106efed739f9a2, type: 3}
+  statusScale: 1
 --- !u!1 &8421868452272712236
 GameObject:
   m_ObjectHideFlags: 0
@@ -422,6 +451,7 @@ GameObject:
   - component: {fileID: 7634304222286162613}
   - component: {fileID: 3020974693608390657}
   - component: {fileID: 3879325071743245636}
+  - component: {fileID: 21404344792050863}
   m_Layer: 12
   m_Name: HitFeedback
   m_TagString: Untagged
@@ -497,3 +527,21 @@ MonoBehaviour:
   critPrefix: Crit
   critColor: {r: 0.0154683115, g: 0, b: 0.6981132, a: 1}
   critScale: 1.6
+--- !u!114 &21404344792050863
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8993903423401876835}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e49e69eb68bd9944d89ee21101447e3b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SUNFISHH.Scripts.Feedback.EffectSpawnFeedback
+  prefab: {fileID: 7753129530764429959, guid: a5302da31b64a0541828a5e07ca6ebd4, type: 3}
+  offset: {x: 0, y: 0}
+  faceTarget: 0
+  scale: 1
+  follow: 0
+  life: 0

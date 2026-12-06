@@ -583,8 +583,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SUNFISHH.Scripts.UI.UpgradeCard
   button: {fileID: 3510853502699945574}
   group: {fileID: 6408029210777588837}
-  border: {fileID: 5282957838043659237}
-  icon: {fileID: 211028538646534349}
+  border: {fileID: 211028538646534349}
+  icon: {fileID: 7359499730500315096}
   keyText: {fileID: 1226897609649886302}
   titleText: {fileID: 9172617795182067598}
   descText: {fileID: 4536590744844334065}
@@ -864,7 +864,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 120, y: 120}
+  m_SizeDelta: {x: 200, y: 110}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5359243037770769823
 CanvasRenderer:
@@ -881,7 +881,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5478122275927932663}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 

@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 1300000000000000003}
   - component: {fileID: 1300000000000000004}
   - component: {fileID: 1300000000000000005}
+  - component: {fileID: 210668716909932849}
   m_Layer: 5
   m_Name: FirewallWall
   m_TagString: Untagged
@@ -95,6 +96,23 @@ MonoBehaviour:
   _image: {fileID: 1300000000000000004}
   _timeText: {fileID: 1300000000000000014}
   _textOffset: 18
+--- !u!114 &210668716909932849
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1300000000000000001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6be1a264cfc58346b87b16f77b3cbd6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SUNFISHH.Scripts.Feedback.LineTileFx
+  tilePrefab: {fileID: 6318042004190175763, guid: d536651ce3e613e478e04a1cfebb13f9, type: 3}
+  tileLength: 100
+  baseUnits: 1
+  widthScale: 1
+  hideGraphic: 1
 --- !u!1 &1300000000000000011
 GameObject:
   m_ObjectHideFlags: 0

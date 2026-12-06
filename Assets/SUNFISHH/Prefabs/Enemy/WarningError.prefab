@@ -88,6 +88,34 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1176851772460788618, guid: dd414aadb22d76545937d23cb2898687, type: 3}
+      propertyPath: hitFx
+      value: 
+      objectReference: {fileID: 6624274815082000546, guid: 35b1da6b7e54d714ca703624c7d6f24a, type: 3}
+    - target: {fileID: 1176851772460788618, guid: dd414aadb22d76545937d23cb2898687, type: 3}
+      propertyPath: windup
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1176851772460788618, guid: dd414aadb22d76545937d23cb2898687, type: 3}
+      propertyPath: windupScale
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1176851772460788618, guid: dd414aadb22d76545937d23cb2898687, type: 3}
+      propertyPath: hitScale
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1176851772460788618, guid: dd414aadb22d76545937d23cb2898687, type: 3}
+      propertyPath: actionFx
+      value: 
+      objectReference: {fileID: 2627404341430840987, guid: f87b45f738ca1d44db5dbebc32a7c24c, type: 3}
+    - target: {fileID: 1176851772460788618, guid: dd414aadb22d76545937d23cb2898687, type: 3}
+      propertyPath: windupFx
+      value: 
+      objectReference: {fileID: 7561048889448187996, guid: 7f7387835f2b2e1449b4b41c0d2ce164, type: 3}
+    - target: {fileID: 1176851772460788618, guid: dd414aadb22d76545937d23cb2898687, type: 3}
+      propertyPath: actionFaceTarget
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8134871763246341097, guid: dd414aadb22d76545937d23cb2898687, type: 3}
       propertyPath: m_Name
       value: WarningError

@@ -1,6 +1,8 @@
 using System.Collections;
 using System.Collections.Generic;
+using Latte_Lover.LHS_PackageImport._03._Scripts;
 using SUNFISHH.Scripts.Enemy;
+using SUNFISHH.Scripts.Feedback;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -15,6 +17,12 @@ namespace SUNFISHH.Scripts.Player.Weapon
         [SerializeField] private float _visualDur = 0.22f;
         [SerializeField] private float _maxLength = 1000f;
         [SerializeField] private float _autoAimRange = 600f;
+
+        [Header("Effect")]
+        [SerializeField] private EffectPlayer _bodyFx;
+        [SerializeField] private EffectPlayer _tipFx;
+        [SerializeField] private float _bodyFxLength = 4f; // 몸통 프리팹 원래 길이(유닛)
+        [SerializeField] private float _fxWidthScale = 1f;
 
         private readonly HashSet<AbstractEnemy> _hitEnemies = new();
         private Vector2 _beamStart;
@@ -57,7 +65,7 @@ namespace SUNFISHH.Scripts.Player.Weapon
             float bestSqr = float.MaxValue;
             foreach (var col in Physics2D.OverlapCircleAll(origin, _autoAimRange, _whatIsEnemy))
             {
-                if (!col.TryGetComponent(out AbstractEnemy enemy) || enemy.IsDead) continue;
+                if (!col.TryGetComponent(out AbstractEnemy enemy) || enemy.IsDead || !enemy.CanBeDamagedBy(Type)) continue;
                 if (!rect.Contains(enemy.transform.position)) continue;
 
                 Vector2 to = (Vector2)enemy.transform.position - origin;
@@ -82,6 +90,12 @@ namespace SUNFISHH.Scripts.Player.Weapon
 
         protected override IEnumerator AttackRoutine()
         {
+            if (_bodyFx != null && UIEffectCamera.CanPlay)
+            {
+                PlayBeamFx();
+                yield break;
+            }
+
             SetLine(_beamVisual.rectTransform, _beamStart, _beamEnd, _visualWidth);
             _beamVisual.enabled = true;
 
@@ -94,6 +108,17 @@ namespace SUNFISHH.Scripts.Player.Weapon
             }
 
             _beamVisual.enabled = false;
+        }
+        
+        private void PlayBeamFx()
+        {
+            Vector2 diff = _beamEnd - _beamStart;
+            float angle = Mathf.Atan2(diff.y, diff.x) * Mathf.Rad2Deg;
+
+            var body = UIEffectCamera.Play(_bodyFx, _beamStart, angle);
+            if (body != null)
+                body.transform.localScale = new Vector3(diff.magnitude / (UIEffectCamera.PixelsPerUnit * _bodyFxLength), _fxWidthScale, 1f);
+            UIEffectCamera.Play(_tipFx, _beamEnd, angle);
         }
     }
 }

@@ -114,5 +114,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SUNFISHH.Scripts.Player.Weapon.BeamWeapon
   _bonusAttackPower: 1.5
-  _changeColor: {r: 0, g: 1, b: 0.4, a: 1}
+  _whatIsEnemy:
+    serializedVersion: 2
+    m_Bits: 4096
+  _attackRange: 70
   _attackCool: 0.55
+  _changeColor: {r: 0, g: 1, b: 0.4, a: 1}
+  _beamVisual: {fileID: 0}
+  _beamColor: {r: 0, g: 1, b: 0.4, a: 1}
+  _hitRadius: 16
+  _visualWidth: 12
+  _visualDur: 0.22
+  _maxLength: 1000
+  _autoAimRange: 600
+  _bodyFx: {fileID: 5215582898913544480, guid: 97599afe62b7a2648bb7f688cd00e96b, type: 3}
+  _tipFx: {fileID: 3081699384478875838, guid: ac8eba4a529506a488e73a2c25fdad26, type: 3}
+  _bodyFxLength: 4
+  _fxWidthScale: 1

@@ -113,6 +113,14 @@ namespace SUNFISHH.Scripts.Enemy
             SetPosition(ClampInRange(transform.position));
         }
         
+        // 체력 유지한 채 다른 창으로 (보스 이동용)
+        public void ChangeRange(BoxCollider2D range)
+        {
+            Range = range;
+            _myWindow = range != null ? range.GetComponentInParent<AbstractWindow>(true) : null;
+            _cachedSiblingCount = -1;
+        }
+
         protected virtual void SetUpStates(EnemyStateMachine machine)
         {
             machine.AddState(EnemyStateType.Idle, new EnemyIdleState(this, machine, "Idle"));
@@ -345,6 +353,8 @@ namespace SUNFISHH.Scripts.Enemy
             _damageRate = damageRate;
             _coolTimeRate = coolTimeRate;
         }
+
+        public virtual bool CanBeDamagedBy(VaccineType type) => true;
 
         public virtual bool PerformAttack()
         {
