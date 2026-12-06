@@ -428,6 +428,7 @@ MonoBehaviour:
   barAnimator: {fileID: 8539553780564621245}
   dangerSource: 1
   maxDanger: 100
+  label: {fileID: 2360530385344075433}
 --- !u!222 &2367628598563962465
 CanvasRenderer:
   m_ObjectHideFlags: 0

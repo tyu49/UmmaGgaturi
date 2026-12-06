@@ -15,7 +15,7 @@ MonoBehaviour:
   <EnemyName>k__BackingField: BonziBUDDY
   <DisplayName>k__BackingField: BonziBUDDY
   <Xp>k__BackingField: 0
-  <MaxHp>k__BackingField: 550
+  <MaxHp>k__BackingField: 935
   <MoveSpeed>k__BackingField: 144
   <DetectRange>k__BackingField: 3000
   <AttackRange>k__BackingField: 60

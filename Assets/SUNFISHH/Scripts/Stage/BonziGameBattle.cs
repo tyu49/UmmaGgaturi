@@ -39,6 +39,7 @@ namespace SUNFISHH.Scripts.Stage
         private bool _desktopBlocksRaycasts;
         private float _desktopAlpha;
         private RenderMode _renderMode;
+        private BonziPresenter _presenter;
 
         private void OnEnable()
         {
@@ -55,6 +56,11 @@ namespace SUNFISHH.Scripts.Stage
             if (_inBattle) RestoreDesktop();
         }
 
+        private void Start()
+        {
+            _presenter = BonziPresenter.Attach();
+        }
+
         private void LateUpdate()
         {
             if (_inBattle && _finish == null && (_battle == null || !_battle.activeSelf)) RestoreDesktop();
@@ -63,6 +69,9 @@ namespace SUNFISHH.Scripts.Stage
         private void BeginBattle(FirstStageBattle e)
         {
             if (_inBattle || _cleared || battleTemplate == null) return;
+
+            if (_presenter == null) _presenter = BonziPresenter.Attach();
+            if (_presenter != null) _presenter.Hide();
 
             _cursorVisible = Cursor.visible;
             _selection = EventSystem.current != null ? EventSystem.current.currentSelectedGameObject : null;

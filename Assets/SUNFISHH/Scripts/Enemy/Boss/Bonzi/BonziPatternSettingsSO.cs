@@ -24,19 +24,19 @@ namespace SUNFISHH.Scripts.Enemy.Bonzi
         [field: SerializeField] public string AdMessage { get; private set; } = "무료 서비스를 이용하시겠습니까?";
 
         [field: Header("2. Banana")]
-        [field: SerializeField] public float BananaCooldown { get; private set; } = 3f;
+        [field: SerializeField] public float BananaCooldown { get; private set; } = 2f;
         [field: SerializeField] public float BananaSpeed { get; private set; } = 350f;
         [field: SerializeField] public int BananaDamage { get; private set; } = 8;
-        [field: SerializeField] public float BananaRadius { get; private set; } = 14f;
+        [field: SerializeField] public float BananaRadius { get; private set; } = 22f;
 
         [field: Header("3. Hey Shockwave")]
-        [field: SerializeField] public float HeyCooldown { get; private set; } = 7f;
+        [field: SerializeField] public float HeyCooldown { get; private set; } = 4.5f;
         [field: SerializeField] public string HeyText { get; private set; } = "Hey!!";
-        [field: SerializeField] public float HeyGrowTime { get; private set; } = 0.3f;
+        [field: SerializeField] public float HeyGrowTime { get; private set; } = 0.2f;
         [field: SerializeField] public float HeyGrowScale { get; private set; } = 1.4f;
-        [field: SerializeField] public float HeyWarnTime { get; private set; } = 0.8f;
+        [field: SerializeField] public float HeyWarnTime { get; private set; } = 0.55f;
         [field: SerializeField] public float HeyFlyDistance { get; private set; } = 120f;
-        [field: SerializeField] public float HeyFlyTime { get; private set; } = 0.25f;
+        [field: SerializeField] public float HeyFlyTime { get; private set; } = 0.15f;
         [field: SerializeField] public float HeyRadius { get; private set; } = 110f;
         [field: SerializeField] public float HeyWaveTime { get; private set; } = 0.35f;
         [field: SerializeField] public int HeyDamage { get; private set; } = 12;

@@ -24,17 +24,17 @@ MonoBehaviour:
   <AdDangerMaxTimes>k__BackingField: 0
   <AdTitle>k__BackingField: BonziBUDDY
   <AdMessage>k__BackingField: "\uBB34\uB8CC \uC11C\uBE44\uC2A4\uB97C \uC774\uC6A9\uD558\uC2DC\uACA0\uC2B5\uB2C8\uAE4C?"
-  <BananaCooldown>k__BackingField: 3
+  <BananaCooldown>k__BackingField: 2
   <BananaSpeed>k__BackingField: 350
   <BananaDamage>k__BackingField: 8
-  <BananaRadius>k__BackingField: 14
-  <HeyCooldown>k__BackingField: 7
+  <BananaRadius>k__BackingField: 22
+  <HeyCooldown>k__BackingField: 4.5
   <HeyText>k__BackingField: Hey!!
-  <HeyGrowTime>k__BackingField: 0.3
+  <HeyGrowTime>k__BackingField: 0.2
   <HeyGrowScale>k__BackingField: 1.4
-  <HeyWarnTime>k__BackingField: 0.8
+  <HeyWarnTime>k__BackingField: 0.55
   <HeyFlyDistance>k__BackingField: 120
-  <HeyFlyTime>k__BackingField: 0.25
+  <HeyFlyTime>k__BackingField: 0.15
   <HeyRadius>k__BackingField: 110
   <HeyWaveTime>k__BackingField: 0.35
   <HeyDamage>k__BackingField: 12

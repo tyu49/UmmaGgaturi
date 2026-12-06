@@ -33,6 +33,7 @@ namespace SUNFISHH.Scripts.EditorTool
         private const string BONZI_SPRITE = "Assets/TYU/Sprite/BonjiBuddy/bonzi_idle.png";
         private const string POSE_DIR = "Assets/TYU/Sprite/BonjiBuddy/";
         private const string BUBBLE_SPRITE = "Assets/TYU/Sprite/BonjiBuddy/exec-d6a5f459-b247-45fa-965a-4ce43814f972.png";
+        private const string BANANA_SPRITE = ROOT + "/Art/banana_32x32.png";
         private const string BATTLE_TEMPLATE = "Bonzi Battle Template";
         private const string VIEWER_PANEL = ROOT + "/Prefabs/UI/BattlePanel2.prefab";
         private const string NOBLOX = "Noblox";
@@ -74,7 +75,7 @@ namespace SUNFISHH.Scripts.EditorTool
         public static void CreateData()
         {
             var boss = LoadOrCreate<EnemyDataSO>(BOSS_DATA);
-            SetData(boss, "BonziBUDDY", 550, 1.8f, 16, 1f);
+            SetData(boss, "BonziBUDDY", 935, 1.8f, 16, 1f);
             Set(boss, B("DetectRange"), 3000f);
             Set(boss, B("AttackRange"), 60f);
             Set(boss, B("DeadDestroyDelay"), 1f);
@@ -182,11 +183,12 @@ namespace SUNFISHH.Scripts.EditorTool
 
             var root = PrefabUtility.LoadPrefabContents(BANANA_PREFAB);
             root.name = "Banana";
-            ((RectTransform)root.transform).sizeDelta = new Vector2(28f, 28f);
+            ((RectTransform)root.transform).sizeDelta = new Vector2(56f, 56f);
             if (root.TryGetComponent(out Image dot)) dot.enabled = false;
 
-            var visual = NewUI("Visual", root.transform, new Vector2(30f, 12f)).AddComponent<Image>();
-            visual.color = new Color(1f, 0.88f, 0.2f, 1f);
+            var visual = NewUI("Visual", root.transform, new Vector2(56f, 56f)).AddComponent<Image>();
+            visual.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(BANANA_SPRITE);
+            visual.preserveAspect = true;
             visual.raycastTarget = false;
             visual.gameObject.AddComponent<SpinVisual>();
 
