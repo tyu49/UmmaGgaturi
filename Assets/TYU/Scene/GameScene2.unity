@@ -1268,7 +1268,6 @@ MonoBehaviour:
   desktopWindowRoots:
   - {fileID: 113527128}
   - {fileID: 797346167}
-  - {fileID: 129354716}
   battleTemplate: {fileID: 1804852733}
   firstBattle: {fileID: 11400000, guid: ada745de2f65dab49b32817ccad6c2c7, type: 2}
 --- !u!4 &726054715
@@ -1304,7 +1303,6 @@ MonoBehaviour:
   desktopWindowRoots:
   - {fileID: 113527128}
   - {fileID: 797346167}
-  - {fileID: 129354716}
   battleTemplate: {fileID: 1842578281}
   channel: {fileID: 11400000, guid: d8b4705cc1844f4b9fad64fe315f38d7, type: 2}
   stage: 2
@@ -1766,6 +1764,51 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1804852737}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &951011226
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 951011228}
+  - component: {fileID: 951011227}
+  m_Layer: 0
+  m_Name: Stage3SceneEntryTrigger
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &951011227
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 951011226}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b56671c68b8b7db4c9742d5be0ec73b5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TYU.Script.Virtual_OS.Save.Stage3SceneEntryTrigger
+  openChatOnStart: 1
+--- !u!4 &951011228
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 951011226}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &967134479
 GameObject:
@@ -5313,7 +5356,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TYU.Script.Virtual_OS.Save.StageProgressRecorder
   saveFileName: stage_progress.txt
   saveOnEnter: 1
-  progressOnEnter: 1
+  progressOnEnter: 3
   saveStage2OnStage1Clear: 1
   saveFinalStageOnStage2Clear: 1
   resetToZeroOnStage4Recovery: 0
@@ -5545,6 +5588,10 @@ PrefabInstance:
       propertyPath: defaultApps.Array.size
       value: 5
       objectReference: {fileID: 0}
+    - target: {fileID: 3068675456137836389, guid: 79378367fcff4974388caff0150467cf, type: 3}
+      propertyPath: 'defaultApps.Array.data[0]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 472da38f15b13784b8e652224a7ed2f4, type: 2}
     - target: {fileID: 3068675456137836389, guid: 79378367fcff4974388caff0150467cf, type: 3}
       propertyPath: 'defaultApps.Array.data[4]'
       value: 
@@ -6053,3 +6100,4 @@ SceneRoots:
   - {fileID: 49138910}
   - {fileID: 51910528}
   - {fileID: 1197911819}
+  - {fileID: 951011228}

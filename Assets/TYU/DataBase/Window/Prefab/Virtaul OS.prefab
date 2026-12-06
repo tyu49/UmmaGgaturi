@@ -90,6 +90,7 @@ GameObject:
   - component: {fileID: 6259113353813040424}
   - component: {fileID: 7360822393856569926}
   - component: {fileID: 918609264698660573}
+  - component: {fileID: 6246232370154888817}
   m_Layer: 5
   m_Name: Virtaul OS
   m_TagString: Untagged
@@ -180,6 +181,20 @@ CanvasGroup:
   m_Interactable: 1
   m_BlocksRaycasts: 1
   m_IgnoreParentGroups: 0
+--- !u!114 &6246232370154888817
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1022646799835679718}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 19cf85f874db4b240aaf168b39147c9d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TYU.Script.Virtual_OS.Save.StandbyMainMenuReturner
+  sceneCatalog: {fileID: 11400000, guid: 20f2b749015b1f1439c894a36fff62f8, type: 2}
+  taskbarMenus: {fileID: 1953011718207513831}
 --- !u!1 &1207035324753449890
 GameObject:
   m_ObjectHideFlags: 0
@@ -1578,6 +1593,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 10215e21e52564b4b87b067edd875cc7, type: 3}
+--- !u!114 &1953011718207513831 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3765299212019563700, guid: 10215e21e52564b4b87b067edd875cc7, type: 3}
+  m_PrefabInstance: {fileID: 3412455697488861267}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa3a54cce2f3a6c48816b6582652ff58, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TaskbarDesktopMenus
 --- !u!224 &5231150915316416150 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 7477015978282329797, guid: 10215e21e52564b4b87b067edd875cc7, type: 3}

@@ -1268,7 +1268,6 @@ MonoBehaviour:
   desktopWindowRoots:
   - {fileID: 113527128}
   - {fileID: 797346167}
-  - {fileID: 129354716}
   battleTemplate: {fileID: 1804852733}
   firstBattle: {fileID: 11400000, guid: ada745de2f65dab49b32817ccad6c2c7, type: 2}
 --- !u!4 &726054715
@@ -1304,7 +1303,6 @@ MonoBehaviour:
   desktopWindowRoots:
   - {fileID: 113527128}
   - {fileID: 797346167}
-  - {fileID: 129354716}
   battleTemplate: {fileID: 1842578281}
   channel: {fileID: 11400000, guid: d8b4705cc1844f4b9fad64fe315f38d7, type: 2}
   stage: 2
@@ -5313,7 +5311,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TYU.Script.Virtual_OS.Save.StageProgressRecorder
   saveFileName: stage_progress.txt
   saveOnEnter: 1
-  progressOnEnter: 1
+  progressOnEnter: 2
   saveStage2OnStage1Clear: 1
   saveFinalStageOnStage2Clear: 1
   resetToZeroOnStage4Recovery: 0
@@ -5541,6 +5539,18 @@ PrefabInstance:
       propertyPath: redVolume
       value: 
       objectReference: {fileID: 2126496744}
+    - target: {fileID: 3068675456137836389, guid: 79378367fcff4974388caff0150467cf, type: 3}
+      propertyPath: defaultApps.Array.size
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3068675456137836389, guid: 79378367fcff4974388caff0150467cf, type: 3}
+      propertyPath: 'defaultApps.Array.data[0]'
+      value: 
+      objectReference: {fileID: 11400000, guid: dafc6bea137736847a0110fe7a490040, type: 2}
+    - target: {fileID: 3068675456137836389, guid: 79378367fcff4974388caff0150467cf, type: 3}
+      propertyPath: 'defaultApps.Array.data[4]'
+      value: 
+      objectReference: {fileID: 11400000, guid: c3f265d1cd780fc4fbe57891c439f8b6, type: 2}
     - target: {fileID: 3814874860008173435, guid: 79378367fcff4974388caff0150467cf, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0

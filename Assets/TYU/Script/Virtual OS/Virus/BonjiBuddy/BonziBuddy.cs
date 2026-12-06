@@ -36,10 +36,15 @@ namespace TYU.Script.Virtual_OS.Virus.BonjiBuddy
 
         private void DisableBonzi(CombatEndEvent dd)
         {
-            if(!dd.IsClear && dd.Stage==2)
-                bonzi.SetActive(false);
-            else if (dd.IsClear&& dd.Stage == 2)
-                Destroy(bonzi);
+            GameObject target = bonzi != null ? bonzi : ResolveFallbackTarget();
+            if (target != null && target.activeSelf)
+                target.SetActive(false);
+        }
+
+        private GameObject ResolveFallbackTarget()
+        {
+            var rootCanvas = GetComponentInParent<Canvas>(true);
+            return rootCanvas != null ? rootCanvas.gameObject : gameObject;
         }
 
         private void OnDestroy()

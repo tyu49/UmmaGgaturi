@@ -170,9 +170,17 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 5975716159228028758}
     - target: {fileID: 837020084875852729, guid: 2bf4527c55c63fe4b81c70e6e1d5fd00, type: 3}
+      propertyPath: firstMessage
+      value: 
+      objectReference: {fileID: 11400000, guid: 948d587c4ad904c40b85b2aa54f514a9, type: 2}
+    - target: {fileID: 837020084875852729, guid: 2bf4527c55c63fe4b81c70e6e1d5fd00, type: 3}
       propertyPath: titleBarControls
       value: 
       objectReference: {fileID: 4732697506521651510}
+    - target: {fileID: 2115936435774972656, guid: 2bf4527c55c63fe4b81c70e6e1d5fd00, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6676204617382257424, guid: 2bf4527c55c63fe4b81c70e6e1d5fd00, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0

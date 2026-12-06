@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TYU.Script.Virtual_OS.Save.StageSceneCatalogSO
   mainMenuSceneName: MainMenu
   stage1SceneName: GameScene
-  stage2SceneName: Stage2Scene
-  finalStageSceneName: Stage3Scene
+  stage2SceneName: GameScene1
+  finalStageSceneName: GameScene2

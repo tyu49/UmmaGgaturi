@@ -433,6 +433,7 @@ MonoBehaviour:
   txt: {fileID: 7732473453546374407}
   myData: []
   Value: 0
+  bonzi: {fileID: 3441713657568481919}
 --- !u!114 &8779972272315037088
 MonoBehaviour:
   m_ObjectHideFlags: 0

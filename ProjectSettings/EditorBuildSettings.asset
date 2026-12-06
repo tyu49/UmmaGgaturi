@@ -12,13 +12,10 @@ EditorBuildSettings:
     path: Assets/TYU/Scene/GameScene.unity
     guid: c5e5b7b7fc641f54aba2dd2d1517a73c
   - enabled: 1
-    path: Assets/TYU/Scene/Stage2Scene.unity
-    guid: 8d150514132f4b84e8498ab83a8d448e
+    path: Assets/TYU/Scene/GameScene1.unity
+    guid: 1b623e231d97c584d87135605098768f
   - enabled: 1
-    path: Assets/TYU/Scene/Stage3Scene.unity
-    guid: d5c5dcc9aa6af924cba456250139b228
-  - enabled: 1
-    path: Assets/Scenes/SampleScene.unity
-    guid: 8c9cfa26abfee488c85f1582747f6a02
+    path: Assets/TYU/Scene/GameScene2.unity
+    guid: 5441be19adc2acd4d8ac2a969ac1a9fa
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

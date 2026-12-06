@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d1034356f2648fba7a1410f5309eb1d, type: 3}
+  m_Name: 4.Noblox
+  m_EditorClassIdentifier: Assembly-CSharp::TYU.Script.Virtual_OS.GgaturiTok.MessageSO
+  <Text>k__BackingField: "\uBB50\uC57C \uBC8C\uC368 \uACE8\uB790\uC5B4? \u314B\u314B"
+  <MyMessage>k__BackingField: {fileID: 6868306396067608409, guid: f182e29bced33a24c8fd676181eb8932, type: 3}
+  <NextMessage>k__BackingField: {fileID: 11400000, guid: 14392327d7f422b4a8c9639b77af272d, type: 2}
+  <HasReplyOption>k__BackingField: 0
+  <ReplyOption>k__BackingField: {fileID: 0}
+  <IsEndMessage>k__BackingField: 0
+  <MyEvent>k__BackingField: 0

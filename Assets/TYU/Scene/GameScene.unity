@@ -1268,7 +1268,6 @@ MonoBehaviour:
   desktopWindowRoots:
   - {fileID: 113527128}
   - {fileID: 797346167}
-  - {fileID: 129354716}
   battleTemplate: {fileID: 1804852733}
   firstBattle: {fileID: 11400000, guid: ada745de2f65dab49b32817ccad6c2c7, type: 2}
 --- !u!4 &726054715
@@ -1304,7 +1303,6 @@ MonoBehaviour:
   desktopWindowRoots:
   - {fileID: 113527128}
   - {fileID: 797346167}
-  - {fileID: 129354716}
   battleTemplate: {fileID: 1842578281}
   channel: {fileID: 11400000, guid: d8b4705cc1844f4b9fad64fe315f38d7, type: 2}
   stage: 2
