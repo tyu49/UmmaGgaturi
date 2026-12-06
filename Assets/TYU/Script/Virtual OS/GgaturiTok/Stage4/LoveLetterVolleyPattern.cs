@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Latte_Lover.LHS_PackageImport._03._Scripts;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -7,15 +8,29 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
 {
     public sealed class LoveLetterVolleyPattern : ILoveYouAttackPattern
     {
+        private const int ShotCount = 5;
+
         [SerializeField] private LineRenderer aimLinePrefab;
         [SerializeField] private Sprite letterSprite;
-        [SerializeField, Min(0f)] private float aimTime = 1f;
+        [SerializeField] private Sprite parryWindowSprite;
+        [SerializeField, Min(0f)] private float aimTime = 0.85f;
         [SerializeField, Min(0.01f)] private float parryWindow = 0.10f;
         [SerializeField, Min(0.01f)] private float parryCooldown = 0.12f;
         [SerializeField, Min(1)] private int allParriedBonusDamage = 18;
+        [SerializeField, Min(100f)] private float minShotSpeed = 760f;
+        [SerializeField, Min(100f)] private float maxShotSpeed = 1120f;
+        [SerializeField, Min(0.03f)] private float minShotGap = 0.08f;
+        [SerializeField, Min(0.05f)] private float maxShotGap = 0.34f;
 
-        private static readonly float[] ShotSpeeds = { 590f, 740f, 535f, 810f, 670f };
-        private static readonly float[] ShotGaps = { 0.19f, 0.27f, 0.14f, 0.24f };
+        [Header("Visual Effects")]
+        [SerializeField] private EffectPlayer letterTrailFx;
+        [SerializeField] private EffectPlayer reflectedTrailFx;
+        [SerializeField] private EffectPlayer muzzleBurstFx;
+        [SerializeField] private EffectPlayer parryImpactFx;
+        [SerializeField] private EffectPlayer hitImpactFx;
+        [SerializeField] private EffectPlayer bossReflectHitFx;
+        [SerializeField, Min(0.05f)] private float letterFxScale = 0.45f;
+        [SerializeField, Min(0.05f)] private float impactFxScale = 0.52f;
 
         protected override IEnumerator Run(Boss_ILOVEYOU boss)
         {
@@ -23,21 +38,27 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
             var line = Instantiate(aimLinePrefab, effects.Parent);
             line.useWorldSpace = true;
             line.positionCount = 2;
-            line.widthMultiplier = effects.Units(5f);
+            float baseLineWidth = effects.Units(5f);
+            line.widthMultiplier = baseLineWidth;
             line.textureScale = new Vector2(1f / effects.Units(42f), line.textureScale.y);
             line.sortingOrder = 15;
+            line.startColor = new Color(1f, 0.18f, 0.36f, 0.92f);
+            line.endColor = new Color(1f, 0.42f, 0.58f, 0.72f);
 
-            var shots = new List<ILoveYouPatternEffects.Shot>(ShotSpeeds.Length);
+            var shots = new List<ILoveYouPatternEffects.Shot>(ShotCount);
             var reflected = new HashSet<ILoveYouPatternEffects.Shot>();
-            float nextShot = Time.time + aimTime;
+            float nextShot = Time.time + aimTime * Random.Range(0.82f, 1.08f);
             float parryUntil = float.NegativeInfinity;
             float nextParry = float.NegativeInfinity;
             int fired = 0;
             int parried = 0;
-            var guard = effects.Show("Parry window", effects.PlayerPosition, Vector2.one * effects.Units(58f), new Color(0.3f, 0.77f, 1f, 0.42f));
+
+            var guard = effects.Show("Parry window", effects.PlayerPosition, Vector2.one * effects.Units(66f),
+                new Color(0.32f, 0.86f, 1f, 0.65f), parryWindowSprite);
+            guard.preserveAspect = true;
             guard.gameObject.SetActive(false);
 
-            while (fired < ShotSpeeds.Length || shots.Count > 0)
+            while (fired < ShotCount || shots.Count > 0)
             {
                 if (boss.Player == null)
                     yield break;
@@ -53,27 +74,55 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
                 }
 
                 guard.transform.position = new Vector3(target.x, target.y, guard.transform.position.z);
-                guard.gameObject.SetActive(now < parryUntil);
+                bool parryActive = now < parryUntil;
+                guard.gameObject.SetActive(parryActive);
+                if (parryActive)
+                {
+                    float gPulse = 1f + Mathf.Sin(now * 28f) * 0.08f;
+                    guard.rectTransform.localScale = new Vector3(gPulse, gPulse, 1f);
+                }
 
-                if (fired < ShotSpeeds.Length)
+                if (fired < ShotCount)
                 {
                     Vector3 depth = Camera.main == null ? Vector3.zero : -Camera.main.transform.forward * 0.03f;
                     float z = effects.Parent.position.z;
                     line.SetPosition(0, new Vector3(origin.x, origin.y, z) + depth);
                     line.SetPosition(1, new Vector3(target.x, target.y, z) + depth);
+
+                    float remain = Mathf.Clamp01(nextShot - now);
+                    float pulse = 1f + Mathf.Sin(now * 24f) * 0.28f + (1f - remain) * 0.35f;
+                    line.widthMultiplier = baseLineWidth * pulse;
+
                     if (now >= nextShot)
                     {
                         var direction = (target - origin).normalized;
                         if (direction == Vector2.zero)
                             direction = Vector2.down;
 
-                        shots.Add(effects.Fire("Love Letter", origin, direction, effects.Units(ShotSpeeds[fired]), effects.Units(18f),
-                            new Color32(255, 139, 169, 255), letterSprite));
+                        float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+                        effects.PlayBurst(muzzleBurstFx, origin, angle, impactFxScale * 0.72f);
+
+                        // 매 발사마다 빠르고 변칙적인 탄속을 무작위로 선택합니다.
+                        float shotSpeed = Random.Range(minShotSpeed, Mathf.Max(minShotSpeed, maxShotSpeed));
+                        shots.Add(effects.Fire(
+                            "Love Letter",
+                            origin,
+                            direction,
+                            effects.Units(shotSpeed),
+                            effects.Units(20f),
+                            new Color32(255, 165, 196, 255),
+                            letterSprite,
+                            letterTrailFx,
+                            letterFxScale,
+                            hitImpactFx,
+                            impactFxScale,
+                            rotateToVelocity: true));
+
                         fired++;
-                        if (fired == ShotSpeeds.Length)
+                        if (fired == ShotCount)
                             line.enabled = false;
                         else
-                            nextShot = now + ShotGaps[fired - 1];
+                            nextShot = now + PickIrregularDelay();
                     }
                 }
 
@@ -88,7 +137,7 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
                     shot.Move();
                     if (!returning && now < parryUntil && ILoveYouPatternEffects.Crosses(from, shot.Position, target, effects.Units(32f)))
                     {
-                        shot.Reflect(origin);
+                        shot.Reflect(origin, shot.Position, reflectedTrailFx, parryImpactFx, impactFxScale * 1.15f);
                         reflected.Add(shot);
                         parried++;
                         parryUntil = float.NegativeInfinity;
@@ -112,7 +161,11 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
                     if (!hit && !shot.Expired && effects.Bounds.Contains(shot.Position))
                         continue;
 
-                    shot.Remove();
+                    reflected.Remove(shot);
+                    shot.Remove(
+                        playHitFx: hit,
+                        overrideImpactFx: returning ? bossReflectHitFx : hitImpactFx,
+                        overrideImpactScale: returning ? impactFxScale * 1.25f : impactFxScale);
                     shots.RemoveAt(i);
                 }
 
@@ -120,8 +173,20 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
             }
 
             boss.SetVolleyResult(parried);
-            if (parried == ShotSpeeds.Length)
+            if (parried == ShotCount)
+            {
+                effects.PlayBurst(parryImpactFx, boss.transform.position, 0f, impactFxScale * 1.5f);
                 boss.TakeDamage(allParriedBonusDamage, boss.Player.transform.position, interrupt: false);
+            }
+        }
+
+        private float PickIrregularDelay()
+        {
+            float lo = Mathf.Min(minShotGap, maxShotGap);
+            float hi = Mathf.Max(minShotGap, maxShotGap);
+            float mid = Mathf.Lerp(lo, hi, 0.35f);
+            // 빠른 연타와 엇박자 지연이 변칙적으로 섞이도록 이봉 분포로 샘플링합니다.
+            return Random.value < 0.55f ? Random.Range(lo, mid) : Random.Range(mid, hi);
         }
     }
 }

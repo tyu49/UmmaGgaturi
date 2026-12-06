@@ -106,16 +106,22 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
 
         private void ShowPattern(ILoveYouAttackPattern pattern)
         {
-            patternLabel.text = pattern switch
-            {
-                LoveLetterVolleyPattern => "러브 레터 5연사",
-                InfectedMessageDuplicationPattern => "감염 메시지 복제",
-                RedBubbleRushPattern => "붉은 말풍선 돌진",
-                ChatCorruptionPattern => "대화창 오염",
-                AutoSendFloodPattern => "자동 전송 메시지 폭주",
-                _ => pattern.name
-            };
+            string mainName = GetPatternDisplayName(pattern);
+            if (_boss != null && _boss.ActiveConcurrentPattern != null && _boss.ActiveConcurrentPattern != pattern)
+                patternLabel.text = $"{mainName} + {GetPatternDisplayName(_boss.ActiveConcurrentPattern)}";
+            else
+                patternLabel.text = mainName;
         }
+
+        private static string GetPatternDisplayName(ILoveYouAttackPattern pattern) => pattern switch
+        {
+            LoveLetterVolleyPattern => "러브 레터 5연사",
+            InfectedMessageDuplicationPattern => "감염 메시지 복제",
+            RedBubbleRushPattern => "붉은 말풍선 돌진",
+            ChatCorruptionPattern => "대화창 오염",
+            AutoSendFloodPattern => "자동 전송 메시지 폭주",
+            _ => pattern != null ? pattern.name : ""
+        };
 
         private void ShowResult(CombatEndEvent result)
         {

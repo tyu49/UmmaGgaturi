@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Latte_Lover.LHS_PackageImport._03._Scripts;
 using SUNFISHH.Scripts.Player;
 using TMPro;
 using UnityEngine;
@@ -11,6 +12,7 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
     {
         private readonly Boss_ILOVEYOU _boss;
         private readonly RectTransform _root;
+        private readonly List<(EffectPlayer Fx, Object Owner)> _trackedFx = new();
 
         public ILoveYouPatternEffects(Boss_ILOVEYOU boss, string name)
         {
@@ -35,8 +37,66 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
             image.color = color;
             image.sprite = sprite;
             image.raycastTarget = false;
+            if (sprite != null && sprite.border != Vector4.zero)
+                image.type = Image.Type.Sliced;
+
             Place(image.rectTransform, center, size);
             return image;
+        }
+
+        public static Image AddOverlay(Transform parent, string name, Color color, Material material = null, Sprite sprite = null, float inset = 0f)
+        {
+            var image = new GameObject(name, typeof(RectTransform), typeof(Image)).GetComponent<Image>();
+            image.transform.SetParent(parent, false);
+            image.gameObject.layer = parent.gameObject.layer;
+            var rect = image.rectTransform;
+            rect.anchorMin = Vector2.zero;
+            rect.anchorMax = Vector2.one;
+            rect.offsetMin = new Vector2(inset, inset);
+            rect.offsetMax = new Vector2(-inset, -inset);
+            image.color = color;
+            image.material = material;
+            image.sprite = sprite;
+            image.raycastTarget = false;
+            return image;
+        }
+
+        public static void AddFrameBorder(Transform parent, Color color, float thickness = 2.5f)
+        {
+            CreateEdge(parent, "BorderTop", new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0f, -thickness), Vector2.zero, color);
+            CreateEdge(parent, "BorderBottom", new Vector2(0f, 0f), new Vector2(1f, 0f), Vector2.zero, new Vector2(0f, thickness), color);
+            CreateEdge(parent, "BorderLeft", new Vector2(0f, 0f), new Vector2(0f, 1f), Vector2.zero, new Vector2(thickness, 0f), color);
+            CreateEdge(parent, "BorderRight", new Vector2(1f, 0f), new Vector2(1f, 1f), new Vector2(-thickness, 0f), Vector2.zero, color);
+        }
+
+        private static void CreateEdge(Transform parent, string name, Vector2 anchorMin, Vector2 anchorMax, Vector2 offsetMin, Vector2 offsetMax, Color color)
+        {
+            var img = new GameObject(name, typeof(RectTransform), typeof(Image)).GetComponent<Image>();
+            img.transform.SetParent(parent, false);
+            img.gameObject.layer = parent.gameObject.layer;
+            var rect = img.rectTransform;
+            rect.anchorMin = anchorMin;
+            rect.anchorMax = anchorMax;
+            rect.offsetMin = offsetMin;
+            rect.offsetMax = offsetMax;
+            img.color = color;
+            img.raycastTarget = false;
+        }
+
+        public EffectPlayer PlayBurst(EffectPlayer prefab, Vector2 uiPos, float angle = 0f, float scale = 0.5f)
+        {
+            return ILoveYouFxPlayer.Play(prefab, uiPos, angle, scale);
+        }
+
+        public EffectPlayer PlayTracked(EffectPlayer prefab, Transform follow, float angle = 0f, float scale = 0.5f, Vector2 offset = default, float life = 0f)
+        {
+            if (prefab == null || follow == null)
+                return null;
+
+            var fx = ILoveYouFxPlayer.Play(prefab, follow.position, angle, scale, follow, offset, life, follow);
+            if (fx != null)
+                _trackedFx.Add((fx, follow));
+            return fx;
         }
 
         public static void Place(RectTransform rect, Vector2 center, Vector2 size)
@@ -52,6 +112,7 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
         {
             var label = new GameObject("Label", typeof(RectTransform), typeof(TextMeshProUGUI)).GetComponent<TextMeshProUGUI>();
             label.transform.SetParent(image.transform, false);
+            label.rectTransform.anchorMin = Vector2.zero;
             label.rectTransform.anchorMax = Vector2.one;
             label.rectTransform.offsetMin = new Vector2(horizontalPadding, 0f);
             label.rectTransform.offsetMax = new Vector2(-horizontalPadding, 0f);
@@ -88,7 +149,7 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
                     if (!hit && Bounds.Contains(shot.Position) && !shot.Expired)
                         continue;
 
-                    shot.Remove();
+                    shot.Remove(playHitFx: hit);
                     shots.RemoveAt(i);
                 }
 
@@ -96,17 +157,54 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
             }
         }
 
-        public Shot Fire(string name, Vector2 origin, Vector2 direction, float speed, float radius, Color color, Sprite sprite)
+        public Shot Fire(
+            string name,
+            Vector2 origin,
+            Vector2 direction,
+            float speed,
+            float radius,
+            Color color,
+            Sprite sprite,
+            EffectPlayer trailFx = null,
+            float trailScale = 0.45f,
+            EffectPlayer hitFx = null,
+            float hitScale = 0.45f,
+            bool rotateToVelocity = false)
         {
             var image = Show(name, origin, Vector2.one * (radius * 2f), color, sprite);
-            return new Shot(image, direction.normalized * speed, radius);
+            image.preserveAspect = true;
+            var velocity = direction.normalized * speed;
+            float angle = Mathf.Atan2(velocity.y, velocity.x) * Mathf.Rad2Deg;
+            if (rotateToVelocity)
+                image.rectTransform.localRotation = Quaternion.Euler(0f, 0f, angle);
+
+            var fx = PlayTracked(trailFx, image.transform, angle, trailScale);
+            return new Shot(this, image, velocity, radius, fx, trailScale, hitFx, hitScale, rotateToVelocity);
         }
 
-        public Shot FireHeart(Vector2 origin, Vector2 direction, float speed, float radius, TMP_FontAsset font)
+        public Shot FireHeart(
+            Vector2 origin,
+            Vector2 direction,
+            float speed,
+            float radius,
+            TMP_FontAsset font,
+            EffectPlayer trailFx = null,
+            float trailScale = 0.42f,
+            EffectPlayer hitFx = null,
+            float hitScale = 0.4f)
         {
-            var image = Show("Heart bullet", origin, Vector2.one * (radius * 2f), Color.clear);
-            Label(image, font, "♥", 0f).color = new Color32(255, 61, 122, 255);
-            return new Shot(image, direction.normalized * speed, radius);
+            var image = Show("Heart bullet", origin, Vector2.one * (radius * 2.2f), Color.clear);
+            var shadow = Label(image, font, "♥", 0f);
+            shadow.color = new Color32(105, 8, 42, 235);
+            shadow.rectTransform.anchoredPosition = new Vector2(1.5f, -1.5f);
+
+            var label = Label(image, font, "♥", 0f);
+            label.color = new Color32(255, 24, 96, 255);
+
+            var velocity = direction.normalized * speed;
+            float angle = Mathf.Atan2(velocity.y, velocity.x) * Mathf.Rad2Deg;
+            var fx = PlayTracked(trailFx, image.transform, angle, trailScale);
+            return new Shot(this, image, velocity, radius, fx, trailScale, hitFx, hitScale, rotateToVelocity: false);
         }
 
         public static bool Crosses(Vector2 from, Vector2 to, Vector2 target, float radius)
@@ -118,6 +216,10 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
 
         public void Clear()
         {
+            for (int i = 0; i < _trackedFx.Count; i++)
+                ILoveYouFxPlayer.Release(_trackedFx[i].Fx, _trackedFx[i].Owner);
+            _trackedFx.Clear();
+
             if (_root == null)
                 return;
 
@@ -127,32 +229,97 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
 
         internal sealed class Shot
         {
+            private readonly ILoveYouPatternEffects _owner;
             private readonly Image _image;
             private readonly float _expiresAt = Time.time + 5f;
+            private readonly float _trailScale;
+            private readonly EffectPlayer _hitFx;
+            private readonly float _hitScale;
+            private readonly bool _rotateToVelocity;
+            private EffectPlayer _trailFx;
+
             public Vector2 Velocity { get; set; }
             public float Radius { get; }
             public Vector2 Position => _image.transform.position;
             public bool Expired => Time.time >= _expiresAt;
 
-            public Shot(Image image, Vector2 velocity, float radius)
+            public Shot(
+                ILoveYouPatternEffects owner,
+                Image image,
+                Vector2 velocity,
+                float radius,
+                EffectPlayer trailFx = null,
+                float trailScale = 0.45f,
+                EffectPlayer hitFx = null,
+                float hitScale = 0.45f,
+                bool rotateToVelocity = false)
             {
+                _owner = owner;
                 _image = image;
                 Velocity = velocity;
                 Radius = radius;
+                _trailFx = trailFx;
+                _trailScale = trailScale;
+                _hitFx = hitFx;
+                _hitScale = hitScale;
+                _rotateToVelocity = rotateToVelocity;
             }
 
-            public void Move() => _image.transform.position += (Vector3)(Velocity * Time.deltaTime);
-
-            public void Reflect(Vector2 target)
+            public void Move()
             {
-                Velocity = (target - Position).normalized * Velocity.magnitude;
-                _image.color = new Color32(139, 212, 255, 255);
+                _image.transform.position += (Vector3)(Velocity * Time.deltaTime);
+                if (Velocity.sqrMagnitude > 0.001f)
+                {
+                    float angle = Mathf.Atan2(Velocity.y, Velocity.x) * Mathf.Rad2Deg;
+                    if (_rotateToVelocity)
+                        _image.rectTransform.localRotation = Quaternion.Euler(0f, 0f, angle);
+                    ILoveYouFxPlayer.SetAngle(_trailFx, _image.transform, angle);
+                }
             }
 
-            public void Remove()
+            public void Reflect(Vector2 target, Vector2 impactPosition, EffectPlayer reflectedTrailFx = null, EffectPlayer parryImpactFx = null, float parryImpactScale = 0.65f)
             {
-                _image.gameObject.SetActive(false);
-                Object.Destroy(_image.gameObject);
+                var position = _image.transform.position;
+                _image.transform.position = new Vector3(impactPosition.x, impactPosition.y, position.z);
+                Velocity = (target - impactPosition).normalized * Velocity.magnitude;
+                _image.color = new Color32(139, 224, 255, 255);
+
+                float angle = Mathf.Atan2(Velocity.y, Velocity.x) * Mathf.Rad2Deg;
+                if (_rotateToVelocity)
+                    _image.rectTransform.localRotation = Quaternion.Euler(0f, 0f, angle);
+
+                ILoveYouFxPlayer.Release(_trailFx, _image.transform);
+                _trailFx = null;
+
+                if (parryImpactFx != null)
+                    _owner.PlayBurst(parryImpactFx, impactPosition, angle, parryImpactScale);
+
+                if (reflectedTrailFx != null)
+                    _trailFx = _owner.PlayTracked(reflectedTrailFx, _image.transform, angle, _trailScale);
+            }
+
+            public void Remove(bool playHitFx = false, EffectPlayer overrideImpactFx = null, float overrideImpactScale = 0f)
+            {
+                Vector2 pos = _image != null ? (Vector2)_image.transform.position : Vector2.zero;
+                if (_trailFx != null && _image != null)
+                {
+                    ILoveYouFxPlayer.Release(_trailFx, _image.transform);
+                    _trailFx = null;
+                }
+
+                if (playHitFx)
+                {
+                    var fx = overrideImpactFx != null ? overrideImpactFx : _hitFx;
+                    float scale = overrideImpactScale > 0f ? overrideImpactScale : _hitScale;
+                    if (fx != null)
+                        _owner.PlayBurst(fx, pos, Random.Range(0f, 360f), scale);
+                }
+
+                if (_image != null)
+                {
+                    _image.gameObject.SetActive(false);
+                    Object.Destroy(_image.gameObject);
+                }
             }
         }
     }

@@ -24,6 +24,12 @@ namespace TYU.Script.Virtual_OS.GgaturiTok
             EventBus<CombatEndEvent>.Subscribe(MakeSecondStageMessages);
         }
 
+        protected override void OnDestroy()
+        {
+            EventBus<CombatEndEvent>.Unsubscribe(MakeSecondStageMessages);
+            base.OnDestroy();
+        }
+
         internal void LockBattleWindow(RectTransform battleArea)
         {
             if (_battleWindowLocked)

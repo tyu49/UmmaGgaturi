@@ -1,7 +1,8 @@
 using System.Collections;
 using System.Collections.Generic;
+using Latte_Lover.LHS_PackageImport._03._Scripts;
+using SUNFISHH.Scripts.Feedback;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
 {
@@ -13,34 +14,57 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
         [SerializeField, Min(0.1f)] private float activeTime = 2.8f;
         [SerializeField, Min(0.1f)] private float damageInterval = 0.55f;
 
+        [Header("Visual Effects")]
+        [SerializeField] private EffectPlayer zoneWarningFx;
+        [SerializeField] private EffectPlayer zoneActiveFx;
+        [SerializeField] private EffectPlayer zoneActivateBurstFx;
+        [SerializeField, Min(0.05f)] private float zoneFxScale = 1.0f;
+
         protected override IEnumerator Run(Boss_ILOVEYOU boss)
         {
             var effects = CreateEffects(boss);
             Rect arena = effects.Bounds;
-            Vector2 size = new Vector2(arena.width * 0.23f, arena.height * 0.34f) * boss.PatternStrength;
-            var zones = new List<(Rect Area, Image Surface)>();
+
+            // 단순 빨간 사각형 범위를 제거하고 정사각(1:1) 파티클 이펙트 자체가 곧 실제 피격 영역이 되도록 구성
+            float side = Mathf.Min(arena.width * 0.25f, arena.height * 0.36f) * boss.PatternStrength;
+            Vector2 size = new(side, side);
+
+            float ppu = Mathf.Max(1f, UIEffectCamera.PixelsPerUnit);
+            float uniformZoneScale = Mathf.Max(0.45f, ((side / ppu) / 1.72f) * zoneFxScale);
+
+            var zones = new List<(Rect Area, Transform Anchor, EffectPlayer WarnFx)>();
             for (int i = 0; i < zoneCount; i++)
             {
                 float x = (i + 0.5f) / zoneCount;
-                var center = new Vector2(Mathf.Lerp(arena.xMin + size.x * 0.5f, arena.xMax - size.x * 0.5f, x),
-                    Mathf.Lerp(arena.yMin + size.y * 0.5f, arena.yMax - size.y * 0.5f, Random.Range(0.12f, 0.88f)));
-                var image = effects.Show("Corruption zone", center, size, new Color(0.44f, 0.12f, 0.23f, 0.22f));
-                var noise = effects.Show("Corruption noise", center, size, Color.white);
-                noise.material = noiseMaterial;
-                zones.Add((new Rect(center - size * 0.5f, size), image));
+                var center = new Vector2(
+                    Mathf.Lerp(arena.xMin + side * 0.5f, arena.xMax - side * 0.5f, x),
+                    Mathf.Lerp(arena.yMin + side * 0.5f, arena.yMax - side * 0.5f, Random.Range(0.14f, 0.86f)));
+
+                // 단순 빨간 사각형 UI를 그리지 않고 투명 앵커만 배치해 파티클이 영역을 직접 표현합니다.
+                var anchor = effects.Show("Corruption zone anchor", center, size, Color.clear).transform;
+                var warnFx = effects.PlayTracked(zoneWarningFx, anchor, 0f, uniformZoneScale * 0.92f);
+                zones.Add((new Rect(center - size * 0.5f, size), anchor, warnFx));
             }
 
             yield return new WaitForSeconds(warningTime);
-            foreach (var (_, surface) in zones)
-                surface.color = new Color(0.85f, 0.10f, 0.23f, 0.68f);
+
+            foreach (var (area, anchor, warnFx) in zones)
+            {
+                ILoveYouFxPlayer.ReleaseImmediate(warnFx, anchor);
+                effects.PlayBurst(zoneActivateBurstFx, area.center, Random.Range(0f, 360f), uniformZoneScale * 0.95f);
+                effects.PlayTracked(zoneActiveFx, anchor, 0f, uniformZoneScale);
+            }
 
             float endsAt = Time.time + activeTime;
             float nextDamage = Time.time;
             while (Time.time < endsAt)
             {
+                if (boss.Player == null)
+                    yield break;
+
                 if (Time.time >= nextDamage)
                 {
-                    foreach (var (zone, _) in zones)
+                    foreach (var (zone, _, _) in zones)
                     {
                         if (!zone.Contains(effects.PlayerPosition))
                             continue;

@@ -14,18 +14,31 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
 
         private readonly List<ILoveYouAttackPattern> _followUps = new();
         private readonly List<ILoveYouAttackPattern> _remainingFollowUps = new();
+        private ILoveYouAttackPattern _concurrentCorruption;
         private ILoveYouAttackPattern _previousFollowUp;
         private int _followUpsBeforeVolley;
         private float _nextPatternStrength = 1f;
         private Color _normalColor;
 
+        public enum BossMood
+        {
+            Normal,
+            Weakened,
+            Enraged
+        }
+
         public PlayerAgent Player { get; private set; }
         public ILoveYouAttackPattern ActivePattern { get; private set; }
+        public ILoveYouAttackPattern ActiveConcurrentPattern { get; private set; }
         public float PatternStrength { get; private set; } = 1f;
+        public int LastParriedCount { get; private set; }
+        public BossMood CurrentMood { get; private set; } = BossMood.Normal;
 
         public event Action<ILoveYouAttackPattern> PatternStarted;
         // The second argument is false when the pattern was cancelled.
         public event Action<ILoveYouAttackPattern, bool> PatternEnded;
+        public event Action<BossMood> MoodChanged;
+        public event Action<Vector2> Damaged;
 
         protected override void Awake()
         {
@@ -43,15 +56,34 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
                 return false;
 
             _followUps.Clear();
+            _concurrentCorruption = null;
             foreach (var pattern in followUpPatterns)
             {
-                if (pattern != null && pattern != loveLetterVolley && !_followUps.Contains(pattern))
+                if (pattern == null || pattern == loveLetterVolley)
+                    continue;
+
+                // 대화창 오염은 러브레터를 제외한 다른 후속 공격과 동시 발동할 수 있도록 분리 보관합니다.
+                if (pattern is ChatCorruptionPattern && _concurrentCorruption == null)
+                {
+                    _concurrentCorruption = pattern;
+                    continue;
+                }
+
+                if (!_followUps.Contains(pattern))
                     _followUps.Add(pattern);
+            }
+
+            // 만약 대화창 오염 외 다른 후속 패턴이 없다면 기본 목록에 유지합니다.
+            if (_followUps.Count == 0 && _concurrentCorruption != null)
+            {
+                _followUps.Add(_concurrentCorruption);
+                _concurrentCorruption = null;
             }
 
             _remainingFollowUps.Clear();
             _previousFollowUp = null;
             _followUpsBeforeVolley = 0;
+            LastParriedCount = 0;
             ResetPatternStrength();
             Init(range, player.transform);
             BindTarget(player);
@@ -69,14 +101,18 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
                 Player = null;
             }
 
+            CancelConcurrentPattern();
+
             if (ActivePattern != null)
                 ActivePattern.Cancel();
 
+            LastParriedCount = 0;
             ResetPatternStrength();
         }
 
         internal void SetVolleyResult(int parriedCount)
         {
+            LastParriedCount = Mathf.Max(0, parriedCount);
             _nextPatternStrength = parriedCount >= 3 ? 0.8f : 1.25f;
             SetMood(_nextPatternStrength);
         }
@@ -91,6 +127,7 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
         public override void TakeDamage(float damage, Vector2 hitFrom, bool interrupt = true, bool isCritical = false)
         {
             base.TakeDamage(damage, hitFrom, interrupt && ActivePattern == null, isCritical);
+            Damaged?.Invoke(hitFrom);
         }
 
         private void RunNextPattern()
@@ -105,6 +142,10 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
                 return;
             }
 
+            // 러브레터 공격 시작 시 진행 중인 대화창 오염은 반드시 중단하여 겹치지 않도록 보장합니다.
+            if (pattern == loveLetterVolley)
+                CancelConcurrentPattern();
+
             ActivePattern = pattern;
             if (pattern != loveLetterVolley)
             {
@@ -118,7 +159,52 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
             {
                 UnsubscribeFromPattern(pattern);
                 StopPatterns();
+                return;
             }
+
+            // 러브레터 이외의 공격 발동 시 대화창 오염을 동시 발동할 수 있습니다.
+            if (pattern != loveLetterVolley)
+                TryStartConcurrentCorruption();
+        }
+
+        private void TryStartConcurrentCorruption()
+        {
+            if (_concurrentCorruption == null || !_concurrentCorruption.isActiveAndEnabled || ActiveConcurrentPattern != null)
+                return;
+
+            // 매 후속 패턴마다 약 65% 확률로 대화창 오염을 동시 발동(또는 마지막 후속 턴에 미발동이면 높게 유도)
+            bool shouldTrigger = _followUpsBeforeVolley == 0 ? UnityEngine.Random.value < 0.75f : UnityEngine.Random.value < 0.55f;
+            if (!shouldTrigger)
+                return;
+
+            ActiveConcurrentPattern = _concurrentCorruption;
+            _concurrentCorruption.Ended += OnConcurrentPatternEnded;
+            if (!_concurrentCorruption.TryStart(this))
+            {
+                _concurrentCorruption.Ended -= OnConcurrentPatternEnded;
+                ActiveConcurrentPattern = null;
+                return;
+            }
+
+            PatternStarted?.Invoke(ActivePattern);
+        }
+
+        private void CancelConcurrentPattern()
+        {
+            if (ActiveConcurrentPattern == null)
+                return;
+
+            var concurrent = ActiveConcurrentPattern;
+            concurrent.Ended -= OnConcurrentPatternEnded;
+            ActiveConcurrentPattern = null;
+            concurrent.Cancel();
+        }
+
+        private void OnConcurrentPatternEnded(ILoveYouAttackPattern pattern, bool completed)
+        {
+            pattern.Ended -= OnConcurrentPatternEnded;
+            if (ActiveConcurrentPattern == pattern)
+                ActiveConcurrentPattern = null;
         }
 
         private ILoveYouAttackPattern NextPattern()
@@ -167,15 +253,21 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
 
         private void SetMood(float strength)
         {
-            if (moodGraphic == null)
-                return;
+            CurrentMood = strength > 1f
+                ? BossMood.Enraged
+                : strength < 1f ? BossMood.Weakened : BossMood.Normal;
 
-            if (strength > 1f)
-                moodGraphic.color = new Color32(255, 88, 111, 255);
-            else if (strength < 1f)
-                moodGraphic.color = new Color32(116, 190, 255, 255);
-            else
-                moodGraphic.color = _normalColor;
+            if (moodGraphic != null)
+            {
+                if (strength > 1f)
+                    moodGraphic.color = new Color32(255, 88, 111, 255);
+                else if (strength < 1f)
+                    moodGraphic.color = new Color32(116, 190, 255, 255);
+                else
+                    moodGraphic.color = _normalColor;
+            }
+
+            MoodChanged?.Invoke(CurrentMood);
         }
 
         private void UnsubscribeFromPattern(ILoveYouAttackPattern pattern)
