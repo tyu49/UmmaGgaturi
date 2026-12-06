@@ -1,8 +1,11 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using PrimeTween;
 using SUNFISHH.Scripts;
+using SUNFISHH.Scripts.System;
 using TYU.Script.Virtual_OS.GgaturiTok;
 using UnityEngine;
+using UnityEngine.SubsystemsImplementation;
 using UnityEngine.UI;
 
 namespace TYU.Script.Virtual_OS.Virus.BonjiBuddy
@@ -14,7 +17,7 @@ namespace TYU.Script.Virtual_OS.Virus.BonjiBuddy
         [SerializeField] private TextBubble txt;
         [SerializeField]private List<BuddyData> myData = new List<BuddyData>();
         [SerializeField] private int Value;
-
+        [SerializeField] private GameObject bonzi;
         public void Change(BuddyData data)
         {
             tweenAnimation.animation.Trigger();
@@ -22,6 +25,22 @@ namespace TYU.Script.Virtual_OS.Virus.BonjiBuddy
             img.sprite = data.Image;
             if(data.MakeNewWindow)
                 EventBus<MakeNewWindow>.Publish(new MakeNewWindow(data.Window));
+        }
+
+        private void Awake()
+        {
+            EventBus<CombatEndEvent>.Subscribe(DisableBonzi);
+        }
+
+        private void DisableBonzi(CombatEndEvent dd)
+        {
+            if (dd.IsClear&& dd.Stage == 2)
+                Destroy(bonzi);
+        }
+
+        private void OnDestroy()
+        {
+            EventBus<CombatEndEvent>.Unsubscribe(DisableBonzi);
         }
     }
 

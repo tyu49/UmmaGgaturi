@@ -50,6 +50,7 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
         {
             EventBus<Stage3ModelTransferCompleted>.Subscribe(OnModelTransferCompleted);
             EventBus<CombatEndEvent>.Subscribe(OnCombatEnded);
+            EventBus<CombatEndEvent>.Subscribe(TestMessageArrival);
         }
 
         private void OnEnable()
@@ -74,6 +75,7 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
         {
             EventBus<Stage3ModelTransferCompleted>.Unsubscribe(OnModelTransferCompleted);
             EventBus<CombatEndEvent>.Unsubscribe(OnCombatEnded);
+            EventBus<CombatEndEvent>.Unsubscribe(TestMessageArrival);
         }
 
         private void OnModelTransferCompleted(Stage3ModelTransferCompleted _) => ShowIncomingMessages();
@@ -117,8 +119,9 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
         }
 
         [ContextMenu("Test ILOVEYOU Message Arrival")]
-        private void TestMessageArrival()
+        private void TestMessageArrival(CombatEndEvent dd)
         {
+            if (!dd.IsClear || dd.Stage != 2) return;
             if (!UnityEngine.Application.isPlaying)
                 return;
 

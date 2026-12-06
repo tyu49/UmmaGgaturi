@@ -57,6 +57,7 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
 
             float endsAt = Time.time + activeTime;
             float nextDamage = Time.time;
+            float nextCloneDamage = Time.time;
             while (Time.time < endsAt)
             {
                 if (boss.Player == null)
@@ -76,6 +77,16 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
                         nextDamage = Time.time + damageInterval;
                         break;
                     }
+                }
+
+                if (Time.time >= nextCloneDamage)
+                {
+                    int cloneHits = 0;
+                    foreach (var (zone, _, _) in zones)
+                        cloneHits += effects.HitClonesInRect(zone);
+
+                    if (cloneHits > 0)
+                        nextCloneDamage = Time.time + damageInterval;
                 }
 
                 yield return null;

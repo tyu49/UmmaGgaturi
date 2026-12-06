@@ -1,7 +1,10 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Reflection;
+using Latte_Lover.LHS_PackageImport._03._Scripts;
 using PrimeTween;
+using SUNFISHH.Scripts.Feedback;
 using SUNFISHH.Scripts.Player;
 using SUNFISHH.Scripts.Player.Weapon;
 using SUNFISHH.Scripts.System;
@@ -24,6 +27,12 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
             typeof(PlayerAgent).GetField("_moveRange", BindingFlags.Instance | BindingFlags.NonPublic);
         private static readonly FieldInfo StageCombatStageField =
             typeof(StageCombat).GetField("stage", BindingFlags.Instance | BindingFlags.NonPublic);
+        private static readonly FieldInfo FxCamOverlayShaderField =
+            typeof(UIEffectCamera).GetField("overlayShader", BindingFlags.Instance | BindingFlags.NonPublic);
+        private static readonly FieldInfo FxCamSortingOrderField =
+            typeof(UIEffectCamera).GetField("sortingOrder", BindingFlags.Instance | BindingFlags.NonPublic);
+        private static readonly FieldInfo FxPoolPrewarmField =
+            typeof(EffectPoolManager).GetField("prewarmEffects", BindingFlags.Instance | BindingFlags.NonPublic);
 
         private static ILoveYouGameBattle _activeInstance;
 
@@ -33,10 +42,16 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
         [SerializeField] private PlayerAgent playerTemplate;
         [SerializeField] private GameObject battleHudPrefab;
 
+        [Header("On-Demand FX Systems (GameScene 공존용)")]
+        [SerializeField] private Shader fxOverlayShader;
+        [SerializeField] private EffectPlayer[] prewarmEffects;
+
         private RectTransform _battleLayer;
         private GameObject _hudObj;
         private GameObject _stageCombatObj;
         private GameObject _poolRoot;
+        private GameObject _spawnedFxCameraObj;
+        private GameObject _spawnedEffectPoolObj;
         private Boss_ILOVEYOU _boss;
         private PlayerAgent _player;
         private ILoveYouBattleReady _activeReady;
@@ -112,6 +127,10 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
             if (desktopScaler != null)
                 desktopScaler.enabled = true;
             desktopCanvas.renderMode = RenderMode.ScreenSpaceOverlay;
+
+            // AbstractWindow.CloseWindow()가 남긴 비정상 localPosition.z(-3102.9 등)가
+            // ScreenSpaceOverlay Z 클리핑으로 까투리톡 창을 숨기는 현상을 원천 차단합니다.
+            NormalizeTransformChainZ(ready.Chat != null ? ready.Chat.transform : null, desktopCanvas.transform);
             Canvas.ForceUpdateCanvases();
 
             ready.Chat?.SyncBattleRange();
@@ -124,6 +143,9 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
                 _poolRoot.layer = desktopCanvas.gameObject.layer;
                 _poolRoot.transform.SetParent(desktopCanvas.transform, false);
             }
+
+            // 0) 씬에 UIEffectCamera / EffectPoolManager가 없으면 전투 동안만 생성해 1·2스테이지와 싱글톤 충돌을 방지합니다.
+            EnsureFxSystems();
 
             // 까투리톡 창(Virtaul OS)보다 항상 상위 형제인 전투 레이어를 생성해 창 가림을 원천 차단합니다.
             var layerGo = new GameObject("ILOVEYOU BattleLayer", typeof(RectTransform));
@@ -168,14 +190,36 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
                     hudScaler.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
                     hudScaler.matchWidthOrHeight = 0f;
                 }
+                // Stage 4에서도 HUD가 Virtaul OS 폭(1440x1080) 안에 정렬되도록 SafeFrame으로 감쌉니다.
+                var safeFrameGo = new GameObject("VirtualOS_SafeFrame", typeof(RectTransform));
+                safeFrameGo.layer = _hudObj.layer;
+                var safeFrame = (RectTransform)safeFrameGo.transform;
+                safeFrame.SetParent(_hudObj.transform, false);
+                safeFrame.anchorMin = new Vector2(0.5f, 0.5f);
+                safeFrame.anchorMax = new Vector2(0.5f, 0.5f);
+                safeFrame.pivot = new Vector2(0.5f, 0.5f);
+                safeFrame.sizeDelta = new Vector2(1440f, 1080f);
+                safeFrame.anchoredPosition = Vector2.zero;
+                safeFrame.localScale = Vector3.one;
+
+                var existingChildren = new List<Transform>();
+                for (int i = 0; i < _hudObj.transform.childCount; i++)
+                {
+                    var child = _hudObj.transform.GetChild(i);
+                    if (child != safeFrame)
+                        existingChildren.Add(child);
+                }
+                foreach (var child in existingChildren)
+                    child.SetParent(safeFrame, false);
+
                 // Stage 4에서는 위험도·경험치 바를 숨기고 BossHpBar를 우상단 최상단으로 배치합니다.
-                var dangerBar = _hudObj.transform.Find("VirusDangerBar");
+                var dangerBar = safeFrame.Find("VirusDangerBar");
                 if (dangerBar != null)
                     dangerBar.gameObject.SetActive(false);
-                var xpBar = _hudObj.transform.Find("XpBar");
+                var xpBar = safeFrame.Find("XpBar");
                 if (xpBar != null)
                     xpBar.gameObject.SetActive(false);
-                var bossHpBar = _hudObj.transform.Find("BossHpBar") as RectTransform;
+                var bossHpBar = safeFrame.Find("BossHpBar") as RectTransform;
                 if (bossHpBar != null)
                 {
                     bossHpBar.anchoredPosition = new Vector2(bossHpBar.anchoredPosition.x, 0f);
@@ -218,6 +262,16 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
             {
                 Debug.LogError("[ILoveYouGameBattle] Boss_ILOVEYOU.BeginBattle() 실패", this);
                 CleanupBattle(restoreSequenceOnDefeat: true);
+            }
+        }
+
+        private static void NormalizeTransformChainZ(Transform leaf, Transform stopAt)
+        {
+            for (var cur = leaf; cur != null && cur != stopAt; cur = cur.parent)
+            {
+                var lp = cur.localPosition;
+                if (Mathf.Abs(lp.z) > 0.01f)
+                    cur.localPosition = new Vector3(lp.x, lp.y, 0f);
             }
         }
 
@@ -279,7 +333,8 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
             if (_boss != null)
                 _boss.StopPatterns();
 
-            // 까투리톡 ChatSurface(range.parent) 아래에 소환된 분신(CloneUnit), 방화벽(FirewallWall), 투사체를 모두 정리합니다.
+            // 까투리톡 ChatSurface(range.parent) 아래에 소환된 분신(CloneUnit), 방화벽(FirewallWall), 투사체 및 감염 분신을 모두 정리합니다.
+            ILoveYouCorruptedClone.ClearAll();
             CleanupWeaponSpawns(ready != null && ready.BattleRange != null ? ready.BattleRange.transform.parent : null);
 
             if (_hudObj != null)
@@ -318,6 +373,7 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
 
             // 전투 종료 후 화면 모서리(STAGE_ORIGIN) 등에 남는 파티클 잔상을 즉시 완전 소거합니다.
             ILoveYouFxPlayer.ClearAllActiveEffects();
+            ReleaseSpawnedFxSystems();
 
             _boss = null;
             _player = null;
@@ -331,6 +387,47 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
                 ready.Sequence.RestoreFromDefeat();
 
             Cursor.visible = restoreSequenceOnDefeat ? true : _previousCursorVisibility;
+        }
+
+        private void EnsureFxSystems()
+        {
+            if (UIEffectCamera.Instance == null)
+            {
+                _spawnedFxCameraObj = new GameObject("UIEffectCamera_ILOVEYOU");
+                _spawnedFxCameraObj.SetActive(false);
+                var fxCam = _spawnedFxCameraObj.AddComponent<UIEffectCamera>();
+                FxCamSortingOrderField?.SetValue(fxCam, 5);
+                var shader = fxOverlayShader != null ? fxOverlayShader : Shader.Find("SUNFISHH/EffectOverlay");
+                if (shader != null)
+                    FxCamOverlayShaderField?.SetValue(fxCam, shader);
+                _spawnedFxCameraObj.SetActive(true);
+            }
+
+            if (EffectPoolManager.Instance == null)
+            {
+                _spawnedEffectPoolObj = new GameObject("EffectPoolManager_ILOVEYOU");
+                _spawnedEffectPoolObj.SetActive(false);
+                var pool = _spawnedEffectPoolObj.AddComponent<EffectPoolManager>();
+                FxPoolPrewarmField?.SetValue(pool, prewarmEffects ?? Array.Empty<EffectPlayer>());
+                _spawnedEffectPoolObj.SetActive(true);
+            }
+        }
+
+        private void ReleaseSpawnedFxSystems()
+        {
+            if (_spawnedEffectPoolObj != null)
+            {
+                _spawnedEffectPoolObj.SetActive(false);
+                Destroy(_spawnedEffectPoolObj);
+                _spawnedEffectPoolObj = null;
+            }
+
+            if (_spawnedFxCameraObj != null)
+            {
+                _spawnedFxCameraObj.SetActive(false);
+                Destroy(_spawnedFxCameraObj);
+                _spawnedFxCameraObj = null;
+            }
         }
 
         private static void CleanupWeaponSpawns(Transform chatSurface)

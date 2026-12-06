@@ -9,6 +9,7 @@ namespace TYU.Script.Virtual_OS.Virus.Viruses
         private readonly List<RectTransform> _windows = new();
         private readonly List<Vector2> _velocities = new();
         private readonly Vector3[] _corners = new Vector3[4];
+        private readonly Vector3[] _boundsCorners = new Vector3[4];
         private bool _drifting;
 
         public override float Cooldown => 0f;
@@ -46,11 +47,24 @@ namespace TYU.Script.Virtual_OS.Virus.Viruses
                 window.position += (Vector3)(v * Time.deltaTime);
 
                 window.GetWorldCorners(_corners);
+                float minX = 0f;
+                float maxX = Screen.width;
+                float minY = 0f;
+                float maxY = Screen.height;
+                if (window.parent is RectTransform parentRect)
+                {
+                    parentRect.GetWorldCorners(_boundsCorners);
+                    minX = _boundsCorners[0].x;
+                    maxX = _boundsCorners[2].x;
+                    minY = _boundsCorners[0].y;
+                    maxY = _boundsCorners[2].y;
+                }
+
                 Vector3 push = Vector3.zero;
-                if (_corners[0].x < 0f) { push.x = -_corners[0].x; v.x = Mathf.Abs(v.x); }
-                else if (_corners[2].x > Screen.width) { push.x = Screen.width - _corners[2].x; v.x = -Mathf.Abs(v.x); }
-                if (_corners[0].y < 0f) { push.y = -_corners[0].y; v.y = Mathf.Abs(v.y); }
-                else if (_corners[2].y > Screen.height) { push.y = Screen.height - _corners[2].y; v.y = -Mathf.Abs(v.y); }
+                if (_corners[0].x < minX) { push.x = minX - _corners[0].x; v.x = Mathf.Abs(v.x); }
+                else if (_corners[2].x > maxX) { push.x = maxX - _corners[2].x; v.x = -Mathf.Abs(v.x); }
+                if (_corners[0].y < minY) { push.y = minY - _corners[0].y; v.y = Mathf.Abs(v.y); }
+                else if (_corners[2].y > maxY) { push.y = maxY - _corners[2].y; v.y = -Mathf.Abs(v.y); }
 
                 window.position += push;
                 _velocities[i] = v;

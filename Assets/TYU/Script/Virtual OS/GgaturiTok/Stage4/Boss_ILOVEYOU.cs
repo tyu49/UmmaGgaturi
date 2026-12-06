@@ -55,6 +55,7 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
         protected override void Awake()
         {
             base.Awake();
+            EnsureTriggerColliders();
             if (moodGraphic != null)
                 _normalColor = moodGraphic.color;
             Died += OnBossDied;
@@ -97,6 +98,7 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
             LastParriedCount = 0;
             _nextCorruptionAt = Time.time + corruptionInitialDelay;
             ResetPatternStrength();
+            EnsureTriggerColliders();
             Init(range, player.transform);
             BindTarget(player);
             UpdateArenaScale(range);
@@ -128,6 +130,8 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
 
             if (ActivePattern != null)
                 ActivePattern.Cancel();
+
+            ILoveYouCorruptedClone.ClearAll();
 
             LastParriedCount = 0;
             _nextCorruptionAt = float.PositiveInfinity;
@@ -323,6 +327,24 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
             pattern.Started -= OnPatternStarted;
             pattern.Ended -= OnPatternEnded;
             ActivePattern = null;
+        }
+
+        internal void SpawnCorruptedClone(Vector2 position, float cloneMaxHp)
+        {
+            if (IsDead || Player == null)
+                return;
+
+            Sprite cursorSprite = Player.transform.Find("Image")?.GetComponent<UnityEngine.UI.Image>()?.sprite;
+            ILoveYouCorruptedClone.Spawn(this, position, cloneMaxHp, cursorSprite);
+        }
+
+        private void EnsureTriggerColliders()
+        {
+            foreach (var col in GetComponentsInChildren<Collider2D>(true))
+            {
+                if (col != null)
+                    col.isTrigger = true;
+            }
         }
 
         private void OnBossDied(AbstractEnemy _) => StopPatterns();

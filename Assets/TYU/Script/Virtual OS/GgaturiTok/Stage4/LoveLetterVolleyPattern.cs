@@ -170,6 +170,10 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
                             yield break;
                         }
                     }
+                    else if (!returning && effects.TryHitClone(from, shot.Position, shot.Radius, out _))
+                    {
+                        hit = true;
+                    }
 
                     if (!hit && !shot.Expired && effects.Bounds.Contains(shot.Position))
                         continue;

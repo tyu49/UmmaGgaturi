@@ -151,6 +151,11 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
                         if (boss.Player == null)
                             yield break;
                     }
+                    else if (effects.HitClonesInRect(swept) > 0)
+                    {
+                        effects.PlayBurst(sendBurstFx, to, 0f, effects.ProjectileFx(burstFxScale));
+                        hit = true;
+                    }
 
                     if (!hit && (direction > 0f ? swept.xMax < arena.xMax : swept.xMin > arena.xMin))
                         continue;

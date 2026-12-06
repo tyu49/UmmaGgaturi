@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using Latte_Lover.LHS_PackageImport._03._Scripts;
+using SUNFISHH.Scripts.Player.Weapon;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -38,6 +39,7 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
             public Vector2 Dir;
             public float Angle;
             public bool Hit;
+            public HashSet<CloneUnit> HitClones;
         }
 
         protected override IEnumerator Run(Boss_ILOVEYOU boss)
@@ -139,7 +141,8 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
                     Previous = start,
                     Dir = rushDir,
                     Angle = rushAngle,
-                    Hit = false
+                    Hit = false,
+                    HitClones = new HashSet<CloneUnit>()
                 });
             }
 
@@ -191,6 +194,9 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
                         if (boss.Player == null)
                             yield break;
                     }
+
+                    if (effects.HitClonesInRect(swept, u.HitClones) > 0)
+                        effects.PlayBurst(hitImpactFx, position, u.Angle, effects.ProjectileFx(hitFxScale));
 
                     u.Previous = position;
                 }

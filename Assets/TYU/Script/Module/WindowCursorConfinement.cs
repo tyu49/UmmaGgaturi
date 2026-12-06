@@ -49,6 +49,11 @@ namespace TYU.Script.Module
 
         private void OnEnable()
         {
+            // AbstractWindow.CloseWindow()에서 월드 Z=0으로 설정되어 localPosition.z가 크게 틀어지는 현상을 복구합니다.
+            var lp = transform.localPosition;
+            if (Mathf.Abs(lp.z) > 0.01f)
+                transform.localPosition = new Vector3(lp.x, lp.y, 0f);
+
             if (!Registered.Contains(this))
                 Registered.Add(this);
             ResolveBounds();

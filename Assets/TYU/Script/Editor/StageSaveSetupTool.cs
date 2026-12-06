@@ -36,7 +36,7 @@ namespace TYU.Script.Editor
                 STAGE1_SCENE,
                 progressOnEnter: StageProgress.Stage1,
                 saveStage2OnStage1Clear: true,
-                saveFinalStageOnStage2Clear: false,
+                saveFinalStageOnStage2Clear: true,
                 resetToZeroOnStage4Recovery: false,
                 addStage3EntryTrigger: false);
             ConfigureStageScene(

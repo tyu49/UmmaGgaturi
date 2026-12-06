@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using Latte_Lover.LHS_PackageImport._03._Scripts;
 using SUNFISHH.Scripts.Player;
+using SUNFISHH.Scripts.Player.Weapon;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -153,6 +154,77 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
 
         public void HitPlayer(Vector2 from) => _boss.Player.TakeDamage(Damage, from, _boss.Data);
 
+        /// <summary>
+        /// 선분(from -> to)이 활성 분신(CloneUnit)과 충돌하면 데미지를 주고,
+        /// 보스 공격으로 분신이 파괴된 경우 그 위치에 핑크색 적군 분신을 생성합니다.
+        /// </summary>
+        public bool TryHitClone(Vector2 from, Vector2 to, float radius, out Vector2 hitPosition, float damageOverride = -1f)
+        {
+            hitPosition = to;
+            if (CloneUnit.Actives.Count == 0)
+                return false;
+
+            float dmg = damageOverride > 0f ? damageOverride : Damage;
+            float hitPad = ScaledUnits(18f);
+            for (int i = CloneUnit.Actives.Count - 1; i >= 0; i--)
+            {
+                var clone = CloneUnit.Actives[i];
+                if (clone == null || !clone.IsAlive)
+                    continue;
+
+                Vector2 clonePos = clone.transform.position;
+                if (!Crosses(from, to, clonePos, radius + hitPad))
+                    continue;
+
+                hitPosition = clonePos;
+                DamageClone(clone, dmg);
+                return true;
+            }
+
+            return false;
+        }
+
+        /// <summary>
+        /// 사각형 영역(말풍선·장판) 안에 있는 모든 분신에게 데미지를 적용합니다.
+        /// hitSet을 전달하면 동일 공격 내에서 이미 맞은 분신 중복 타격을 방지합니다.
+        /// </summary>
+        public int HitClonesInRect(Rect area, HashSet<CloneUnit> hitSet = null, float damageOverride = -1f)
+        {
+            if (CloneUnit.Actives.Count == 0)
+                return 0;
+
+            float dmg = damageOverride > 0f ? damageOverride : Damage;
+            int hits = 0;
+            for (int i = CloneUnit.Actives.Count - 1; i >= 0; i--)
+            {
+                var clone = CloneUnit.Actives[i];
+                if (clone == null || !clone.IsAlive)
+                    continue;
+                if (hitSet != null && hitSet.Contains(clone))
+                    continue;
+                if (!area.Contains(clone.transform.position))
+                    continue;
+
+                hitSet?.Add(clone);
+                DamageClone(clone, dmg);
+                hits++;
+            }
+
+            return hits;
+        }
+
+        public void DamageClone(CloneUnit clone, float damage)
+        {
+            if (clone == null || !clone.IsAlive || damage <= 0f)
+                return;
+
+            Vector2 pos = clone.transform.position;
+            float maxHp = clone.MaxHp;
+            clone.TakeDamage(damage);
+            if (!clone.IsAlive)
+                _boss.SpawnCorruptedClone(pos, maxHp);
+        }
+
         public IEnumerator PlayShots(List<Shot> shots)
         {
             while (shots.Count > 0)
@@ -168,6 +240,10 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
                         HitPlayer(from);
                         if (_boss.Player == null)
                             yield break;
+                    }
+                    else if (TryHitClone(from, shot.Position, shot.Radius, out _))
+                    {
+                        hit = true;
                     }
 
                     if (!hit && Bounds.Contains(shot.Position) && !shot.Expired)

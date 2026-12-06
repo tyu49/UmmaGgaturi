@@ -1,4 +1,5 @@
-﻿using SUNFISHH.Scripts.System;
+﻿using PrimeTween;
+using SUNFISHH.Scripts.System;
 using UnityEngine;
 
 namespace TYU.Script.Virtual_OS.GgaturiTok
@@ -57,6 +58,7 @@ namespace TYU.Script.Virtual_OS.GgaturiTok
                 layerReplace.enabled = false;
             }
 
+            NormalizeLocalZ();
             SyncBattleRange();
         }
 
@@ -127,10 +129,27 @@ namespace TYU.Script.Virtual_OS.GgaturiTok
                 base.MaxWindow();
         }
 
+        public override void OpenWindow()
+        {
+            Tween.StopAll(transform);
+            base.OpenWindow();
+            NormalizeLocalZ();
+        }
+
         public override void CloseWindow()
         {
             if (!_battleWindowLocked)
+            {
                 base.CloseWindow();
+                NormalizeLocalZ();
+            }
+        }
+
+        internal void NormalizeLocalZ()
+        {
+            var lp = transform.localPosition;
+            if (Mathf.Abs(lp.z) > 0.01f)
+                transform.localPosition = new Vector3(lp.x, lp.y, 0f);
         }
 
         [ContextMenu("Init")]
