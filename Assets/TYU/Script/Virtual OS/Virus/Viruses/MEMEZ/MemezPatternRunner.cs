@@ -142,9 +142,6 @@ namespace TYU.Script.Virtual_OS.Virus.Viruses
             Boss.MoveToWindow(target);
             PlayFx(Boss.transform.position);
 
-            var window = Context.WindowOf(target);
-            Context.Notice(string.Format(settings.TeleportNoticeFormat, window != null ? window.DisplayName : target.transform.parent.name),
-                settings.TeleportNoticeSub);
             Context.Shake(settings.TeleportShakeTime, settings.TeleportShakeStrength);
         }
 
