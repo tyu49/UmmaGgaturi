@@ -12,6 +12,8 @@ namespace TYU.Script.Virtual_OS.TaskBar
         [field: SerializeField] public TaskBarAppMover AppMover;
         private List<TaskBarApplication> _tBApps = new();
         private Dictionary<ApplicationSO, TaskBarApplication> _appDict = new();
+        private readonly List<TaskBarApplication> _hiddenPinnedApps = new();
+        private AbstractWindow _battleWindow;
         private float _baseWidth;
         public void Initialize()
         {
@@ -26,21 +28,67 @@ namespace TYU.Script.Virtual_OS.TaskBar
             tb.Initialize(data, this, new Vector2(_tBApps.Count * _baseWidth, 0f), window);
             _appDict.TryAdd(data, tb);
             _tBApps.Add(tb);
+            if (_battleWindow != null && window != _battleWindow && data.LockInTaskBar)
+                HidePinnedApp(tb);
+
             return tb;
         }
 
         private void SortApps()
         {
-            for (var i = 0; i < _tBApps.Count; ++i)
+            int visibleIndex = 0;
+            foreach (var app in _tBApps)
             {
-                _tBApps[i].MoveTo(i * _baseWidth);
+                if (app != null && app.gameObject.activeSelf)
+                    app.MoveTo(visibleIndex++ * _baseWidth);
             }
+        }
+
+        internal void ShowOnlyBattleApp(AbstractWindow battleWindow)
+        {
+            _battleWindow = battleWindow;
+            AppMover.StopMove();
+            foreach (var app in _tBApps.ToArray())
+            {
+                if (app.Window == battleWindow)
+                    continue;
+
+                if (app._myData.LockInTaskBar)
+                    HidePinnedApp(app);
+                else
+                    RemoveApp(app._myData);
+            }
+
+            SortApps();
+        }
+
+        private void HidePinnedApp(TaskBarApplication app)
+        {
+            if (!app.gameObject.activeSelf)
+                return;
+
+            app.gameObject.SetActive(false);
+            _hiddenPinnedApps.Add(app);
+        }
+
+        internal void RestorePinnedApps()
+        {
+            _battleWindow = null;
+            foreach (var app in _hiddenPinnedApps)
+            {
+                if (app != null)
+                    app.gameObject.SetActive(true);
+            }
+
+            _hiddenPinnedApps.Clear();
+            SortApps();
         }
 
         public void RemoveApp(ApplicationSO data)
         {
             if (!_appDict.TryGetValue(data, out var key)) return;
             _tBApps.Remove(key);
+            _hiddenPinnedApps.Remove(key);
             Destroy(_appDict[data].gameObject);
             _appDict.Remove(data);
             SortApps();
