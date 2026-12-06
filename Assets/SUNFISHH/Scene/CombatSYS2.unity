@@ -4391,6 +4391,9 @@ MonoBehaviour:
   dangerSource: 2
   shakeFrequency: 25
   intro: {fileID: 1312494410}
+  introSound: 4
+  bossAppearSound: 14
+  noticeSound: 3
   startOnPlay: 0
   useVirusManagerDanger: 1
   trapCount: 0

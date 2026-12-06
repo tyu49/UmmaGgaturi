@@ -5,7 +5,7 @@ namespace SUNFISHH.Scripts.Player
 {
     public class StabilityModule : MonoBehaviour
     {
-        [SerializeField, Min(1)] private int _maxStability = 100;
+        [SerializeField, Min(1)] private int _maxStability = 80;
         [SerializeField] private float _invincibleTime = 1f;
 
         public int MaxStability => _maxStability;
