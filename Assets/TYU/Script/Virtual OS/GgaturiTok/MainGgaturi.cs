@@ -18,6 +18,7 @@ namespace TYU.Script.Virtual_OS.GgaturiTok
         private RectTransform _battleArea;
 
         protected override bool CanDrag => !_battleWindowLocked && base.CanDrag;
+        internal BoxCollider2D BattleRange => battleRange;
 
         protected override void Awake()
         {
@@ -55,6 +56,24 @@ namespace TYU.Script.Virtual_OS.GgaturiTok
                 _layerReplaceWasEnabled = layerReplace.enabled;
                 layerReplace.enabled = false;
             }
+
+            SyncBattleRange();
+        }
+
+        internal void SyncBattleRange()
+        {
+            if (_battleArea == null || battleRange == null)
+                return;
+
+            Canvas.ForceUpdateCanvases();
+            var boxTransform = battleRange.transform;
+            var rect = _battleArea.rect;
+            Vector2 min = boxTransform.InverseTransformPoint(_battleArea.TransformPoint(rect.min));
+            Vector2 max = boxTransform.InverseTransformPoint(_battleArea.TransformPoint(rect.max));
+            battleRange.size = max - min;
+            battleRange.offset = (min + max) * 0.5f;
+            battleRange.enabled = true;
+            Physics2D.SyncTransforms();
         }
 
         internal void UnlockBattleWindow()

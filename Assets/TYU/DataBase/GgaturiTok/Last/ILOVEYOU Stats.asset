@@ -15,7 +15,7 @@ MonoBehaviour:
   <EnemyName>k__BackingField: ILOVEYOU
   <DisplayName>k__BackingField: ILOVEYOU
   <Xp>k__BackingField: 0
-  <MaxHp>k__BackingField: 210
+  <MaxHp>k__BackingField: 840
   <MoveSpeed>k__BackingField: 150
   <DetectRange>k__BackingField: 400
   <AttackRange>k__BackingField: 60

@@ -59,5 +59,29 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
 
             fx.transform.rotation = Quaternion.Euler(0f, 0f, angle);
         }
+
+        /// <summary>
+        /// 전투 종료 시 EffectPoolManager에 남아있는 모든 활성 파티클(좌하단 STAGE_ORIGIN 잔상 포함)을 즉시 소거합니다.
+        /// </summary>
+        public static void ClearAllActiveEffects()
+        {
+            var pool = EffectPoolManager.Instance;
+            if (pool == null)
+                return;
+
+            var players = pool.GetComponentsInChildren<EffectPlayer>(true);
+            for (int i = 0; i < players.Length; i++)
+            {
+                var ep = players[i];
+                if (ep == null) continue;
+                if (ep.TryGetComponent<FxTracker>(out var tracker))
+                    tracker.enabled = false;
+                if (ep.gameObject.activeSelf)
+                {
+                    ep.ResetEffect();
+                    ep.gameObject.SetActive(false);
+                }
+            }
+        }
     }
 }

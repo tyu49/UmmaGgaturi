@@ -30,8 +30,10 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
             Rect arena = effects.Bounds;
             var active = new List<(ILoveYouMessageBubble Bubble, float Direction, float Speed)>();
 
-            // 패링 성공 횟수당 1회 감소 (0회 패링 = 최대 7회 ~ 5회 패링 = 최소 2회)
-            int totalWaves = Mathf.Clamp(maxWaveCount - boss.LastParriedCount, minWaveCount, maxWaveCount);
+            // 패링 성공 횟수당 1회 감소 (기본 최대 7회~최소 2회, 보스 체력 25% 이하일 때 최대치 +4)
+            int bonus = boss.BonusProjectileCount;
+            int effectiveMaxWaves = maxWaveCount + bonus;
+            int totalWaves = Mathf.Clamp(effectiveMaxWaves - boss.LastParriedCount, minWaveCount, effectiveMaxWaves);
 
             float inputHeight = effects.ScaledUnits(40f);
             Vector2 previewCenter = new Vector2(arena.center.x, arena.yMin + inputHeight * 0.5f + effects.ScaledUnits(4f));
@@ -87,7 +89,8 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
                     effects.PlayBurst(sendBurstFx, previewCenter, 0f, effects.ScaledFx(burstFxScale));
                     clearTextAt = now + 0.09f;
 
-                    int spawnCount = Random.Range(2, 4);
+                    int maxSpawnInclusive = 3 + boss.BonusProjectileCount;
+                    int spawnCount = Random.Range(2, maxSpawnInclusive + 1);
                     var spawnedYs = new List<float>(spawnCount);
                     float yMin = arena.yMin + inputHeight + size.y * 0.75f;
                     float yMax = arena.yMax - size.y * 0.65f;

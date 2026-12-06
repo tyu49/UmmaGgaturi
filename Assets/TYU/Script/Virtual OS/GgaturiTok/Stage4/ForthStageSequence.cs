@@ -15,7 +15,7 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
         private const int StageNumberConst = 4;
 
         int IStageDefeatHandler.StageNumber => StageNumberConst;
-        bool IStageDefeatHandler.CanHandleDefeat => _chatCleared && !_recovered;
+        bool IStageDefeatHandler.CanHandleDefeat => _chatCleared && !_recovered && !ILoveYouGameBattle.HasActiveBattle;
 
         [SerializeField] private MainGgaturi chat;
         [SerializeField] private MailPage conversationTab;
@@ -33,6 +33,7 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
         private Button _attachmentButton;
         private bool _chatCleared;
         private bool _recovered;
+        private bool _recoveryCompletedPublished;
         private MessageSO _nextRecoveryMessage;
         private Coroutine _intro;
         private Coroutine _infection;
@@ -99,6 +100,11 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
         }
 
         void IStageDefeatHandler.RestorePreBattleState()
+        {
+            RestoreFromDefeat();
+        }
+
+        internal void RestoreFromDefeat()
         {
             RestoreConversation();
             Cursor.visible = true;
@@ -206,6 +212,14 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
                 _battleApplications.EnterBattleWindowMode(chat);
 
             chat.LockBattleWindow(_overlay.BattleArea);
+
+            // MaxWindow() 트윈(0.05s)이 완료된 뒤 최종 BattleArea 크기로 Stage 4 보스전을 시작합니다.
+            yield return new WaitForSecondsRealtime(0.08f);
+            if (_overlay != null && _chatCleared && !_recovered)
+            {
+                chat.SyncBattleRange();
+                EventBus<ILoveYouBattleReady>.Publish(new ILoveYouBattleReady(this, chat, chat.BattleRange, _overlay.BattleArea));
+            }
         }
 
         [ContextMenu("Clear ILOVEYOU Chat")]
@@ -231,7 +245,8 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
                 return;
 
             _recovered = true;
-            _attachmentButton.interactable = false;
+            if (_attachmentButton != null)
+                _attachmentButton.interactable = false;
             _nextRecoveryMessage = recoveryMessage;
             StartCoroutine(PlayRestoreTransition());
         }
@@ -300,6 +315,12 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
                     ScrollToLatest(originalScroll);
 
                 waitBeforeNext = true;
+            }
+
+            if (_recovered && !_recoveryCompletedPublished)
+            {
+                _recoveryCompletedPublished = true;
+                EventBus<Stage4RecoveryCompleted>.Publish(new Stage4RecoveryCompleted());
             }
         }
 
@@ -380,4 +401,25 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
     }
 
     public sealed class Stage3ModelTransferCompleted { }
+
+    /// <summary>
+    /// Stage 4(ILOVEYOU) 격파 후 복구 대화가 모두 출력 완료되었을 때 발행됩니다.
+    /// </summary>
+    public sealed class Stage4RecoveryCompleted { }
+
+    public sealed class ILoveYouBattleReady
+    {
+        public ILoveYouBattleReady(ForthStageSequence sequence, MainGgaturi chat, BoxCollider2D battleRange, RectTransform battleArea)
+        {
+            Sequence = sequence;
+            Chat = chat;
+            BattleRange = battleRange;
+            BattleArea = battleArea;
+        }
+
+        public ForthStageSequence Sequence { get; }
+        public MainGgaturi Chat { get; }
+        public BoxCollider2D BattleRange { get; }
+        public RectTransform BattleArea { get; }
+    }
 }

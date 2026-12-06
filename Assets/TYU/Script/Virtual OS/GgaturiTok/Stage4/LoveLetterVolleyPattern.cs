@@ -1,6 +1,8 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Reflection;
 using Latte_Lover.LHS_PackageImport._03._Scripts;
+using SUNFISHH.Scripts.Player;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
@@ -10,6 +12,8 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
     public sealed class LoveLetterVolleyPattern : ILoveYouAttackPattern
     {
         private const int ShotCount = 5;
+        private static readonly FieldInfo AvailableDashTimeField =
+            typeof(PlayerAgent).GetField("_availableDashTime", BindingFlags.Instance | BindingFlags.NonPublic);
         private static Texture2D _fallbackDashTexture;
 
         [SerializeField] private LineRenderer aimLinePrefab;
@@ -34,6 +38,11 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
         [SerializeField, Min(0.05f)] private float letterFxScale = 0.45f;
         [SerializeField, Min(0.05f)] private float impactFxScale = 0.52f;
 
+        private PlayerAgent _parryBoundPlayer;
+        private bool _previousRightClickDash = true;
+        private float _previousAvailableDashTime;
+        private bool _rightClickParryRequested;
+
         protected override IEnumerator Run(Boss_ILOVEYOU boss)
         {
             var effects = CreateEffects(boss);
@@ -42,7 +51,8 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
             float baseLineWidth = effects.ScaledUnits(6f);
             float dashTileLength = Mathf.Max(12f, effects.ScaledUnits(40f));
 
-            var shots = new List<ILoveYouPatternEffects.Shot>(ShotCount);
+            int shotCount = ShotCount + boss.BonusProjectileCount;
+            var shots = new List<ILoveYouPatternEffects.Shot>(shotCount);
             var reflected = new HashSet<ILoveYouPatternEffects.Shot>();
             float nextShot = Time.time + aimTime * Random.Range(0.82f, 1.08f);
             float parryUntil = float.NegativeInfinity;
@@ -50,20 +60,28 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
             int fired = 0;
             int parried = 0;
 
+            BeginParryInputOverride(boss.Player);
+
             var guard = effects.Show("Parry window", effects.PlayerPosition, Vector2.one * effects.ScaledUnits(86f),
                 new Color(0.32f, 0.86f, 1f, 0.65f), parryWindowSprite);
             guard.preserveAspect = true;
             guard.gameObject.SetActive(false);
 
-            while (fired < ShotCount || shots.Count > 0)
+            while (fired < shotCount || shots.Count > 0)
             {
                 if (boss.Player == null)
+                {
+                    RestoreParryInputOverride();
                     yield break;
+                }
 
                 float now = Time.time;
+                SuppressPlayerDash(boss.Player, now);
+
                 Vector2 target = effects.PlayerPosition;
                 Vector2 origin = boss.transform.position;
-                if (Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame && now >= nextParry
+                bool parryTriggered = ConsumeParryInput();
+                if (parryTriggered && now >= nextParry
                     && Time.timeScale > 0f && !boss.Player.InputLocked && !boss.Player.IsDashing && !boss.Player.Status.IsStunned)
                 {
                     parryUntil = now + parryWindow;
@@ -79,7 +97,7 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
                     guard.rectTransform.localScale = new Vector3(gPulse, gPulse, 1f);
                 }
 
-                if (fired < ShotCount)
+                if (fired < shotCount)
                 {
                     float remain = Mathf.Clamp01(nextShot - now);
                     float pulse = 1f + Mathf.Sin(now * 24f) * 0.25f + (1f - remain) * 0.32f;
@@ -111,7 +129,7 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
                             rotateToVelocity: true));
 
                         fired++;
-                        if (fired == ShotCount)
+                        if (fired == shotCount)
                             aimLine.enabled = false;
                         else
                             nextShot = now + PickIrregularDelay();
@@ -147,7 +165,10 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
                             effects.HitPlayer(from);
 
                         if (boss.Player == null)
+                        {
+                            RestoreParryInputOverride();
                             yield break;
+                        }
                     }
 
                     if (!hit && !shot.Expired && effects.Bounds.Contains(shot.Position))
@@ -164,12 +185,80 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
                 yield return null;
             }
 
+            RestoreParryInputOverride();
+
             boss.SetVolleyResult(parried);
-            if (parried == ShotCount)
+            if (parried == shotCount)
             {
                 effects.PlayBurst(parryImpactFx, boss.transform.position, 0f, effects.ScaledFx(impactFxScale * 1.5f));
                 boss.TakeDamage(allParriedBonusDamage, boss.Player.transform.position, interrupt: false);
             }
+        }
+
+        protected override void OnCancelled()
+        {
+            base.OnCancelled();
+            RestoreParryInputOverride();
+        }
+
+        protected override void OnDisable()
+        {
+            RestoreParryInputOverride();
+            base.OnDisable();
+        }
+
+        private void BeginParryInputOverride(PlayerAgent player)
+        {
+            RestoreParryInputOverride();
+            if (player == null)
+                return;
+
+            _parryBoundPlayer = player;
+            _previousRightClickDash = player.RightClickDash;
+            _previousAvailableDashTime = AvailableDashTimeField != null
+                ? (float)AvailableDashTimeField.GetValue(player)
+                : 0f;
+            _rightClickParryRequested = false;
+
+            player.RightClickDash = false;
+            player.RightClickPressed += OnRightClickParryPressed;
+            SuppressPlayerDash(player, Time.time);
+        }
+
+        private void RestoreParryInputOverride()
+        {
+            _rightClickParryRequested = false;
+            if (_parryBoundPlayer == null)
+                return;
+
+            var player = _parryBoundPlayer;
+            _parryBoundPlayer = null;
+
+            player.RightClickPressed -= OnRightClickParryPressed;
+            player.RightClickDash = _previousRightClickDash;
+            if (AvailableDashTimeField != null)
+                AvailableDashTimeField.SetValue(player, Mathf.Min(_previousAvailableDashTime, Time.time));
+        }
+
+        private static void SuppressPlayerDash(PlayerAgent player, float now)
+        {
+            if (player == null || AvailableDashTimeField == null)
+                return;
+
+            AvailableDashTimeField.SetValue(player, now + 1f);
+        }
+
+        private void OnRightClickParryPressed()
+        {
+            _rightClickParryRequested = true;
+        }
+
+        private bool ConsumeParryInput()
+        {
+            bool pressed = _rightClickParryRequested
+                || (Mouse.current != null && Mouse.current.rightButton.wasPressedThisFrame);
+            _rightClickParryRequested = false;
+            return pressed;
         }
 
         private float PickIrregularDelay()

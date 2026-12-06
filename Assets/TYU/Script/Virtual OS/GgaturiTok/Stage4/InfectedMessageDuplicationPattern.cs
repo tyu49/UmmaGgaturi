@@ -32,8 +32,11 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
         {
             var effects = CreateEffects(boss);
             Rect area = effects.Bounds;
-            // 패링 성공 횟수당 1개 감소 (최대 14개 ~ 최소 11개)
-            int count = Mathf.Clamp(maxBubbleCount - boss.LastParriedCount, minBubbleCount, maxBubbleCount);
+            // 패링 성공 횟수당 1개 감소 (기본 14~11개, 보스 체력 25% 이하일 때 +4)
+            int bonus = boss.BonusProjectileCount;
+            int effectiveMinBubbles = minBubbleCount + bonus;
+            int effectiveMaxBubbles = maxBubbleCount + bonus;
+            int count = Mathf.Clamp(effectiveMaxBubbles - boss.LastParriedCount, effectiveMinBubbles, effectiveMaxBubbles);
             Vector2 bubbleSize = new(effects.ProjectileUnits(172f), effects.ProjectileUnits(56f));
             float marginX = Mathf.Min(bubbleSize.x * 0.54f, area.width * 0.16f);
             float marginY = Mathf.Min(bubbleSize.y * 0.65f, area.height * 0.10f);
@@ -113,9 +116,10 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
                 Vector2 center = bubble.transform.position;
                 effects.PlayBurst(explodeFx, center, Random.Range(0f, 360f), effects.ProjectileFx(explodeFxScale));
 
-                for (int i = 0; i < heartsPerBubble; i++)
+                int effectiveHeartsPerBubble = heartsPerBubble + boss.BonusProjectileCount;
+                for (int i = 0; i < effectiveHeartsPerBubble; i++)
                 {
-                    float angle = (i + 0.5f) * Mathf.PI * 2f / heartsPerBubble;
+                    float angle = (i + 0.5f) * Mathf.PI * 2f / effectiveHeartsPerBubble;
                     var direction = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
                     shots.Add(effects.FireHeart(
                         center,

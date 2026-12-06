@@ -50,11 +50,12 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
             Vector2 horizontalSize = new(effects.ProjectileUnits(174f), effects.ProjectileUnits(62f));
             Vector2 verticalSize = new(effects.ProjectileUnits(212f), effects.ProjectileUnits(64f));
 
-            var units = new List<RushUnit>(RushCount);
+            int rushCount = RushCount + boss.BonusProjectileCount;
+            var units = new List<RushUnit>(rushCount);
             var usedVerticalX = new List<float>();
             var usedHorizontalY = new List<float>();
 
-            for (int i = 0; i < RushCount; i++)
+            for (int i = 0; i < rushCount; i++)
             {
                 bool aimPlayer = i == 0;
                 int edge = Random.Range(0, 3); // 0: 좌->우, 1: 우->좌, 2: 위->아래 (3개 모두 개별 랜덤 방향)

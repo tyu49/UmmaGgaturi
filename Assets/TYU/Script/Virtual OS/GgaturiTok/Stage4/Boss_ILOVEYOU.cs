@@ -33,6 +33,9 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
             Enraged
         }
 
+        public const float LowHpPhaseThreshold = 0.25f;
+        public const int LowHpBonusProjectileCount = 4;
+
         public PlayerAgent Player { get; private set; }
         public ILoveYouAttackPattern ActivePattern { get; private set; }
         public ILoveYouAttackPattern ActiveConcurrentPattern { get; private set; }
@@ -40,6 +43,8 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
         public float ArenaScale { get; private set; } = 1f;
         public int LastParriedCount { get; private set; }
         public BossMood CurrentMood { get; private set; } = BossMood.Normal;
+        public bool IsLowHpPhase => Data != null && Data.MaxHp > 0 && Hp <= Data.MaxHp * LowHpPhaseThreshold;
+        public int BonusProjectileCount => IsLowHpPhase ? LowHpBonusProjectileCount : 0;
 
         public event Action<ILoveYouAttackPattern> PatternStarted;
         // The second argument is false when the pattern was cancelled.
