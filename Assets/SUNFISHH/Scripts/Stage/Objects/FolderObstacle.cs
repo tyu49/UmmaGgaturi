@@ -6,7 +6,6 @@ using UnityEngine;
 
 namespace SUNFISHH.Scripts.Stage.Objects
 {
-    // 폴더: 이동 방해 장애물. 투사체는 통과, 지정 백신으로만 파괴
     [RequireComponent(typeof(BlockingArea))]
     public class FolderObstacle : AbstractEnemy
     {
@@ -22,8 +21,7 @@ namespace SUNFISHH.Scripts.Stage.Objects
 
         private void OnEnable() => Status.OnApplied += HandleStatusApplied;
         private void OnDisable() => Status.OnApplied -= HandleStatusApplied;
-
-        // 방화벽 화상도 지정 백신이 아니면 무시
+        
         private void HandleStatusApplied(StatusType type)
         {
             if (type == StatusType.Burn && !damageTypes.Contains(VaccineType.Firewall)) Status.Remove(StatusType.Burn);

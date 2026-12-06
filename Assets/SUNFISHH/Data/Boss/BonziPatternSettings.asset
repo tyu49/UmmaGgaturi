@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d649fe7a66cca94fa413c648956a53a, type: 3}
+  m_Name: BonziPatternSettings
+  m_EditorClassIdentifier: Assembly-CSharp::SUNFISHH.Scripts.Enemy.Bonzi.BonziPatternSettingsSO
+  <MaxDanger>k__BackingField: 100
+  <MaxHpRate>k__BackingField: 1.5
+  <MaxDamageRate>k__BackingField: 1.5
+  <MinCooldownRate>k__BackingField: 0.7
+  <AdCooldown>k__BackingField: 5
+  <AdCount>k__BackingField: {x: 1, y: 1}
+  <AdMaxActive>k__BackingField: 5
+  <AdDangerInterval>k__BackingField: 5
+  <AdDangerAmount>k__BackingField: 3
+  <AdDangerMaxTimes>k__BackingField: 0
+  <AdTitle>k__BackingField: BonziBUDDY
+  <AdMessage>k__BackingField: "\uBB34\uB8CC \uC11C\uBE44\uC2A4\uB97C \uC774\uC6A9\uD558\uC2DC\uACA0\uC2B5\uB2C8\uAE4C?"
+  <BananaCooldown>k__BackingField: 3
+  <BananaSpeed>k__BackingField: 350
+  <BananaDamage>k__BackingField: 8
+  <BananaRadius>k__BackingField: 14
+  <HeyCooldown>k__BackingField: 7
+  <HeyText>k__BackingField: Hey!!
+  <HeyGrowTime>k__BackingField: 0.3
+  <HeyGrowScale>k__BackingField: 1.4
+  <HeyWarnTime>k__BackingField: 0.8
+  <HeyFlyDistance>k__BackingField: 120
+  <HeyFlyTime>k__BackingField: 0.25
+  <HeyRadius>k__BackingField: 110
+  <HeyWaveTime>k__BackingField: 0.35
+  <HeyDamage>k__BackingField: 12
+  <MiniCooldown>k__BackingField: 6
+  <MiniDangerSteps>k__BackingField:
+  - 0
+  - 30
+  - 60
+  - 90
+  <MiniMaxAlive>k__BackingField: 01000000020000000300000004000000i
+  <MiniSpawnOffset>k__BackingField: 80

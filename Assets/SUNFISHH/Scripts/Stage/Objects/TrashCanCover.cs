@@ -5,7 +5,6 @@ using UnityEngine;
 
 namespace SUNFISHH.Scripts.Stage.Objects
 {
-    // 휴지통: 통과 불가, 파괴 불가. 닿은 투사체(아군·적 모두)를 빨아들여 제거
     [RequireComponent(typeof(BlockingArea))]
     public class TrashCanCover : MonoBehaviour
     {
@@ -38,8 +37,7 @@ namespace SUNFISHH.Scripts.Stage.Objects
 
             foreach (var shot in _hits) Suck(shot);
         }
-
-        // Projectile 수정 없이: 컴포넌트를 꺼서 멈추고 연출 후 Despawn
+        
         private void Suck(Projectile shot)
         {
             if (!_sucking.Add(shot)) return;

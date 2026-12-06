@@ -102,7 +102,7 @@ namespace SUNFISHH.Scripts.EditorTool
         public static void CreateData()
         {
             var boss = LoadOrCreate<EnemyDataSO>(BOSS_DATA);
-            SetData(boss, "MEMZ", 500, 60f, 15, 1f, 0f);
+            SetData(boss, "MEMZ", 400, 60f, 15, 1f, 0f);
             Set(boss, B("DetectRange"), 3000f);
             Set(boss, B("AttackRange"), 60f);
             Set(boss, B("DeadDestroyDelay"), 1f);

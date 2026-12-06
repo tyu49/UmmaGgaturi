@@ -33,6 +33,8 @@ namespace SUNFISHH.Scripts.Enemy
 
         [SerializeField] private float maxDamageRate = 1.5f; 
         [SerializeField] private float minCoolTimeRate = 0.7f;
+        [SerializeField] private float minHpRate = 0.5f; // 위험도 0일 때 체력 배율
+        [SerializeField] private float maxHpRate = 1f;
 
         [Header("Spawn")]
         [SerializeField] private int startCount = 1;
@@ -252,6 +254,7 @@ namespace SUNFISHH.Scripts.Enemy
             enemy.transform.SetParent(spawnParent, false);
             enemy.SetDespawnHandler(pool.Return);   
             enemy.Init(windowRange, target);
+            enemy.SetHpRate(Mathf.Lerp(minHpRate, maxHpRate, Danger01));
             enemy.SetPosition(enemy.RandomPointInRange());
 
             enemy.BindTarget(_player);

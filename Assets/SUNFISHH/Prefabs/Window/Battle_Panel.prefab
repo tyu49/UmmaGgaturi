@@ -86,11 +86,11 @@ MonoBehaviour:
   testDanger01: 0
   maxDamageRate: 1.5
   minCoolTimeRate: 0.7
-  startCount: 1
+  startCount: 0
   maxCount: 30
   minTargetCount: 1
   maxTargetCount: 8
-  spawnInterval: 3
+  spawnInterval: 6
   minSpawnInterval: 0.8
   proliferateOffset: 30
 --- !u!1 &7472250597930030547

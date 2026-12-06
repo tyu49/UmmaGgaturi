@@ -348,6 +348,12 @@ namespace SUNFISHH.Scripts.Enemy
 
         #region 공격 / 피격 / 사망
         
+        // 소환 직후 시작 체력 배율 (위험도 스케일)
+        public void SetHpRate(float rate)
+        {
+            if (data != null) Hp = Mathf.Max(1f, data.MaxHp * rate);
+        }
+
         public void SetAttackRate(float damageRate, float coolTimeRate)
         {
             _damageRate = damageRate;
