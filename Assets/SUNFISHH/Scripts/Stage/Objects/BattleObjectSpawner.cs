@@ -6,7 +6,6 @@ using UnityEngine;
 
 namespace SUNFISHH.Scripts.Stage.Objects
 {
-    // 폴더(주기 추가, 최대 수)와 휴지통(1개, 창 좌/우) 생성
     public class BattleObjectSpawner : MonoBehaviour
     {
         [SerializeField] private StageSettingsSO settings;
@@ -98,8 +97,7 @@ namespace SUNFISHH.Scripts.Stage.Objects
             pos = default;
             return false;
         }
-
-        // 플레이어·몬스터·다른 오브젝트와 겹치지 않게
+        
         private bool IsFree(Vector2 pos, float clearance, Vector2 size)
         {
             if (_player != null && ((Vector2)_player.transform.position - pos).sqrMagnitude < clearance * clearance) return false;

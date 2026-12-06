@@ -1,11 +1,11 @@
 using System;
+using SUNFISHH.Scripts.Sound;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 namespace SUNFISHH.Scripts.Enemy.Bonzi
 {
-    // 패턴 1 광고창: 피해 없음, [X]로 제거, 방치 시 위험도 증가 (창마다 따로)
     public class AdPopup : MonoBehaviour
     {
         [SerializeField] private Button closeButton;
@@ -43,6 +43,7 @@ namespace SUNFISHH.Scripts.Enemy.Bonzi
             transform.SetAsLastSibling();
             transform.position = new Vector3(pos.x, pos.y, transform.position.z);
             KeepOnScreen();
+            SoundManager.Play(SoundType.Error);
         }
 
         private void Update()

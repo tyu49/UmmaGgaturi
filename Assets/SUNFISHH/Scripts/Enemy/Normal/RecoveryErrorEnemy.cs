@@ -12,7 +12,7 @@ namespace SUNFISHH.Scripts.Enemy
 
         protected override void Support(AbstractEnemy ally)
         {
-            ally.Heal(ally.Data.MaxHp * healRate);
+            ally.Heal(ally.MaxHp * healRate);
         }
     }
 }

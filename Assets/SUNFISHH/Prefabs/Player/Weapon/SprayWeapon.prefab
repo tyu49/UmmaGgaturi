@@ -37,7 +37,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 140, y: 140}
+  m_SizeDelta: {x: 280, y: 280}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3077670722916577318
 CanvasRenderer:
@@ -99,7 +99,7 @@ Canvas:
   m_AdditionalShaderChannelsFlag: 0
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
-  m_SortingOrder: 1
+  m_SortingOrder: 29
   m_TargetDisplay: 0
 --- !u!114 &3219333671135716916
 MonoBehaviour:
@@ -114,10 +114,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SUNFISHH.Scripts.Player.Weapon.SprayWeapon
   _bonusAttackPower: 1
+  _attackRange: 140
   _changeColor: {r: 0, g: 0.94, b: 1, a: 1}
   _attackVisual: {fileID: 8086137699962442257}
   _attackVisualDur: 0.15
   _effectPrefab: {fileID: 7134821319945514022, guid: 984a254d6c34ac541aded49fb835e2b0, type: 3}
   _effectShader: {fileID: 4800000, guid: 1fa19d3f8dcc440418717721639e2154, type: 3}
-  _effectSize: 280
+  _effectSize: 560
   _effectViewSize: 8

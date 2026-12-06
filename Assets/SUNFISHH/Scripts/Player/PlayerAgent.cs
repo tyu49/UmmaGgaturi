@@ -5,6 +5,7 @@ using PrimeTween;
 using SUNFISHH.Scripts.Enemy;
 using SUNFISHH.Scripts.Feedback;
 using SUNFISHH.Scripts.Player.Weapon;
+using SUNFISHH.Scripts.Sound;
 using SUNFISHH.Scripts.Status;
 using SUNFISHH.Scripts.Upgrade;
 using UnityEngine;
@@ -56,6 +57,10 @@ namespace SUNFISHH.Scripts.Player
         [SerializeField] private FeedbackPlayer _healFeedback;
         private BlinkFeedback _blink;
 
+        [Header("Sound")]
+        [SerializeField, Range(0f, 1f)] private float _dangerRatio = 0.15f;
+        private readonly HashSet<StatusType> _debuffs = new();
+
         private StabilityModule _stability;
         public StabilityModule Stability => _stability;
         public bool IsDead => _stability != null && _stability.IsDead;
@@ -81,7 +86,10 @@ namespace SUNFISHH.Scripts.Player
             if (!TryGetComponent(out _status)) _status = gameObject.AddComponent<StatusEffectModule>();
             _stability.OnDead += HandleDead;
             _stability.OnHealed += HandleHealed;
+            _stability.OnStabilityChanged += HandleStabilityChanged;
             _status.OnBurnTick += HandleBurnTick;
+            _status.OnApplied += HandleStatusApplied;
+            _status.OnRemoved += HandleStatusRemoved;
             if (_healFeedback == null)
             {
                 var heal = transform.Find("HealFeedback");
@@ -106,8 +114,14 @@ namespace SUNFISHH.Scripts.Player
             {
                 _stability.OnDead -= HandleDead;
                 _stability.OnHealed -= HandleHealed;
+                _stability.OnStabilityChanged -= HandleStabilityChanged;
             }
-            if (_status != null) _status.OnBurnTick -= HandleBurnTick;
+            if (_status != null)
+            {
+                _status.OnBurnTick -= HandleBurnTick;
+                _status.OnApplied -= HandleStatusApplied;
+                _status.OnRemoved -= HandleStatusRemoved;
+            }
         }
 
         private void OnEnable()
@@ -193,6 +207,7 @@ namespace SUNFISHH.Scripts.Player
             Vector2 to = ClampInRect(GetWorldRect(_curRange), pos + dir * _dashDistance);
 
             IsDashing = true;
+            SoundManager.Play(SoundType.Dash);
             _stability.SetInvincible(_dashDuration);
             moveCompo.Knockback(to, _dashDuration);
         }
@@ -349,6 +364,7 @@ namespace SUNFISHH.Scripts.Player
             if (!ApplyDamage(damage)) return;
 
             Push(hitFrom, _knockbackDistance, _knockbackDuration);
+            SoundManager.Play(SoundType.PlayerHit);
 
             if (_hitFeedback != null) _hitFeedback.PlayAllFeedback(damage);
         }
@@ -374,16 +390,38 @@ namespace SUNFISHH.Scripts.Player
 
         private void HandleBurnTick(float damage)
         {
-            if (ApplyDamage(damage) && _hitFeedback != null) _hitFeedback.PlayAllFeedback(damage);
+            if (!ApplyDamage(damage)) return;
+            SoundManager.Play(SoundType.PlayerHit);
+            if (_hitFeedback != null) _hitFeedback.PlayAllFeedback(damage);
         }
 
         private void HandleHealed(int amount)
         {
+            SoundManager.Play(SoundType.Heal);
             if (_healFeedback != null) _healFeedback.PlayAllFeedback(amount);
+        }
+
+        private void HandleStabilityChanged(int cur, int max)
+        {
+            if (!IsDead && cur < max * _dangerRatio) SoundManager.PlayLoop(SoundType.Danger);
+            else SoundManager.StopLoop();
+        }
+
+        // 보호막은 디버프 아님
+        private void HandleStatusApplied(StatusType type)
+        {
+            if (type != StatusType.Shield && _debuffs.Add(type)) SoundManager.Play(SoundType.Debuff);
+        }
+
+        private void HandleStatusRemoved(StatusType type)
+        {
+            if (_debuffs.Remove(type) && !IsDead) SoundManager.Play(SoundType.DebuffClear);
         }
 
         private void HandleDead()
         {
+            SoundManager.StopLoop();
+            SoundManager.Play(SoundType.PlayerDead);
             _status.Clear();
             IsDashing = false;
             moveCompo.StopKnockback();

@@ -1,11 +1,19 @@
 using SUNFISHH.Scripts.Stage;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace SUNFISHH.Scripts.Enemy.Bonzi
 {
     public sealed class BonziBoss : AbstractEnemy, IStageBoss
     {
+        [Header("Pose")]
+        [SerializeField] private Image face;
+        [SerializeField] private Sprite idlePose;
+        [SerializeField] private Sprite deadPose;
+        [SerializeField] private float poseTime = 0.8f;
+
         private float _hpRate = 1f;
+        private float _poseUntil;
 
         public BonziPatternRunner Patterns { get; private set; }
         public float Danger01 { get; private set; }
@@ -14,6 +22,27 @@ namespace SUNFISHH.Scripts.Enemy.Bonzi
         {
             base.Awake();
             Patterns = GetComponentInChildren<BonziPatternRunner>(true);
+            Died += HandleDied;
+        }
+
+        protected override void Update()
+        {
+            base.Update();
+            if (_poseUntil <= 0f || Time.time < _poseUntil || IsDead) return;
+            _poseUntil = 0f;
+            if (face != null && idlePose != null) face.sprite = idlePose;
+        }
+
+        public void ShowPose(Sprite pose)
+        {
+            if (face == null || pose == null || IsDead) return;
+            face.sprite = pose;
+            _poseUntil = Time.time + poseTime;
+        }
+
+        private void HandleDied(AbstractEnemy enemy)
+        {
+            if (face != null && deadPose != null) face.sprite = deadPose;
         }
 
         public void Begin(StageContext context, BoxCollider2D range)
@@ -52,7 +81,7 @@ namespace SUNFISHH.Scripts.Enemy.Bonzi
             machine.AddState(EnemyStateType.Attack, move);
         }
 
-        public override bool PerformAttack() => false; // 직접 공격 없음 (패턴 4종만)
+        public override bool PerformAttack() => false;
 
         public override void TakeDamage(float damage, Vector2 hitFrom, bool interrupt = true, bool isCritical = false)
         {

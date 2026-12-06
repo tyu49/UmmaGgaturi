@@ -337,7 +337,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TYU.Script.Virtual_OS.Virus.BonjiBuddy.BonziBuddyBattleTransition
   redVolume: {fileID: 0}
-  firstBattle: {fileID: 11400000, guid: ada745de2f65dab49b32817ccad6c2c7, type: 2}
+  firstBattle: {fileID: 11400000, guid: d8b4705cc1844f4b9fad64fe315f38d7, type: 2}
 --- !u!1 &4373614935629577897
 GameObject:
   m_ObjectHideFlags: 0

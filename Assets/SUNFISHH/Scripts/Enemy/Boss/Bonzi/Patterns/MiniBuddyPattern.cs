@@ -6,7 +6,6 @@ using UnityEngine;
 
 namespace SUNFISHH.Scripts.Enemy.Bonzi
 {
-    // 패턴 4 가짜 도우미: 보스 창에 소환 (위험도 단계별 최대 수)
     public class MiniBuddyPattern : AbstractBonziPattern
     {
         [SerializeField] private MiniBuddyEnemy buddyPrefab;

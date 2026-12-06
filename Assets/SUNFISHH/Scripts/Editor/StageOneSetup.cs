@@ -37,6 +37,7 @@ namespace SUNFISHH.Scripts.EditorTool
         private const string ZONE_PREFAB = ROOT + "/Prefabs/Boss/InfectionZone.prefab";
         private const string FOLDER_PREFAB = ROOT + "/Prefabs/Stage/Folder.prefab";
         private const string TRASH_PREFAB = ROOT + "/Prefabs/Stage/TrashCan.prefab";
+        private const string ART_UI = "Assets/Latte_Lover/LHS_PackageImport/04. Textures/UI Resource/";
 
         private const string ART_POPUP = ART + "/NyanCat/Nyancat_Panel_SystemError.prefab";
         private const string ART_CAT = ART + "/NyanCat/NyanCat.prefab";
@@ -386,8 +387,9 @@ namespace SUNFISHH.Scripts.EditorTool
             if (image != null)
             {
                 image.rectTransform.sizeDelta = size;
-                image.sprite = null; // 임시 (아트 필요)
-                image.color = new Color(1f, 0.82f, 0.3f, 1f);
+                image.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(ART_UI + "Layer 9.png");
+                image.preserveAspect = true;
+                image.color = Color.white;
             }
             SetBoxCollider(inst, size);
             inst.GetComponent<BlockingArea>().Size = size;
@@ -401,7 +403,8 @@ namespace SUNFISHH.Scripts.EditorTool
             var size = new Vector2(56f, 56f);
             var root = NewUI("TrashCan", null, size);
             var image = root.AddComponent<Image>();
-            image.color = new Color(0.55f, 0.6f, 0.65f, 1f); // 임시 (아트 필요)
+            image.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(ART_UI + "Layer 20.png");
+            image.preserveAspect = true;
             image.raycastTarget = false;
             var cover = root.AddComponent<TrashCanCover>();
             cover.GetComponent<BlockingArea>().Size = size;

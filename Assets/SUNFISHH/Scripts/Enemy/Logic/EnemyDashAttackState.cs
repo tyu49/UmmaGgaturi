@@ -8,7 +8,7 @@ namespace SUNFISHH.Scripts.Enemy
         private readonly float _windup;
         private readonly float _dashSpeed;
         private readonly float _dashTime;
-        private readonly RectTransform _indicator; // 준비 중 돌진 방향 표시 (없어도 됨)
+        private readonly RectTransform _indicator; 
         private readonly float _indicatorWidth;
 
         private Vector2 _dashDir;

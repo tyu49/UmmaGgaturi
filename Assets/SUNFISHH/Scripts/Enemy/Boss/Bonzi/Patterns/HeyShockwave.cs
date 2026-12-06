@@ -8,7 +8,6 @@ using UnityEngine.UI;
 
 namespace SUNFISHH.Scripts.Enemy.Bonzi
 {
-    // 패턴 3 말풍선: 보스 위치에서 커짐(착지 지점 예고) → 앞으로 날아감 → 원형 충격파
     public class HeyShockwave : MonoBehaviour
     {
         [SerializeField] private RectTransform bubble;
@@ -53,7 +52,6 @@ namespace SUNFISHH.Scripts.Enemy.Bonzi
         {
             var settings = _runner.Settings;
 
-            // 커짐 + 예고
             SetActive(warnArea, true);
             SetActive(wave, false);
             bubble.gameObject.SetActive(true);
@@ -71,7 +69,6 @@ namespace SUNFISHH.Scripts.Enemy.Bonzi
                 yield return null;
             }
 
-            // 날아감
             for (float t = 0f; t < settings.HeyFlyTime; t += Time.deltaTime)
             {
                 float k = t / settings.HeyFlyTime;
@@ -82,7 +79,6 @@ namespace SUNFISHH.Scripts.Enemy.Bonzi
             SetBubble(_target);
             SetActive(warnArea, false);
 
-            // 충격파 (퍼지는 원에 닿으면 1회 피해)
             int damage = Mathf.Max(1, Mathf.RoundToInt(settings.HeyDamage * _runner.DamageRate));
             bool hit = false;
             SetActive(wave, true);
@@ -110,7 +106,6 @@ namespace SUNFISHH.Scripts.Enemy.Bonzi
             return true;
         }
 
-        // 즉시 제거
         public void End()
         {
             if (!_alive) return;

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using SUNFISHH.Scripts;
 using SUNFISHH.Scripts.Player;
+using SUNFISHH.Scripts.Sound;
 using TYU.Script;
 using TYU.Script.Virtual_OS.GgaturiTok;
 using UnityEngine;
@@ -47,6 +48,7 @@ public class WindowManager : MonoSingleton<WindowManager>
 
     private void MakeNewErrorMessage(MakeNewErrorMessage data)
     {
+        SoundManager.Play(SoundType.Error);
 
     }
 

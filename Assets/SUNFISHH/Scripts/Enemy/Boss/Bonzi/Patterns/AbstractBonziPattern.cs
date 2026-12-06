@@ -4,6 +4,8 @@ namespace SUNFISHH.Scripts.Enemy.Bonzi
 {
     public abstract class AbstractBonziPattern : MonoBehaviour
     {
+        [SerializeField] private Sprite pose;
+
         private float _readyTime;
 
         protected BonziPatternRunner Runner { get; private set; }
@@ -22,18 +24,17 @@ namespace SUNFISHH.Scripts.Enemy.Bonzi
         public void Use()
         {
             _readyTime = Time.time + Cooldown * Runner.CooldownRate;
+            Runner.Boss.ShowPose(pose);
             Execute();
         }
 
         protected abstract void Execute();
 
-        // 진행 중인 공격 중단
         public virtual void Stop()
         {
             StopAllCoroutines();
         }
 
-        // 남아있는 생성물 제거
         public virtual void ClearSpawned() { }
     }
 }

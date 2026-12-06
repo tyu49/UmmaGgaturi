@@ -5,7 +5,6 @@ using UnityEngine;
 
 namespace SUNFISHH.Scripts.Enemy.Bonzi
 {
-    // 패턴 2 바나나: 플레이어 방향 적 투사체. 플레이어·휴지통(TrashCanCover)·화면 밖에서 소멸
     public class BananaPattern : AbstractBonziPattern
     {
         [SerializeField] private Projectile bananaPrefab;
