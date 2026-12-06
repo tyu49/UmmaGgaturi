@@ -70,7 +70,7 @@ namespace TYU.Script.Virtual_OS.GgaturiTok
             if (TryGetComponent<WindowLayerReplace>(out var layerReplace))
                 layerReplace.enabled = _layerReplaceWasEnabled;
 
-            if (_restoreWindowedMode && IsMax)
+            if (_restoreWindowedMode && IsMax && isActiveAndEnabled)
                 base.MaxWindow();
 
             if (titleBarControls != null)

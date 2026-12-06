@@ -303,6 +303,11 @@ BoxCollider2D:
   m_CorrespondingSourceObject: {fileID: 8478647253641577327, guid: 6fba9521b715b104b82ae249c570d44b, type: 3}
   m_PrefabInstance: {fileID: 431398540}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &456630165 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 120970059553582158, guid: 907415780b1ad3a4ba6ce6a993862f25, type: 3}
+  m_PrefabInstance: {fileID: 1883397732902485039}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &469033713
 GameObject:
   m_ObjectHideFlags: 0
@@ -837,7 +842,7 @@ GameObject:
   - component: {fileID: 927684854}
   - component: {fileID: 927684853}
   m_Layer: 0
-  m_Name: GameObject
+  m_Name: EventSystem
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1152,6 +1157,69 @@ MonoBehaviour:
   glitchTime: 0.4
   glitchFlicker: 6
   glitchJitter: 8
+--- !u!1 &1312943069
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1312943072}
+  - component: {fileID: 1312943071}
+  - component: {fileID: 1312943070}
+  m_Layer: 0
+  m_Name: CombatDefeatCoordinator
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1312943070
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1312943069}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0f78decc1857ea6409ec25b8420f2d6c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TYU.Script.Virtual_OS.Combat.Stage2DefeatHandler
+  bonziSequence: {fileID: 0}
+  bonziTransition: {fileID: 0}
+  viewerSequence: {fileID: 0}
+  mainGgaturi: {fileID: 0}
+  activeStage2BattleRoot: {fileID: 0}
+--- !u!114 &1312943071
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1312943069}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ce30246c9ad22474d877ee9b7424e0db, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TYU.Script.Virtual_OS.Combat.CombatDefeatCoordinator
+  blackoutSeconds: 3
+--- !u!4 &1312943072
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1312943069}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!224 &1499553763 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 5950562311500480698, guid: 1c80c935ca5f8784997379cadada13fe, type: 3}
@@ -2148,7 +2216,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1809930575}
   - component: {fileID: 1809930578}
-  - component: {fileID: 1809930577}
   - component: {fileID: 1809930576}
   m_Layer: 5
   m_Name: CombatWindows
@@ -2197,29 +2264,6 @@ MonoBehaviour:
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
---- !u!114 &1809930577
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1809930574}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.CanvasScaler
-  m_UiScaleMode: 0
-  m_ReferencePixelsPerUnit: 100
-  m_ScaleFactor: 1
-  m_ReferenceResolution: {x: 800, y: 600}
-  m_ScreenMatchMode: 0
-  m_MatchWidthOrHeight: 0
-  m_PhysicalUnit: 3
-  m_FallbackScreenDPI: 96
-  m_DefaultSpriteDPI: 96
-  m_DynamicPixelsPerUnit: 1
-  m_PresetInfoIsWorld: 0
 --- !u!223 &1809930578
 Canvas:
   m_ObjectHideFlags: 0
@@ -2743,13 +2787,31 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 120970059553582158, guid: 907415780b1ad3a4ba6ce6a993862f25, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1883397732902485043}
   m_SourcePrefab: {fileID: 100100000, guid: 907415780b1ad3a4ba6ce6a993862f25, type: 3}
 --- !u!224 &1883397732902485040 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 6297241418975746483, guid: 907415780b1ad3a4ba6ce6a993862f25, type: 3}
   m_PrefabInstance: {fileID: 1883397732902485039}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1883397732902485043
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 456630165}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c68680c9e30cd94980adc691cccb920, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TYU.Script.Virtual_OS.Combat.BattleHudProximityFader
+  fadedAlpha: 0.2
+  detectionPadding: 28
+  fadeSpeed: 14
 --- !u!1001 &2760997942721948287
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2934,3 +2996,4 @@ SceneRoots:
   - {fileID: 2126496745}
   - {fileID: 1944198825}
   - {fileID: 726054715}
+  - {fileID: 1312943072}

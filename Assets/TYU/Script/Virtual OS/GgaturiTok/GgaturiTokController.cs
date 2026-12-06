@@ -59,4 +59,20 @@ public class GgaturiTokController : AbstractWindow
     }
 
     private void GetSenderMessage(MessageChoosesData data) => PushNewMessage(data.Data);
+
+    public void ResetToInitialMessage()
+    {
+        for (int i = _messagesList.Count - 1; i >= 0; i--)
+        {
+            if (_messagesList[i] != null)
+                Destroy(_messagesList[i].gameObject);
+        }
+        _messagesList.Clear();
+
+        if (sender != null)
+            sender.ClearOptions();
+
+        if (firstMessage != null)
+            PushNewMessage(firstMessage);
+    }
 }

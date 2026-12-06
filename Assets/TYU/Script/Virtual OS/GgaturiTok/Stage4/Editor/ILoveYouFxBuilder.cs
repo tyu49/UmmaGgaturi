@@ -518,6 +518,10 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4.Editor
                     var so = new SerializedObject(dup);
                     if (bubbleNpcSprite != null) SetProp(so, "bubbleNpcSprite", bubbleNpcSprite);
                     if (bubblePlayerSprite != null) SetProp(so, "bubblePlayerSprite", bubblePlayerSprite);
+                    SetProp(so, "minBubbleCount", 11);
+                    SetProp(so, "maxBubbleCount", 14);
+                    SetProp(so, "heartSpeed", 500f);
+                    SetProp(so, "warningTime", 3.15f);
                     SetProp(so, "warningFx", fx.BubbleWarning);
                     SetProp(so, "explodeFx", fx.BubbleExplosion);
                     SetProp(so, "heartTrailFx", fx.HeartBullet);
@@ -757,26 +761,26 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4.Editor
                 roundTemplateRt.localScale = Vector3.one;
                 roundTemplateRt.SetAsLastSibling();
 
-                // Player Stability / Boss Health HUD가 화면 위로 잘리지 않고 까투리톡 전투 영역 상단 안에 표시되도록 배치합니다.
+                // Player Stability / Boss Health HUD가 우측 상단 캐릭터 초상화(PortraitFrame)와 겹치지 않도록 좌·중앙 상단에 배치합니다.
                 var stabilityRt = roundTemplateRt.Find("Player Stability") as RectTransform;
                 if (stabilityRt != null)
                 {
                     stabilityRt.anchorMin = new Vector2(0.22f, 1f);
-                    stabilityRt.anchorMax = new Vector2(0.56f, 1f);
+                    stabilityRt.anchorMax = new Vector2(0.51f, 1f);
                     stabilityRt.pivot = new Vector2(0.5f, 1f);
                     stabilityRt.anchoredPosition = new Vector2(0f, -130f);
-                    stabilityRt.sizeDelta = new Vector2(-16f, 56f);
+                    stabilityRt.sizeDelta = new Vector2(-12f, 56f);
                     stabilityRt.SetAsLastSibling();
                 }
 
                 var bossHpRt = roundTemplateRt.Find("Boss Health") as RectTransform;
                 if (bossHpRt != null)
                 {
-                    bossHpRt.anchorMin = new Vector2(0.64f, 1f);
-                    bossHpRt.anchorMax = new Vector2(0.98f, 1f);
+                    bossHpRt.anchorMin = new Vector2(0.54f, 1f);
+                    bossHpRt.anchorMax = new Vector2(0.84f, 1f);
                     bossHpRt.pivot = new Vector2(0.5f, 1f);
                     bossHpRt.anchoredPosition = new Vector2(0f, -130f);
-                    bossHpRt.sizeDelta = new Vector2(-16f, 56f);
+                    bossHpRt.sizeDelta = new Vector2(-12f, 56f);
                     bossHpRt.SetAsLastSibling();
                 }
             }

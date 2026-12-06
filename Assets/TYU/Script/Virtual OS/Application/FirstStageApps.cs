@@ -17,5 +17,12 @@ namespace TYU.Script.Virtual_OS.Application
         {
             Open();
         }
+
+        protected override void OnDestroy()
+        {
+            if (channel != null)
+                channel.RemoveListener<FirstStageBattle>(BattleStart);
+            base.OnDestroy();
+        }
     }
 }

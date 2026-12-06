@@ -1,6 +1,8 @@
 ﻿using System;
+using PrimeTween;
 using SUNFISHH.Scripts;
 using TMPro;
+using TYU.Script.Module;
 using TYU.Script.Virtual_OS.TaskBar;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -48,6 +50,8 @@ namespace TYU.Script.Virtual_OS.Application
             EventSystem.current.pixelDragThreshold = 2;
             var window = Instantiate(myData.Window, _manager.WindowCanvas.transform);
             _myWindow = window;
+            if (_myWindow.GetComponent<WindowCursorConfinement>() == null)
+                _myWindow.gameObject.AddComponent<WindowCursorConfinement>();
             _myWindow.Init();
             _myWindow.gameObject.SetActive(false);
             if (myData.LockInTaskBar)
@@ -104,7 +108,37 @@ namespace TYU.Script.Virtual_OS.Application
             _curPoint = point;
         }
 
-        private void OnDestroy()
+        /// <summary>
+        /// 런타임에 설치된 앱의 바탕화면 아이콘·포인트 점유·창·작업표시줄 등록을 완전히 제거합니다.
+        /// </summary>
+        internal void Uninstall()
+        {
+            if (_curPoint != null)
+            {
+                if (_curPoint.curApp == this)
+                    _curPoint.RemoveMyApp();
+                _curPoint = null;
+            }
+
+            if (_myWindow != null)
+            {
+                Tween.StopAll(_myWindow.transform);
+                if (_myWindow.IsOpen)
+                    _myWindow.CloseWindow();
+                Tween.StopAll(_myWindow.transform);
+                _myWindow.gameObject.SetActive(false);
+                Destroy(_myWindow.gameObject);
+                _myWindow = null;
+            }
+
+            if (_manager != null && myData != null)
+                _manager.RemoveTbApp(myData);
+
+            gameObject.SetActive(false);
+            Destroy(gameObject);
+        }
+
+        protected virtual void OnDestroy()
         {
             if (_manager == null) return;
             EventBus<ClickServerEvent>.Unsubscribe(ClickServer);

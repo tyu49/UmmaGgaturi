@@ -4872,6 +4872,7 @@ GameObject:
   - component: {fileID: 2514967685289623886}
   - component: {fileID: 5429818214507737461}
   - component: {fileID: 6624819090901005276}
+  - component: {fileID: 7060210128818253717}
   m_Layer: 5
   m_Name: Panel_Minesweeper
   m_TagString: Untagged
@@ -5110,6 +5111,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8cdc649cf403eeb419b72a1b56a5f803, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WindowLayerReplace
+--- !u!114 &7060210128818253717
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 753326107262153769}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a9d02b7b272538a49981be3cc789eb8c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TYU.Script.Module.WindowCursorConfinement
+  confinementBounds: {fileID: 0}
+  yieldDuringCombat: 1
 --- !u!1 &767789093438302197
 GameObject:
   m_ObjectHideFlags: 0

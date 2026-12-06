@@ -13,9 +13,11 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
         [SerializeField] private Sprite bubbleNpcSprite;
         [SerializeField] private Sprite bubblePlayerSprite;
         [SerializeField] private TMP_FontAsset font;
-        [SerializeField, Min(1)] private int bubbleCount = 4;
+        [SerializeField, Min(1)] private int minBubbleCount = 11;
+        [SerializeField, Min(1)] private int maxBubbleCount = 14;
         [SerializeField, Min(1)] private int heartsPerBubble = 6;
-        [SerializeField, Min(0.1f)] private float warningTime = 1.15f;
+        [SerializeField, Min(50f)] private float heartSpeed = 500f;
+        [SerializeField, Min(0.1f)] private float warningTime = 3.15f;
 
         [Header("Visual Effects")]
         [SerializeField] private EffectPlayer warningFx;
@@ -30,18 +32,32 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
         {
             var effects = CreateEffects(boss);
             Rect area = effects.Bounds;
-            var bubbles = new List<(ILoveYouMessageBubble Bubble, Image Image, Vector2 BasePos, EffectPlayer WarnFx, Transform Owner)>();
-            for (int i = 0; i < bubbleCount; i++)
+            // 패링 성공 횟수당 1개 감소 (최대 14개 ~ 최소 11개)
+            int count = Mathf.Clamp(maxBubbleCount - boss.LastParriedCount, minBubbleCount, maxBubbleCount);
+            Vector2 bubbleSize = new(effects.ProjectileUnits(172f), effects.ProjectileUnits(56f));
+            float marginX = Mathf.Min(bubbleSize.x * 0.54f, area.width * 0.16f);
+            float marginY = Mathf.Min(bubbleSize.y * 0.65f, area.height * 0.10f);
+
+            // 11~14개의 말풍선을 격자감 없이 전투 영역 전역에 불규칙하게 소환하되,
+            // 다중 후보 샘플링으로 서로 완전히 포개지지 않도록 최소 간격을 유지합니다.
+            float xMin = area.xMin + marginX;
+            float xMax = area.xMax - marginX;
+            float yBandMin = area.yMin + marginY;
+            float yBandMax = area.yMax - Mathf.Max(marginY, effects.ScaledUnits(96f));
+            Vector2 spacing = new(Mathf.Max(1f, bubbleSize.x * 0.74f), Mathf.Max(1f, bubbleSize.y * 0.88f));
+
+            var placedPositions = new List<Vector2>(count);
+            var bubbles = new List<(ILoveYouMessageBubble Bubble, Image Image, Vector2 BasePos, EffectPlayer WarnFx, Transform Owner)>(count);
+            for (int i = 0; i < count; i++)
             {
+                Vector2 position = PickScatteredPosition(xMin, xMax, yBandMin, yBandMax, spacing, placedPositions);
+                placedPositions.Add(position);
+
                 var bubble = Instantiate(bubblePrefab, effects.Parent);
-                float x = (i + 0.5f) / bubbleCount;
-                float marginX = effects.ProjectileUnits(95f);
-                var position = new Vector2(Mathf.Lerp(area.xMin + marginX, area.xMax - marginX, x),
-                    Mathf.Lerp(area.yMin, area.yMax, Random.Range(0.33f, 0.72f)));
                 var rect = (RectTransform)bubble.transform;
-                bool rightTail = i % 2 == 1;
+                bool rightTail = Random.value < 0.5f;
                 bubble.ApplyBubbleVisual(rightTail ? bubblePlayerSprite : bubbleNpcSprite, rightTail, ILoveYouPatternEffects.ProjectileScale);
-                ILoveYouPatternEffects.Place(rect, position, new Vector2(effects.ProjectileUnits(172f), effects.ProjectileUnits(56f)));
+                ILoveYouPatternEffects.Place(rect, position, bubbleSize);
                 bubble.GetComponent<BoxCollider2D>().size = rect.rect.size;
                 bubble.Init(boss.Range, null);
                 var warnFx = effects.PlayTracked(warningFx, bubble.transform, 0f, effects.ProjectileFx(warningFxScale));
@@ -104,7 +120,7 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
                     shots.Add(effects.FireHeart(
                         center,
                         direction,
-                        effects.ScaledUnits(250f * boss.PatternStrength),
+                        effects.ScaledUnits(heartSpeed * boss.PatternStrength),
                         effects.ProjectileUnits(13f),
                         font,
                         heartTrailFx,
@@ -118,6 +134,52 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
             }
 
             yield return effects.PlayShots(shots);
+        }
+
+        private static Vector2 PickScatteredPosition(
+            float xMin,
+            float xMax,
+            float yMin,
+            float yMax,
+            Vector2 spacing,
+            List<Vector2> existing)
+        {
+            float loX = Mathf.Min(xMin, xMax);
+            float hiX = Mathf.Max(xMin, xMax);
+            float loY = Mathf.Min(yMin, yMax);
+            float hiY = Mathf.Max(yMin, yMax);
+
+            Vector2 bestPos = new(Random.Range(loX, hiX), Random.Range(loY, hiY));
+            if (existing.Count == 0)
+                return bestPos;
+
+            float bestMinSq = -1f;
+            const int attempts = 28;
+            for (int attempt = 0; attempt < attempts; attempt++)
+            {
+                Vector2 candidate = new(Random.Range(loX, hiX), Random.Range(loY, hiY));
+                float nearestSq = float.PositiveInfinity;
+                for (int i = 0; i < existing.Count; i++)
+                {
+                    float dx = (candidate.x - existing[i].x) / spacing.x;
+                    float dy = (candidate.y - existing[i].y) / spacing.y;
+                    float sq = dx * dx + dy * dy;
+                    if (sq < nearestSq)
+                        nearestSq = sq;
+                }
+
+                // 충분히 떨어진 완전 랜덤 좌표를 찾으면 즉시 채택해 과도한 균등 배치를 피합니다.
+                if (nearestSq >= 1f)
+                    return candidate;
+
+                if (nearestSq > bestMinSq)
+                {
+                    bestMinSq = nearestSq;
+                    bestPos = candidate;
+                }
+            }
+
+            return bestPos;
         }
     }
 }

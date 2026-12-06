@@ -158,7 +158,7 @@ MonoBehaviour:
   <IsVirusWhenActivate>k__BackingField: 0
   <IsEssential>k__BackingField: 0
   checkImage: {fileID: 4620063755087986653}
-  virusType: -1
+  virusType: 1
   downloadData:
     <IsUsing>k__BackingField: 1
     <DownLoadName>k__BackingField: "\uC2DC\uC2A4\uD15C \uC694\uAD6C\uC0AC\uD56D \uD655\uC778 \uC911"
@@ -1053,7 +1053,7 @@ MonoBehaviour:
   <IsVirusWhenActivate>k__BackingField: 0
   <IsEssential>k__BackingField: 0
   checkImage: {fileID: 3558272455840152244}
-  virusType: -1
+  virusType: 1
   downloadData:
     <IsUsing>k__BackingField: 1
     <DownLoadName>k__BackingField: "\uBCF4\uD638 \uD504\uB85C\uADF8\uB7A8 \uC124\uCE58 \uC911"
@@ -2526,7 +2526,7 @@ MonoBehaviour:
   <IsVirusWhenActivate>k__BackingField: 1
   <IsEssential>k__BackingField: 0
   checkImage: {fileID: 3766919451929749429}
-  virusType: -1
+  virusType: 1
   downloadData:
     <IsUsing>k__BackingField: 0
     <DownLoadName>k__BackingField: 
@@ -4280,7 +4280,7 @@ MonoBehaviour:
   <IsVirusWhenActivate>k__BackingField: 0
   <IsEssential>k__BackingField: 1
   checkImage: {fileID: 8352378093840208954}
-  virusType: 0
+  virusType: 1
   downloadData:
     <IsUsing>k__BackingField: 1
     <DownLoadName>k__BackingField: "\uAC8C\uC784 \uD30C\uC77C \uC124\uCE58 \uC911"
@@ -5056,7 +5056,7 @@ MonoBehaviour:
   <IsVirusWhenActivate>k__BackingField: 1
   <IsEssential>k__BackingField: 0
   checkImage: {fileID: 749572681884279181}
-  virusType: -1
+  virusType: 1
   downloadData:
     <IsUsing>k__BackingField: 0
     <DownLoadName>k__BackingField: 
@@ -5115,7 +5115,7 @@ MonoBehaviour:
   <IsVirusWhenActivate>k__BackingField: 0
   <IsEssential>k__BackingField: 0
   checkImage: {fileID: 4330904611865533608}
-  virusType: -1
+  virusType: 1
   downloadData:
     <IsUsing>k__BackingField: 1
     <DownLoadName>k__BackingField: "\uBCF4\uC548 \uC778\uC99D \uC124\uC815 \uC911"
@@ -5478,7 +5478,7 @@ MonoBehaviour:
   <IsVirusWhenActivate>k__BackingField: 1
   <IsEssential>k__BackingField: 0
   checkImage: {fileID: 4716608900279570320}
-  virusType: -1
+  virusType: 1
   downloadData:
     <IsUsing>k__BackingField: 0
     <DownLoadName>k__BackingField: 

@@ -59,6 +59,15 @@ namespace TYU.Script.Virtual_OS.Virus.BonjiBuddy
             else
                 NextBuddy();
         }
+
+        public void ResetToPreSequence()
+        {
+            StopAllCoroutines();
+            _started = false;
+            current = 0;
+            if (presentationRoot != null)
+                presentationRoot.SetActive(false);
+        }
     }
 
     public class NextBuddy

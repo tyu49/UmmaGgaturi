@@ -28703,6 +28703,7 @@ GameObject:
   - component: {fileID: 3106697360032239427}
   - component: {fileID: 8481798561464068029}
   - component: {fileID: 3028086942005151891}
+  - component: {fileID: 3336470372594560899}
   m_Layer: 5
   m_Name: MineFinder
   m_TagString: Untagged
@@ -28992,6 +28993,20 @@ MonoBehaviour:
   mineCount: 40
   mineCounter: {fileID: 0}
   timer: {fileID: 0}
+--- !u!114 &3336470372594560899
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2374965046448933706}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a9d02b7b272538a49981be3cc789eb8c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TYU.Script.Module.WindowCursorConfinement
+  confinementBounds: {fileID: 0}
+  yieldDuringCombat: 1
 --- !u!1 &2389386062244997781
 GameObject:
   m_ObjectHideFlags: 0
