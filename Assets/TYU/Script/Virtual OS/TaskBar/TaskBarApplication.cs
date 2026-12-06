@@ -21,6 +21,8 @@ namespace TYU.Script.Virtual_OS.TaskBar
         private AbstractWindow _myWindow;
         private WindowLayerReplace _windowReplace;
         public ApplicationSO _myData { get; private set; }
+        internal AbstractWindow Window => _myWindow;
+
         public void Initialize(ApplicationSO data, TaskBarManager manager, Vector2 pos, AbstractWindow window)
         {
             EventSystem.current.pixelDragThreshold = 1;

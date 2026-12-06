@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d1034356f2648fba7a1410f5309eb1d, type: 3}
+  m_Name: Recovery 1
+  m_EditorClassIdentifier: Assembly-CSharp::TYU.Script.Virtual_OS.GgaturiTok.MessageSO
+  <Text>k__BackingField: "\uAC11\uC790\uAE30 \uC5F0\uB77D\uC774 \uC548 \uB3FC\uC11C \uB180\uB790\uC796\uC544 \u314B\u314B"
+  <MyMessage>k__BackingField: {fileID: 5284813488992265252, guid: b81ab3480f32dd34ebeea2dd4e784392, type: 3}
+  <NextMessage>k__BackingField: {fileID: 11400000, guid: 9f577f92811ea0d4ab14bcd8a958395e, type: 2}
+  <HasReplyOption>k__BackingField: 0
+  <ReplyOption>k__BackingField: {fileID: 0}
+  <IsEndMessage>k__BackingField: 0
+  <MyEvent>k__BackingField: 0

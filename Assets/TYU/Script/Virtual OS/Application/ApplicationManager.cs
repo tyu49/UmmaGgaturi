@@ -2,6 +2,8 @@
 using System.Collections.Generic;
 using NUnit.Framework.Internal;
 using SUNFISHH.Scripts;
+using SUNFISHH.Scripts.Install;
+using TYU.Script.Virtual_OS.Mail;
 using TYU.Script.Virtual_OS.TaskBar;
 using UnityEngine;
 
@@ -17,6 +19,7 @@ namespace TYU.Script.Virtual_OS.Application
         [SerializeField] private TaskBarManager tBManager;
         [SerializeField]private PointMaker _pointMaker;
         private List<AppPoint> _points;
+        private AbstractWindow _battleWindow;
         private void Awake()
         {
             if (!MakeSingleton()) return;
@@ -59,6 +62,45 @@ namespace TYU.Script.Virtual_OS.Application
 
         public bool CheckTbApp(ApplicationSO data) => tBManager.CheckApp(data);
         public TaskBarApplication MakeTbApp(ApplicationSO data, AbstractWindow window) => tBManager.MakeNewApp(data, window);
+
+        internal bool CanOpenWindow(AbstractWindow window) => _battleWindow == null || _battleWindow == window;
+
+        internal void EnterBattleWindowMode(AbstractWindow battleWindow)
+        {
+            if (_battleWindow != null)
+                return;
+
+            _battleWindow = battleWindow;
+            foreach (var viewer in WindowCanvas.GetComponentsInChildren<ViewerSequence>())
+            {
+                if (!viewer.transform.IsChildOf(battleWindow.transform))
+                    viewer.StopSequence();
+            }
+
+            var windows = WindowCanvas.GetComponentsInChildren<AbstractWindow>();
+            foreach (var window in windows)
+            {
+                if (window == null || window == battleWindow || window.transform.IsChildOf(battleWindow.transform) || !window.IsOpen)
+                    continue;
+
+                if (window is InstallerWindow installer)
+                    installer.CancelInstall();
+
+                window.CloseWindow();
+            }
+
+            tBManager.ShowOnlyBattleApp(battleWindow);
+        }
+
+        internal void ExitBattleWindowMode(AbstractWindow battleWindow)
+        {
+            if (_battleWindow != battleWindow)
+                return;
+
+            _battleWindow = null;
+            if (tBManager != null)
+                tBManager.RestorePinnedApps();
+        }
 
     }
 

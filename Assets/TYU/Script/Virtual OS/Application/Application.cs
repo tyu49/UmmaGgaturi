@@ -79,6 +79,8 @@ namespace TYU.Script.Virtual_OS.Application
 
         public void Open()
         {
+            if (!_manager.CanOpenWindow(_myWindow)) return;
+
             if (!_manager.CheckTbApp(myData))
             {
                 var tb = _manager.MakeTbApp(myData, _myWindow);

@@ -40,9 +40,7 @@ public class GgaturiTokController : AbstractWindow
     public void PushNewMessage(MessageSO data)
     {
         Debug.Log(data);
-        var nwMsg = Instantiate(data.MyMessage, areaTrm);
-        nwMsg.Initialize(data, this);
-        _messagesList.Add(nwMsg);
+        var nwMsg = AppendMessage(data);
         if (data.HasReplyOption)
         {
             sender.GiveData(data.ReplyOption);
@@ -52,5 +50,13 @@ public class GgaturiTokController : AbstractWindow
             nwMsg.MakeNewEvent();
         }
     }
+    internal TokMessage AppendMessage(MessageSO data)
+    {
+        var message = Instantiate(data.MyMessage, areaTrm);
+        message.Initialize(data, this);
+        _messagesList.Add(message);
+        return message;
+    }
+
     private void GetSenderMessage(MessageChoosesData data) => PushNewMessage(data.Data);
 }
