@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 using NUnit.Framework.Internal;
 using SUNFISHH.Scripts;
-using SUNFISHH.Scripts.Install;
 using TYU.Script.Virtual_OS.Mail;
 using TYU.Script.Virtual_OS.TaskBar;
 using UnityEngine;
@@ -82,9 +81,6 @@ namespace TYU.Script.Virtual_OS.Application
             {
                 if (window == null || window == battleWindow || window.transform.IsChildOf(battleWindow.transform) || !window.IsOpen)
                     continue;
-
-                if (window is InstallerWindow installer)
-                    installer.CancelInstall();
 
                 window.CloseWindow();
             }

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6bcc0013b17d44e4841920d0fa08e205, type: 3}
   m_Name: GgaturiTok
   m_EditorClassIdentifier: Assembly-CSharp::TYU.Script.Virtual_OS.Application.ApplicationSO
-  <Icon>k__BackingField: {fileID: 21300000, guid: f4ca5e62e553e10439ac79296e781824, type: 3}
+  <Icon>k__BackingField: {fileID: 21300000, guid: 7beff8501dd156f88cebca20eac99dbe, type: 3}
   <Name>k__BackingField: "\uAE4C\uD22C\uB9AC\uD1A1"
   <Window>k__BackingField: {fileID: 6842833340264042507, guid: 8fe7cba62b7cdbc418b3efc3bd5b5325, type: 3}
   <LockInTaskBar>k__BackingField: 1
