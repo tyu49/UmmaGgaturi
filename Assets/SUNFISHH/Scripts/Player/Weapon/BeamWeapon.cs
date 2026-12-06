@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Latte_Lover.LHS_PackageImport._03._Scripts;
 using SUNFISHH.Scripts.Enemy;
 using SUNFISHH.Scripts.Feedback;
+using SUNFISHH.Scripts.Sound;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -29,6 +30,7 @@ namespace SUNFISHH.Scripts.Player.Weapon
         private Vector2 _beamEnd;
 
         public override VaccineType Type => VaccineType.Patch;
+        protected override SoundType DefaultAttackSound => SoundType.WeaponBeam;
 
         protected override void Awake()
         {

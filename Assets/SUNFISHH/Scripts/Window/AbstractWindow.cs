@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using PrimeTween;
 using TMPro;
 using TYU.Script.Module;
@@ -35,6 +36,7 @@ namespace SUNFISHH.Scripts
         // [SerializeField] private Vector2 dragSize;
         [SerializeField] private RectTransform dragRange;
         private UIDragMovementModule _dragMovementModule;
+        private readonly List<MonoBehaviour> _disabledChildDragHandlers = new();
         
         [Header("Max Settings")]
         private RectTransform _rectTransform;
@@ -184,24 +186,20 @@ namespace SUNFISHH.Scripts
 
         private void CheckCanDrag(bool isClick)
         {
-            if (!isClick || !CanDrag)
+            if (!isClick || !CanDrag || _isMaxClick)
             {
-                _dragMovementModule.StopMove();
+                _dragMovementModule?.StopMove();
                 return;
             }
 
-            /*if (CheckConflictWindow())
-            {
-                _dragMovementModule.StopMove();
+            if (dragRange == null || _canvas == null)
                 return;
-            }*/
-            
+
             var cam = _canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : _canvas.worldCamera;
             if (RectTransformUtility.RectangleContainsScreenPoint(dragRange, Mouse.current.position.ReadValue(), cam))
             {
-                _dragMovementModule.StartMove();
+                _dragMovementModule?.StartMove();
             }
-            
         }
 
         private bool CheckConflictWindow()
@@ -246,7 +244,9 @@ namespace SUNFISHH.Scripts
             
             if (_isMaxClick)
             {
-                dragRange.gameObject.SetActive(false);
+                _dragMovementModule?.StopMove();
+                DisableChildDragHandlers();
+                if (dragRange != null) dragRange.gameObject.SetActive(false);
                 _curRectSize = _rectTransform.sizeDelta;
                 _curTransform = _rectTransform.anchoredPosition;
 
@@ -285,7 +285,8 @@ namespace SUNFISHH.Scripts
                 Tween.UIAnchoredPosition(_rectTransform, closePos);
                 Tween.UISizeDelta(_rectTransform, closeDelta).OnComplete(() => OnStateChanged?.Invoke());;
                 
-                dragRange.gameObject.SetActive(true);
+                if (dragRange != null) dragRange.gameObject.SetActive(true);
+                RestoreChildDragHandlers();
             }
                 
         }
@@ -338,7 +339,8 @@ namespace SUNFISHH.Scripts
                 _maxWindow = null;
                 _isMaxClick = false;
                 ResetRange();
-                dragRange.gameObject.SetActive(true);
+                if (dragRange != null) dragRange.gameObject.SetActive(true);
+                RestoreChildDragHandlers();
             }
             Vector2 curSize = _rectTransform.sizeDelta;
             
@@ -367,20 +369,53 @@ namespace SUNFISHH.Scripts
         
         public void OnBeginDrag(PointerEventData eventData)
         {
+            if (_isMaxClick)
+            {
+                _dragMovementModule?.StopMove();
+                return;
+            }
+
             CheckCanDrag(true);
         }
 
         public void OnDrag(PointerEventData eventData)
         {
-            if (CanDrag)
-                _dragMovementModule.UseModule();
+            if (CanDrag && !_isMaxClick)
+                _dragMovementModule?.UseModule();
             else
-                _dragMovementModule.StopMove();
+                _dragMovementModule?.StopMove();
         }
 
         public void OnEndDrag(PointerEventData eventData)
         {
             CheckCanDrag(false);
+        }
+
+        private void DisableChildDragHandlers()
+        {
+            RestoreChildDragHandlers();
+            foreach (var mb in GetComponentsInChildren<MonoBehaviour>(true))
+            {
+                if (mb == null || mb == this || !mb.enabled) continue;
+                if (mb is IBeginDragHandler || mb is IDragHandler)
+                {
+                    // ScrollRect 등 내부 스크롤 뷰는 유지하고 창 이동 전용 드래그 핸들러(예: RetroMailTitleDrag)만 비활성화합니다.
+                    if (mb is ScrollRect || mb is Slider || mb is Scrollbar) continue;
+                    mb.enabled = false;
+                    _disabledChildDragHandlers.Add(mb);
+                }
+            }
+        }
+
+        private void RestoreChildDragHandlers()
+        {
+            for (int i = 0; i < _disabledChildDragHandlers.Count; i++)
+            {
+                var mb = _disabledChildDragHandlers[i];
+                if (mb != null)
+                    mb.enabled = true;
+            }
+            _disabledChildDragHandlers.Clear();
         }
     }
 }

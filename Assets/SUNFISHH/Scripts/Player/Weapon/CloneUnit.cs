@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using SUNFISHH.Scripts.Enemy;
+using SUNFISHH.Scripts.Sound;
 using SUNFISHH.Scripts.System;
 using SUNFISHH.Scripts.UI;
 using UnityEngine;
@@ -101,6 +102,7 @@ namespace SUNFISHH.Scripts.Player.Weapon
             shot.transform.position = pos + dir * _shotRadius;
             shot.SetDespawnHandler(_shotPool.Return);
             shot.Fire(dir * _shotSpeed, _shotLife, _damage, _shotRadius, _whatIsEnemy, VaccineType.Clone, rect);
+            SoundManager.Play(SoundType.WeaponCloneShot);
         }
 
         public void TakeDamage(float damage)

@@ -29,6 +29,14 @@ namespace SUNFISHH.Scripts.Enemy.Bonzi
         [field: SerializeField] public int BananaDamage { get; private set; } = 8;
         [field: SerializeField] public float BananaRadius { get; private set; } = 22f;
 
+        [field: Header("2-1. Window Jump")]
+        [field: SerializeField] public float JumpIntervalMin { get; private set; } = 5f;
+        [field: SerializeField] public float JumpIntervalMax { get; private set; } = 7f;
+        [field: SerializeField] public float JumpDuration { get; private set; } = 1.1f;
+        [field: SerializeField] public float JumpArcHeight { get; private set; } = 140f;
+        [field: SerializeField] public float JumpScaleBoost { get; private set; } = 0.28f;
+        [field: SerializeField] public int JumpBananaCount { get; private set; } = 3;
+
         [field: Header("3. Hey Shockwave")]
         [field: SerializeField] public float HeyCooldown { get; private set; } = 4.5f;
         [field: SerializeField] public string HeyText { get; private set; } = "Hey!!";

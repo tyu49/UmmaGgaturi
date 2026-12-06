@@ -1,5 +1,6 @@
 ﻿using System.Collections;
 using SUNFISHH.Scripts.Enemy;
+using SUNFISHH.Scripts.Sound;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -18,6 +19,7 @@ namespace SUNFISHH.Scripts.Player.Weapon
         private WeaponEffect _effect;
 
         public override VaccineType Type => VaccineType.Scanner;
+        protected override SoundType DefaultAttackSound => SoundType.WeaponSpray;
 
         protected override void Awake()
         {

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using SUNFISHH.Scripts.Player.Weapon;
+using SUNFISHH.Scripts.Sound;
 using SUNFISHH.Scripts.System;
 using UnityEngine;
 
@@ -8,7 +9,7 @@ namespace SUNFISHH.Scripts.Enemy.Bonzi
     public class BananaPattern : AbstractBonziPattern
     {
         [SerializeField] private Projectile bananaPrefab;
-        [SerializeField] private int prewarm = 4;
+        [SerializeField] private int prewarm = 6;
         [SerializeField] private LayerMask whatIsPlayer = 1 << 5;
 
         private PoolManager<Projectile> _pool;
@@ -23,10 +24,24 @@ namespace SUNFISHH.Scripts.Enemy.Bonzi
                 _pool = new PoolManager<Projectile>(bananaPrefab, prewarm, runner.ShotLayer);
         }
 
-        public override bool CanUse() => base.CanUse() && _pool != null && Runner.Player != null && !Runner.Player.IsDead;
+        public override bool CanUse() =>
+            base.CanUse() && _pool != null && Runner.Boss != null && !Runner.Boss.IsJumping
+            && Runner.Player != null && !Runner.Player.IsDead;
 
         protected override void Execute()
         {
+            ThrowSingleBanana();
+        }
+
+        /// <summary>
+        /// 플레이어 방향으로 바나나 1발을 투척합니다. 기본 패턴과 창 점프 중 3회 분할 투척이 공용으로 사용합니다.
+        /// </summary>
+        public bool ThrowSingleBanana()
+        {
+            if (_pool == null || Runner == null || Runner.Boss == null || Runner.Boss.IsDead
+                || Runner.Player == null || Runner.Player.IsDead)
+                return false;
+
             Vector2 from = Runner.Boss.transform.position;
             Vector2 to = (Vector2)Runner.Player.transform.position - from;
             Vector2 dir = to.sqrMagnitude > 0.0001f ? to.normalized : Vector2.left;
@@ -41,6 +56,8 @@ namespace SUNFISHH.Scripts.Enemy.Bonzi
             var screen = new Rect(0f, 0f, Screen.width, Screen.height);
             shot.Fire(dir * Settings.BananaSpeed, float.PositiveInfinity, damage, Settings.BananaRadius, whatIsPlayer,
                 VaccineType.None, screen, true, Runner.Boss.Data);
+            SoundManager.Play(SoundType.BananaThrow);
+            return true;
         }
 
         private void Despawn(Projectile shot)

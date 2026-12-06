@@ -5,6 +5,7 @@ using PrimeTween;
 using SUNFISHH.Scripts;
 using SUNFISHH.Scripts.Feedback;
 using SUNFISHH.Scripts.Player;
+using SUNFISHH.Scripts.Sound;
 using SUNFISHH.Scripts.Stage;
 using SUNFISHH.Scripts.System;
 using TMPro;
@@ -204,6 +205,7 @@ namespace TYU.Script.Virtual_OS.Virus.Viruses
             // Let the chat and upgrade listeners consume the result while the round is still alive.
             yield return null;
             RestoreDesktop(resetToGameStart: false);
+            SoundManager.Play(SoundType.StageClear);
             _finish = null;
             firstBattle.RaiseEvent(new FirstStageBattleEnd());
         }

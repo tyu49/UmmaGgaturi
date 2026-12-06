@@ -1,4 +1,5 @@
 using SUNFISHH.Scripts.Enemy;
+using SUNFISHH.Scripts.Sound;
 using UnityEngine;
 
 namespace TYU.Script.Virtual_OS.Virus.Viruses
@@ -14,7 +15,8 @@ namespace TYU.Script.Virtual_OS.Virus.Viruses
             if (spawner == null || !spawner.isActiveAndEnabled) return;
             if (AliveCount(spawner) >= Settings.SummonMaxAliveOf(Runner.Danger)) return;
 
-            spawner.SpawnRandomApart(Settings.SummonMinDistance);
+            if (spawner.SpawnRandomApart(Settings.SummonMinDistance) != null)
+                SoundManager.Play(SoundType.BossSummon);
         }
 
         private static int AliveCount(EnemySpawner spawner)

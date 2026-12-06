@@ -1,6 +1,7 @@
 using System.Collections;
 using SUNFISHH.Scripts.Feedback;
 using SUNFISHH.Scripts.Player.Weapon;
+using SUNFISHH.Scripts.Sound;
 using SUNFISHH.Scripts.System;
 using UnityEngine;
 using UnityEngine.UI;
@@ -49,6 +50,7 @@ namespace TYU.Script.Virtual_OS.Virus.Viruses
 
             // 예고선
             _warnLine.gameObject.SetActive(true);
+            SoundManager.Play(SoundType.Warning);
             _warnLine.transform.SetAsLastSibling();
             AbstractWeapon.SetLine(_warnLine.rectTransform, new Vector2(0f, y), new Vector2(Screen.width, y), warnWidth);
             for (float t = 0f; t < Settings.CatWarnTime; t += Time.deltaTime)
@@ -64,6 +66,7 @@ namespace TYU.Script.Virtual_OS.Virus.Viruses
             Lock(true);
             _cat = _pool.GetPoolItem();
             int damage = Mathf.RoundToInt(Settings.CatDamage * Runner.DamageRate);
+            SoundManager.Play(SoundType.NyanCat);
             _cat.Run(new Vector2(-margin, y), Screen.width + margin, Settings.CatSpeed, Runner.Player, damage,
                 Settings.CatHitRadius, Settings.CatScale, OnCatFinished);
 

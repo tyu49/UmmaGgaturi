@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Latte_Lover.LHS_PackageImport._03._Scripts;
 using PrimeTween;
 using SUNFISHH.Scripts.Feedback;
+using SUNFISHH.Scripts.Sound;
 using SUNFISHH.Scripts.System;
 using TMPro;
 using TYU.Script;
@@ -172,6 +173,7 @@ namespace SUNFISHH.Scripts.Stage
         {
             yield return null;
             RestoreDesktop();
+            SoundManager.Play(SoundType.StageClear);
             _finish = null;
             EventBus<CloudNoticeEvent>.Publish(new CloudNoticeEvent(stage));
         }

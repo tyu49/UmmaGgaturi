@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using PrimeTween;
 using SUNFISHH.Scripts;
+using SUNFISHH.Scripts.Sound;
 using SUNFISHH.Scripts.System;
 using TYU.Script.Virtual_OS.GgaturiTok;
 using UnityEngine;
@@ -23,6 +24,7 @@ namespace TYU.Script.Virtual_OS.Virus.BonjiBuddy
             tweenAnimation.animation.Trigger();
             txt.ChangeState(data);
             img.sprite = data.Image;
+            if (data.HasText) SoundManager.Play(SoundType.ChatReceive);
             if(data.MakeNewWindow)
                 EventBus<MakeNewWindow>.Publish(new MakeNewWindow(data.Window));
         }
@@ -34,7 +36,9 @@ namespace TYU.Script.Virtual_OS.Virus.BonjiBuddy
 
         private void DisableBonzi(CombatEndEvent dd)
         {
-            if (dd.IsClear&& dd.Stage == 2)
+            if(!dd.IsClear && dd.Stage==2)
+                bonzi.SetActive(false);
+            else if (dd.IsClear&& dd.Stage == 2)
                 Destroy(bonzi);
         }
 

@@ -21,9 +21,16 @@ namespace SUNFISHH.Scripts.Enemy.Bonzi
             _hasDest = false;
         }
 
+        public void ResetDestination()
+        {
+            _hasDest = false;
+            _waitUntil = 0f;
+        }
+
         public override void UpdateState()
         {
             base.UpdateState();
+            if (_boss.IsJumping) return;
 
             if (!_hasDest)
             {

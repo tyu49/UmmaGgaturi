@@ -4,6 +4,7 @@ using Latte_Lover.LHS_PackageImport._03._Scripts;
 using PrimeTween;
 using SUNFISHH.Scripts.Feedback;
 using SUNFISHH.Scripts.Player.Weapon;
+using SUNFISHH.Scripts.Sound;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -53,6 +54,7 @@ namespace TYU.Script.Virtual_OS.Virus.Viruses
 
             // 활성
             SetAreaColor(activeColor);
+            SoundManager.Play(SoundType.GlitchShort);
             _fx = UIEffectCamera.Play(_fxPrefab, _center, 0f, settings.ZoneFxScale, null, default, 0f, this);
 
             float activeStart = Time.time;

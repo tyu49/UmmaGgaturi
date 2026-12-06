@@ -1,5 +1,6 @@
 using System;
 using SUNFISHH.Scripts;
+using SUNFISHH.Scripts.Sound;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
@@ -81,6 +82,7 @@ namespace TYU.Script.Virtual_OS.Mail
             if (_currentWindow != installer)
                 return;
 
+            SoundManager.Play(SoundType.InstallComplete);
             IsInstalled = true;
             StopSequence();
             onInstalled.Invoke();
@@ -119,8 +121,8 @@ namespace TYU.Script.Virtual_OS.Mail
 
             float elapsed = (float)(Time.unscaledTimeAsDouble - _downloadStartedAt);
             UpdateProgress(elapsed);
-            if (elapsed >= DownloadSeconds)
-                ShowWindow(downloadComplete);
+            if (elapsed >= DownloadSeconds && ShowWindow(downloadComplete))
+                SoundManager.Play(SoundType.DownloadComplete);
         }
 
         private void UpdateProgress(float elapsed)

@@ -1,5 +1,6 @@
 using System;
 using Latte_Lover.LHS_PackageImport._03._Scripts;
+using SUNFISHH.Scripts.Sound;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -56,6 +57,7 @@ namespace TYU.Script.Virtual_OS.Virus.Viruses
 
             if (EffectManager.instance != null)
                 EffectManager.instance.PlayUIShake((RectTransform)transform, shakeTime, shakeStrength, shakeFrequency, shakeRotation, false);
+            SoundManager.Play(SoundType.Error);
         }
 
         private void Update()

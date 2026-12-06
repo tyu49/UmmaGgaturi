@@ -45,7 +45,10 @@ namespace TYU.Script.Virtual_OS.GgaturiTok
             foreach (var item in options)
             {
                 if (item != null)
+                {
+                    item.ResetOption();
                     item.gameObject.SetActive(false);
+                }
             }
         }
     }

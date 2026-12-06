@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using SUNFISHH.Scripts.Sound;
 using SUNFISHH.Scripts.System;
 using SUNFISHH.Scripts.Upgrade;
 using TYU.Script;
@@ -43,6 +44,7 @@ namespace SUNFISHH.Scripts.Enemy.Bonzi
             enemy.Died -= HandleDied;
             enemy.Died += HandleDied;
             _alive.Add(enemy);
+            SoundManager.Play(SoundType.BossSummon);
         }
 
         private void HandleDied(AbstractEnemy enemy)

@@ -21,6 +21,8 @@ namespace SUNFISHH.Scripts.Sound
             public AudioClip clip;
             [Range(0f, 1f)] public float volume = 1f;
             public bool randomizePitch;
+            [Min(0f)] public float minInterval;
+            public AudioClip[] variants;
         }
 
         [Serializable]
@@ -67,7 +69,7 @@ namespace SUNFISHH.Scripts.Sound
             DontDestroyOnLoad(gameObject);
 
             foreach (var entry in sounds)
-                if (entry != null && entry.clip != null) _soundDict[entry.type] = entry;
+                if (entry != null && entry.type != SoundType.None && ResolveClip(entry) != null) _soundDict[entry.type] = entry;
 
             _sfxSources = new AudioSource[sfxChannelCount];
             for (int i = 0; i < sfxChannelCount; i++) _sfxSources[i] = CreateSource(sfxGroup);
@@ -112,33 +114,85 @@ namespace SUNFISHH.Scripts.Sound
 
         public void PlaySfx(SoundType type)
         {
-            if (type == SoundType.None || !_soundDict.TryGetValue(type, out var entry)) return;
+            if (type == SoundType.None || _sfxSources == null || _sfxSources.Length == 0 || !_soundDict.TryGetValue(type, out var entry)) return;
 
+            var clip = ResolveClip(entry);
+            if (clip == null) return;
+
+            float interval = entry.minInterval > 0f ? entry.minInterval : sameSoundInterval;
             float now = Time.unscaledTime;
-            if (_lastPlayTime.TryGetValue(type, out float last) && now - last < sameSoundInterval) return;
+            if (_lastPlayTime.TryGetValue(type, out float last) && now - last < interval) return;
             _lastPlayTime[type] = now;
 
             var source = _sfxSources[_sfxIndex];
             _sfxIndex = (_sfxIndex + 1) % _sfxSources.Length;
 
             source.pitch = entry.randomizePitch ? 1f + Random.Range(-randomPitchRange, randomPitchRange) : 1f;
-            source.PlayOneShot(entry.clip, entry.volume);
+            source.PlayOneShot(clip, entry.volume);
         }
         
         public static void PlayLoop(SoundType type)
         {
-            if (Instance == null || !Instance._soundDict.TryGetValue(type, out var entry)) return;
+            if (type == SoundType.None || Instance == null || Instance._loopSource == null || !Instance._soundDict.TryGetValue(type, out var entry)) return;
 
             var source = Instance._loopSource;
-            if (source.isPlaying && source.clip == entry.clip) return;
-            source.clip = entry.clip;
+            if (source.isPlaying && IsClipInEntry(entry, source.clip)) return;
+
+            var clip = ResolveClip(entry);
+            if (clip == null) return;
+
+            source.clip = clip;
             source.volume = entry.volume;
             source.Play();
         }
 
         public static void StopLoop()
         {
-            if (Instance != null) Instance._loopSource.Stop();
+            if (Instance != null && Instance._loopSource != null) Instance._loopSource.Stop();
+        }
+
+        private static AudioClip ResolveClip(SoundEntry entry)
+        {
+            if (entry == null) return null;
+
+            if (entry.variants != null && entry.variants.Length > 0)
+            {
+                int validCount = 0;
+                for (int i = 0; i < entry.variants.Length; i++)
+                {
+                    if (entry.variants[i] != null) validCount++;
+                }
+
+                if (validCount > 0)
+                {
+                    int target = Random.Range(0, validCount);
+                    for (int i = 0; i < entry.variants.Length; i++)
+                    {
+                        var variant = entry.variants[i];
+                        if (variant == null) continue;
+                        if (target == 0) return variant;
+                        target--;
+                    }
+                }
+            }
+
+            return entry.clip;
+        }
+
+        private static bool IsClipInEntry(SoundEntry entry, AudioClip clip)
+        {
+            if (entry == null || clip == null) return false;
+            if (entry.clip == clip) return true;
+
+            if (entry.variants != null)
+            {
+                for (int i = 0; i < entry.variants.Length; i++)
+                {
+                    if (entry.variants[i] == clip) return true;
+                }
+            }
+
+            return false;
         }
 
         private bool IsPointerOnSelectable()
@@ -161,6 +215,7 @@ namespace SUNFISHH.Scripts.Sound
 
         public void PlayBgm(AudioClip clip, bool loop = true)
         {
+            if (_bgmSource == null) return;
             if (clip == null)
             {
                 _bgmSource.Stop();

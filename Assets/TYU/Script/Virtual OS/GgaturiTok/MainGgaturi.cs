@@ -1,4 +1,5 @@
 ﻿using PrimeTween;
+using SUNFISHH.Scripts.Sound;
 using SUNFISHH.Scripts.System;
 using UnityEngine;
 
@@ -159,6 +160,7 @@ namespace TYU.Script.Virtual_OS.GgaturiTok
             if (!dd.IsClear || dd.Stage != 1) return;
             EventBus<CombatEndEvent>.Unsubscribe(MakeSecondStageMessages);
             chat.SetActive(true);
+            SoundManager.Play(SoundType.ChatReceive);
             PushNewMessage(data);
         }
         

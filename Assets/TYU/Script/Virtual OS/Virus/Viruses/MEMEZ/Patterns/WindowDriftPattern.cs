@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using SUNFISHH.Scripts.Sound;
 using UnityEngine;
 
 namespace TYU.Script.Virtual_OS.Virus.Viruses
@@ -30,6 +31,7 @@ namespace TYU.Script.Virtual_OS.Virus.Viruses
                 _velocities.Add(new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * Settings.DriftSpeed);
             }
             _drifting = true;
+            SoundManager.Play(SoundType.WindowDrift);
         }
 
         private void Update()

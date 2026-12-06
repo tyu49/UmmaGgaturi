@@ -3,9 +3,6 @@ using UnityEngine.SceneManagement;
 
 namespace TYU.Script.Virtual_OS.Save
 {
-    /// <summary>
-    /// 메인 메뉴 UI 버튼(새로하기 / 이어하기 등)에 연결하여 txt 저장 파일 기반으로 해당 스테이지 씬을 로드합니다.
-    /// </summary>
     public sealed class StageSceneLoader : MonoBehaviour
     {
         [SerializeField] private StageSceneCatalogSO sceneCatalog;
@@ -13,49 +10,33 @@ namespace TYU.Script.Virtual_OS.Save
 
         private IStageProgressStorage _storage;
 
-        public IStageProgressStorage Storage => _storage ??= TextFileStageProgressStorage.CreateDefault(saveFileName);
+        public IStageProgressStorage Storage => _storage ?? StageProgressSession.Resolve(saveFileName);
         public StageProgress SavedProgress => Storage.Load();
         public bool HasSavedProgress => SavedProgress != StageProgress.ClearedOrNew;
         public string SaveFilePath => Storage.FilePath;
 
-        /// <summary>
-        /// 테스트나 커스텀 저장소 주입이 필요할 때 사용합니다.
-        /// </summary>
         public void InjectStorage(IStageProgressStorage storage)
         {
             _storage = storage;
         }
 
-        /// <summary>
-        /// "새로하기" 버튼용: 진행도를 0(ClearedOrNew)으로 초기화한 뒤 1스테이지 씬을 로드합니다.
-        /// </summary>
         public void StartNewGame()
         {
             Storage.ResetToNew();
             LoadSceneForProgress(StageProgress.Stage1);
         }
 
-        /// <summary>
-        /// "이어하기" 버튼용: 저장 파일의 숫자(0~3)를 읽어 해당하는 스테이지 씬을 로드합니다.
-        /// 파일이 없거나 0이면 1스테이지 씬을 로드합니다.
-        /// </summary>
         public void ContinueGame()
         {
             LoadSavedStage();
         }
 
-        /// <summary>
-        /// 현재 저장 파일의 숫자를 읽어 해당하는 스테이지 씬을 로드합니다.
-        /// </summary>
         public void LoadSavedStage()
         {
             StageProgress progress = Storage.Load();
             LoadSceneForProgress(progress);
         }
 
-        /// <summary>
-        /// 진행도 정수(0~3)를 지정해 해당 씬을 로드합니다.
-        /// </summary>
         public void LoadSpecificStage(int progressValue)
         {
             if (!StageProgressUtility.TryFromInt(progressValue, out StageProgress progress))
@@ -67,9 +48,6 @@ namespace TYU.Script.Virtual_OS.Save
             LoadSceneForProgress(progress);
         }
 
-        /// <summary>
-        /// 진행도 정수(0~3)를 저장 파일에 기록합니다.
-        /// </summary>
         public void SaveProgress(int progressValue)
         {
             if (!StageProgressUtility.TryFromInt(progressValue, out StageProgress progress))
@@ -81,42 +59,42 @@ namespace TYU.Script.Virtual_OS.Save
             Storage.Save(progress);
         }
 
-        /// <summary>
-        /// 저장 파일을 0(ClearedOrNew)으로 초기화합니다.
-        /// </summary>
         public void ResetSaveData()
         {
             Storage.ResetToNew();
         }
 
-        public void LoadSceneForProgress(StageProgress progress)
+        public void LoadSceneForProgress(StageProgress progress) => TryLoadSceneForProgress(progress);
+
+        public bool TryLoadSceneForProgress(StageProgress progress)
         {
             if (sceneCatalog == null)
             {
                 Debug.LogError("[StageSceneLoader] StageSceneCatalogSO가 연결되지 않았습니다.", this);
-                return;
+                return false;
             }
 
             string sceneName = sceneCatalog.GetSceneName(progress);
             if (string.IsNullOrWhiteSpace(sceneName))
             {
                 Debug.LogError($"[StageSceneLoader] 진행도 {progress}({(int)progress})에 매핑된 씬 이름이 비어 있습니다.", this);
-                return;
+                return false;
             }
 
             if (!UnityEngine.Application.CanStreamedLevelBeLoaded(sceneName))
             {
                 Debug.LogError($"[StageSceneLoader] 씬 '{sceneName}'이(가) Build Settings에 등록되어 있지 않아 로드할 수 없습니다.", this);
-                return;
+                return false;
             }
 
             SceneManager.LoadScene(sceneName, LoadSceneMode.Single);
+            return true;
         }
 
         [ContextMenu("Log Current Save")]
         private void LogCurrentSave()
         {
-            Debug.Log($"[StageSceneLoader] Path={SaveFilePath}, Exists={Storage.Exists()}, Progress={SavedProgress}({(int)SavedProgress})", this);
+            Debug.Log($"[StageSceneLoader] Exists={Storage.Exists()}, Progress={SavedProgress}", this);
         }
 
         [ContextMenu("Load Saved Stage")]

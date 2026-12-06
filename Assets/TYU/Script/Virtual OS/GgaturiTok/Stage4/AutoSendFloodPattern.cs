@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using Latte_Lover.LHS_PackageImport._03._Scripts;
+using SUNFISHH.Scripts.Sound;
 using TMPro;
 using UnityEngine;
 
@@ -46,9 +47,12 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
             previewText.color = new Color32(255, 230, 242, 255);
 
             const string message = "사랑해";
+            int lastTyped = 0;
             for (int i = 1; i <= message.Length; i++)
             {
                 previewText.text = message.Substring(0, i) + "_";
+                lastTyped = i;
+                SoundManager.Play(SoundType.TypingTick);
                 yield return new WaitForSeconds(initialCharInterval);
             }
 
@@ -80,6 +84,11 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
                 {
                     float progress = Mathf.InverseLerp(typingStart, nextWaveAt, now);
                     int typed = Mathf.Clamp(Mathf.FloorToInt(progress * message.Length) + 1, 1, message.Length);
+                    if (typed != lastTyped)
+                    {
+                        lastTyped = typed;
+                        SoundManager.Play(SoundType.TypingTick);
+                    }
                     previewText.text = message.Substring(0, typed) + "_";
                 }
 
@@ -87,6 +96,7 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
                 {
                     previewText.text = message;
                     effects.PlayBurst(sendBurstFx, previewCenter, 0f, effects.ScaledFx(burstFxScale));
+                    SoundManager.Play(SoundType.BubblePop);
                     clearTextAt = now + 0.09f;
 
                     int maxSpawnInclusive = 3 + boss.BonusProjectileCount;
@@ -123,6 +133,7 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
                     }
 
                     sent++;
+                    lastTyped = 0;
                     if (sent >= totalWaves)
                         hideInputAt = now + 0.12f;
                     else

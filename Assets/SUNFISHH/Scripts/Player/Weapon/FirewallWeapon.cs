@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using SUNFISHH.Scripts.Sound;
 using SUNFISHH.Scripts.System;
 using SUNFISHH.Scripts.Upgrade;
 using UnityEngine;
@@ -95,6 +96,7 @@ namespace SUNFISHH.Scripts.Player.Weapon
             var wall = CreateWall();
             wall.Init(a, b, _thickness, _duration, damage, damage * _burnDamageRatio * UpgradeManager.AttackMultiplier, _whatIsEnemy);
             _walls.Add(wall);
+            SoundManager.Play(SoundType.WeaponFirewallDeploy);
         }
 
         private Vector2 GetDragEnd()

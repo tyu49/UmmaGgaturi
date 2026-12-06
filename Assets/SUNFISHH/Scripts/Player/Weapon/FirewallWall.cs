@@ -1,5 +1,6 @@
 using System;
 using SUNFISHH.Scripts.Enemy;
+using SUNFISHH.Scripts.Sound;
 using SUNFISHH.Scripts.Status;
 using TMPro;
 using UnityEngine;
@@ -109,7 +110,10 @@ namespace SUNFISHH.Scripts.Player.Weapon
 
                 Vector2 pos = p.transform.position;
                 if ((pos - ClosestPoint(pos)).sqrMagnitude <= Mathf.Pow(_thickness * 0.5f + p.Radius, 2f))
+                {
                     p.Despawn();
+                    SoundManager.Play(SoundType.WeaponFirewallBlock);
+                }
             }
         }
         

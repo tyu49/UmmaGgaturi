@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using Latte_Lover.LHS_PackageImport._03._Scripts;
 using SUNFISHH.Scripts.Player.Weapon;
+using SUNFISHH.Scripts.Sound;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -146,6 +147,7 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
                 });
             }
 
+            SoundManager.Play(SoundType.Warning);
             float warnEnd = Time.time + warningTime;
             while (Time.time < warnEnd)
             {
@@ -160,6 +162,7 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
                 yield return null;
             }
 
+            SoundManager.Play(SoundType.BubbleRush);
             for (int i = 0; i < units.Count; i++)
             {
                 var u = units[i];

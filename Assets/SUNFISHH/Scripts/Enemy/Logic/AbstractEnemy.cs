@@ -364,6 +364,9 @@ namespace SUNFISHH.Scripts.Enemy
 
         public virtual bool CanBeDamagedBy(VaccineType type) => true;
 
+        protected virtual SoundType HitSound(bool isCritical) => isCritical ? SoundType.EnemyHitWeak : SoundType.EnemyHit;
+        protected virtual SoundType KillSound => SoundType.EnemyKill;
+
         public virtual bool PerformAttack()
         {
             return TryAttackTarget(data.AttackRange * 1.1f);
@@ -399,9 +402,10 @@ namespace SUNFISHH.Scripts.Enemy
             {
                 Die(true);
             }
-            else if (interrupt)
+            else
             {
-                StateMachine.ChangeState(EnemyStateType.Hit);
+                SoundManager.Play(HitSound(isCritical));
+                if (interrupt) StateMachine.ChangeState(EnemyStateType.Hit);
             }
 
             if (_hitFeedback != null) _hitFeedback.PlayAllFeedback(damage, isCritical);
@@ -418,7 +422,7 @@ namespace SUNFISHH.Scripts.Enemy
             Status.Clear();
             StateMachine.ChangeState(EnemyStateType.Dead);
             if (_deadFeedback != null) _deadFeedback.PlayAllFeedback();
-            if (byPlayer) SoundManager.Play(SoundType.EnemyKill);
+            if (byPlayer) SoundManager.Play(KillSound);
             if (byPlayer && data.DeathSplitChance > 0f && UnityEngine.Random.value < data.DeathSplitChance)
                 ProliferateRequested?.Invoke(this);
             Died?.Invoke(this);

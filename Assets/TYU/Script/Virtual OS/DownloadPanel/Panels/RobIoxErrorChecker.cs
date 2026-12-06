@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using SUNFISHH.Scripts.Sound;
 using TYU.Script.Virtual_OS.Application;
 using TYU.Script.Virtual_OS.Virus;
 using UnityEngine;
@@ -57,6 +58,7 @@ namespace TYU.Script.Virtual_OS.DownloadPanel.Panels
 
         private void CompleteDownload()
         {
+            SoundManager.Play(SoundType.InstallComplete);
             foreach (var virus in _viruses)
             {
                 EventBus<ChangeVirusDanger>.Publish(new ChangeVirusDanger(VirusEnum.MEMEZ, 15));

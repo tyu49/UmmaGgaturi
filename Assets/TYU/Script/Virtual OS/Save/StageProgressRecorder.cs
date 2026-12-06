@@ -29,7 +29,7 @@ namespace TYU.Script.Virtual_OS.Save
 
         private IStageProgressStorage _storage;
 
-        public IStageProgressStorage Storage => _storage ??= TextFileStageProgressStorage.CreateDefault(saveFileName);
+        public IStageProgressStorage Storage => _storage ?? StageProgressSession.Resolve(saveFileName);
 
         public void InjectStorage(IStageProgressStorage storage)
         {

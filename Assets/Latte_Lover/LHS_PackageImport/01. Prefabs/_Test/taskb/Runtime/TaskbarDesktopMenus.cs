@@ -91,7 +91,7 @@ public sealed class TaskbarDesktopMenus : MonoBehaviour
         Camera camera = canvas && canvas.renderMode != RenderMode.ScreenSpaceOverlay ? canvas.worldCamera : null;
         return RectTransformUtility.RectangleContainsScreenPoint(go.GetComponent<RectTransform>(), point, camera);
     }
-    void Click() { if (audioSettings) audioSettings.PlaySfx(clickSound, .35f); }
+    void Click() { if (audioSettings) audioSettings.PlaySfx(clickSound, 0); }
     public void ToggleStartMenu()
     {
         bool open = !startMenu.activeSelf; CloseMenus(); startMenu.SetActive(open); openedFrame = Time.frameCount;

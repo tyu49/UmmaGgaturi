@@ -1,5 +1,6 @@
 using System.Collections;
 using SUNFISHH.Scripts.Player;
+using SUNFISHH.Scripts.Sound;
 using SUNFISHH.Scripts.System;
 using TYU.Script.Virtual_OS.Application;
 using TYU.Script.Virtual_OS.Combat;
@@ -143,11 +144,13 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
             while (_incomingCount < incomingMessages.Length)
             {
                 chat.AppendMessage(incomingMessages[_incomingCount++]);
+                SoundManager.Play(SoundType.ChatReceive);
                 ScrollToLatest(originalScroll);
                 yield return new WaitForSecondsRealtime(0.55f);
             }
 
             _attachmentButton = chat.AppendMessage(attachment).GetComponentInChildren<Button>();
+            SoundManager.Play(SoundType.ChatReceive);
             _attachmentButton.onClick.AddListener(PlayInfection);
             ScrollToLatest(originalScroll);
             _intro = null;
@@ -161,6 +164,7 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
 
         private IEnumerator InfectConversation()
         {
+            EventBus<ILoveYouInfectionStarted>.Publish(new ILoveYouInfectionStarted());
             _conversationState = new CanvasState(conversation);
             _historyState = new CanvasState(history);
             _scrollPosition = originalScroll.content.anchoredPosition;
@@ -188,6 +192,7 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
             for (int i = 0; i < 12; i++)
             {
                 _overlay.AppendInfectedMessage(i);
+                SoundManager.Play(SoundType.ChatReceive);
                 yield return new WaitForSecondsRealtime(i < 4 ? 0.34f : 0.15f);
             }
 
@@ -196,6 +201,7 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
             for (int i = 0; i < 7; i++)
             {
                 _overlay.ShowCorruption(i);
+                SoundManager.Play(SoundType.GlitchShort);
                 if (i % 2 == 0)
                 {
                     yield return new WaitForSecondsRealtime(corruptionInterval);
@@ -314,6 +320,7 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
                 var message = _nextRecoveryMessage;
                 _nextRecoveryMessage = message.NextMessage;
                 chat.AppendMessage(message);
+                SoundManager.Play(SoundType.ChatReceive);
                 if (_wasAtBottom)
                     ScrollToLatest(originalScroll);
 
@@ -404,6 +411,11 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
     }
 
     public sealed class Stage3ModelTransferCompleted { }
+
+    /// <summary>
+    /// Stage 4(ILOVEYOU) 감염 연출이 시작될 때 발행됩니다 (노이즈 사운드 시작 트리거).
+    /// </summary>
+    public sealed class ILoveYouInfectionStarted { }
 
     /// <summary>
     /// Stage 4(ILOVEYOU) 격파 후 복구 대화가 모두 출력 완료되었을 때 발행됩니다.

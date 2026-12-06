@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Reflection;
 using SUNFISHH.Scripts.Enemy;
 using SUNFISHH.Scripts.Player;
+using SUNFISHH.Scripts.Sound;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -239,6 +240,7 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
                 Radius = radius,
                 ExpiresAt = Time.time + _shotLife
             });
+            SoundManager.Play(SoundType.EnemyShot);
         }
 
         private void UpdateShots()

@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using SUNFISHH.Scripts.Sound;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -103,6 +104,8 @@ namespace TYU.Script.Virtual_OS.DownloadPanel
             }
 
             SetProgress(1f);
+            if (totalSeconds > 0f)
+                SoundManager.Play(SoundType.DownloadComplete);
             if (showCompletion)
             {
                 fileNameText.SetText("설치가 완료되었습니다.");

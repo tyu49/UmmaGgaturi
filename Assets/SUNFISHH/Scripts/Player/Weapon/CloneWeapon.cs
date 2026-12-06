@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using SUNFISHH.Scripts.Sound;
 using SUNFISHH.Scripts.System;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -59,6 +60,7 @@ namespace SUNFISHH.Scripts.Player.Weapon
             clone.SetDespawnHandler(_clonePool.Return);
             clone.Init(_owner.CurRange, _whatIsEnemy, attackPower * _bonusAttackPower, hp, _cloneMaxHp, _shotPool);
             _clones.Add(clone);
+            SoundManager.Play(SoundType.WeaponClonePlace);
         }
 
         private bool EnsurePool()

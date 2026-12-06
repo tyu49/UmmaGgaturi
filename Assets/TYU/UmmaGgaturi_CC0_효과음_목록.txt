@@ -1,0 +1,154 @@
+UmmaGgaturi 전투 효과음 후보
+
+제작자 또는 배포 페이지에 CC0가 표시된 후보입니다.
+출처 표기 없이 복사, 수정, 재배포하거나 상업용 게임에 사용할 수 있습니다.
+CC0 공식 설명  https://creativecommons.org/publicdomain/zero/1.0/deed.ko
+
+아래 타이밍은 게임에 적용할 때의 제안입니다. 링크는 음원 또는 팩의 원본 페이지입니다.
+
+
+[일반 오류 몬스터]
+
+경고·취약점·과부화 오류 / 돌진 준비
+  방향 표시나 준비 모션이 나타날 때 한 번. 과부화 오류는 긴 준비에 맞춰 Warning Beep도 비교.
+  8-Bit Error Buzz  https://freesound.org/people/Qvantor/sounds/878325/
+  Warning Beep  https://freesound.org/people/Qvantor/sounds/882941/
+
+경고·취약점·과부화 오류 / 돌진 출발
+  움직이기 시작할 때 재생. 일반 돌진에는 짧은 스위시, 과부화에는 무게감 있는 우시.
+  Swish Swipe Short  https://freesound.org/people/Qvantor/sounds/877976/
+  Whoosh Deep Heavy  https://freesound.org/people/Qvantor/sounds/877977/
+
+미확인 오류 / 투사체
+  투사체가 생성되는 순간마다 짧은 전자 발사음.
+  8-Bit Laser Shot  https://freesound.org/people/Qvantor/sounds/878328/
+
+차단·반발 오류 / 감속 파동·밀쳐내기
+  차단은 감속 파동이 퍼질 때 낮은 버저. 반발은 충격파가 시작될 때 저음 우시나 짧은 충격음.
+  8-Bit Error Buzz  https://freesound.org/people/Qvantor/sounds/878325/
+  Whoosh Deep Heavy  https://freesound.org/people/Qvantor/sounds/877977/
+  Kenney Impact Sounds  https://kenney.nl/assets/impact-sounds
+
+잠금 오류 / 보호막
+  보호막이 생성되는 순간에 짧은 금속성 팅 소리.
+  gem_ping  https://freesound.org/people/high_festiva/sounds/194439/
+
+복구 오류 / 회복
+  주변 적의 체력이 실제로 오르는 순간에 상승하는 전자음.
+  8-Bit Heal 수록 팩  https://freesound.org/people/Qvantor/packs/46663/
+
+폭주 오류 / 자폭
+  깜빡임에 맞춰 짧은 경고음을 주고, 실제로 터지는 순간에 폭발음.
+  Warning Beep  https://freesound.org/people/Qvantor/sounds/882941/
+  8-Bit Explosion  https://freesound.org/people/Qvantor/sounds/878324/
+  Bitcade Free SFX Pack의 폭발음  https://schniersky.itch.io/bitcade-free-sfx-pack
+
+
+[MEMEZ]
+
+오류창 생성
+  새 오류창이 나타날 때 짧은 전자 알림음. 팝업이 겹칠 때는 짧은 소리를 우선 비교.
+  Kenney Digital Audio  https://kenney.nl/assets/digital-audio
+  8-Bit Error Buzz  https://freesound.org/people/Qvantor/sounds/878325/
+
+화면 반전·감염 구역
+  화면이 반전되는 순간이나 원형 감염 구역이 활성화되는 순간에 디지털 잡음.
+  Digital Glitch_v1  https://freesound.org/people/tadaizm/sounds/458065/
+
+냥캣 돌진
+  무지개 예고선 이후 냥캣이 화면을 가로지르기 시작할 때 통과음.
+  Whoosh Fast Pass-By  https://freesound.org/people/Qvantor/sounds/877978/
+
+보스 순간이동·창 표류
+  순간이동은 새 창에 나타날 때 전자 우시. 창 표류는 시작할 때만 짧은 전환음.
+  Whoosh Sci-Fi Resonant  https://freesound.org/people/Qvantor/sounds/877982/
+  Swish Swipe Short  https://freesound.org/people/Qvantor/sounds/877976/
+
+
+[BonziBuddy]
+
+바나나 투척·충돌
+  바나나가 손을 떠날 때 가벼운 스위시, 충돌할 때 속 빈 타격음.
+  Swish Swipe Short  https://freesound.org/people/Qvantor/sounds/877976/
+  Cartoon Bonk Head Hit  https://freesound.org/people/Qvantor/sounds/882289/
+
+미니 버디
+  미니 버디가 처음 튀어나올 때 짧은 스프링 소리.
+  Cartoon Boing 수록 팩  https://freesound.org/people/Qvantor/packs/46823/
+
+Hey 충격파·광고 팝업
+  충격파는 원형 파동이 퍼질 때 낮은 우시. 광고는 창이 열릴 때 짧은 UI 알림음.
+  Whoosh Deep Heavy  https://freesound.org/people/Qvantor/sounds/877977/
+  Kenney UI Audio  https://kenney.nl/assets/ui-audio
+
+
+[ILOVEYOU]
+
+러브레터 5연사 / 조준·발사·패링
+  붉은 점선이 생길 때 조준음 한 번. 편지마다 종이 소리의 첫 구간을 짧게 재생.
+  패링 성공음은 편지가 반사되는 순간에 재생.
+  8-Bit Error Buzz  https://freesound.org/people/Qvantor/sounds/878325/
+  Paper Swipe (fh_Paper_Swipe_Surface1_Mid_01.wav)  https://freesound.org/people/Frank1100/sounds/147283/
+  gem_ping  https://freesound.org/people/high_festiva/sounds/194439/
+
+감염 메시지 복제 / 말풍선 파괴·하트 발사
+  말풍선이 터질 때 낮은 팝. 하트 탄환이 퍼질 때는 밝고 짧은 팝을 후보로 비교.
+  Pop-Low-Loud  https://freesound.org/people/tsa05/sounds/634359/
+  Bubble_Pop  https://freesound.org/people/arttim/sounds/733264/
+  BubblePopping  https://freesound.org/people/Sess8it/sounds/762781/
+
+붉은 말풍선 돌진
+  경고 영역이 표시될 때 짧은 경고음. 말풍선이 실제로 출발할 때 통과음.
+  8-Bit Error Buzz  https://freesound.org/people/Qvantor/sounds/878325/
+  Whoosh Fast Pass-By  https://freesound.org/people/Qvantor/sounds/877978/
+
+대화창 오염·감염 문구
+  오염 구역이 붉어지거나 I LOVE YOU 글자가 깨지는 순간에 짧은 디지털 잡음.
+  Digital Glitch_v1  https://freesound.org/people/tadaizm/sounds/458065/
+  Short Glitch  https://freesound.org/people/unfa/sounds/249705/
+
+자동 전송 메시지 폭주
+  입력창에 글자가 채워지는 동안 타건음. 전송과 함께 탄막이 시작될 때 짧은 팝.
+  Fast_Typing  https://freesound.org/people/Capt.Jack/sounds/813209/
+  Pop-Low-Loud  https://freesound.org/people/tsa05/sounds/634359/
+
+
+[플레이어 무기와 공통 효과]
+
+스캐너 / 분사 시작
+  Spray Sound  https://freesound.org/people/Breviceps/sounds/457030/
+
+패치 빔 / 빔 발사
+  8-Bit Laser Shot  https://freesound.org/people/Qvantor/sounds/878328/
+
+공통 피격·처치 / 적중과 소멸
+  피격 순간은 짧게 끊기는 타격음, 처치는 픽셀 파열음. Bitcade와 Kenney의 변형을 비교.
+  Bitcade Free SFX Pack  https://schniersky.itch.io/bitcade-free-sfx-pack
+  Kenney Impact Sounds  https://kenney.nl/assets/impact-sounds
+
+
+[여러 후보를 한 번에 비교할 수 있는 CC0 팩]
+
+전자 경고·오류 팝업  |  Kenney Digital Audio
+  https://kenney.nl/assets/digital-audio
+
+버튼·작업 표시줄·메신저 알림  |  Kenney UI Audio
+  https://kenney.nl/assets/ui-audio
+
+확인·취소·상태 변화 등 UI 변형  |  ObsydianX Interface SFX Pack 1
+  https://obsydianx.itch.io/interface-sfx-pack-1
+
+피격·발사·폭발  |  Bitcade Free SFX Pack Vol. 1
+  https://schniersky.itch.io/bitcade-free-sfx-pack
+
+일반 적과 플레이어 무기용 레트로 효과음  |  512 Sound Effects (8-bit style)
+  https://opengameart.org/content/512-sound-effects-8-bit-style
+
+회복·경고·발사·폭발  |  Qvantor 8-Bit Retro Game Sounds
+  https://freesound.org/people/Qvantor/packs/46663/
+
+미니 버디·말풍선·코믹한 충돌  |  Qvantor Cartoon Sound Effects
+  https://freesound.org/people/Qvantor/packs/46823/
+
+돌진·순간이동·충격파  |  Qvantor Synthesized Whooshes, Transitions and Wind
+  https://freesound.org/people/Qvantor/packs/46647/

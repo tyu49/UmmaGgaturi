@@ -26,6 +26,7 @@ namespace SUNFISHH.Scripts.Player.Weapon
 
         public abstract VaccineType Type { get; }
         public Vector2 AimDir { get; private set; } = Vector2.right;
+        protected virtual SoundType DefaultAttackSound => SoundType.Attack;
 
         protected virtual void Awake()
         {
@@ -48,7 +49,8 @@ namespace SUNFISHH.Scripts.Player.Weapon
             _availableAttackTime = Time.time + _attackCool;
 
             Attack(attackPower);
-            SoundManager.Play(_attackSound);
+            SoundType sfx = _attackSound != SoundType.Attack ? _attackSound : DefaultAttackSound;
+            SoundManager.Play(sfx);
             StartCoroutine(AttackRoutine());
         }
 

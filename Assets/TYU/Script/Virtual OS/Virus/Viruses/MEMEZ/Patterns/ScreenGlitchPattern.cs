@@ -1,5 +1,6 @@
 using System.Collections;
 using Latte_Lover.LHS_PackageImport._03._Scripts;
+using SUNFISHH.Scripts.Sound;
 using UnityEngine;
 
 namespace TYU.Script.Virtual_OS.Virus.Viruses
@@ -46,6 +47,7 @@ namespace TYU.Script.Virtual_OS.Virus.Viruses
             for (int i = 0; i < Settings.GlitchCount; ++i)
             {
                 fx.PlayScreenInvert(0f, time, 0f, 1f, false);
+                SoundManager.Play(SoundType.MemezGlitch);
                 if (shakeTarget != null) fx.PlayUIShake(shakeTarget, time, strength, shakeFrequency, shakeRotation, false);
                 yield return new WaitForSeconds(time * 2f); // 반전 + 복구
             }

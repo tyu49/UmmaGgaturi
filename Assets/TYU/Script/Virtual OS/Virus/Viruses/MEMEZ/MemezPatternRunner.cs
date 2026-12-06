@@ -4,6 +4,7 @@ using SUNFISHH.Scripts;
 using SUNFISHH.Scripts.Enemy;
 using SUNFISHH.Scripts.Feedback;
 using SUNFISHH.Scripts.Player;
+using SUNFISHH.Scripts.Sound;
 using SUNFISHH.Scripts.Stage;
 using SUNFISHH.Scripts.System;
 using TMPro;
@@ -140,6 +141,7 @@ namespace TYU.Script.Virtual_OS.Virus.Viruses
 
             PlayFx(Boss.transform.position);
             Boss.MoveToWindow(target);
+            SoundManager.Play(SoundType.MemezTeleport);
             PlayFx(Boss.transform.position);
 
             Context.Shake(settings.TeleportShakeTime, settings.TeleportShakeStrength);

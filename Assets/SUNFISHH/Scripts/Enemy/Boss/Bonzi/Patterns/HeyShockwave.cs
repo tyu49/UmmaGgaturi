@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using SUNFISHH.Scripts.Feedback;
 using SUNFISHH.Scripts.Player.Weapon;
+using SUNFISHH.Scripts.Sound;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -55,6 +56,7 @@ namespace SUNFISHH.Scripts.Enemy.Bonzi
             SetActive(warnArea, true);
             SetActive(wave, false);
             bubble.gameObject.SetActive(true);
+            SoundManager.Play(SoundType.HeyWarn);
             SetBubble(_from);
             float nextRing = 0f;
             for (float t = 0f; t < settings.HeyWarnTime; t += Time.deltaTime)
@@ -82,6 +84,7 @@ namespace SUNFISHH.Scripts.Enemy.Bonzi
             int damage = Mathf.Max(1, Mathf.RoundToInt(settings.HeyDamage * _runner.DamageRate));
             bool hit = false;
             SetActive(wave, true);
+            SoundManager.Play(SoundType.HeyShockwave);
             for (float t = 0f; t < settings.HeyWaveTime; t += Time.deltaTime)
             {
                 float k = t / settings.HeyWaveTime;

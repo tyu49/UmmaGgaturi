@@ -1,4 +1,5 @@
 ﻿using System;
+using SUNFISHH.Scripts.Sound;
 using TMPro;
 using UnityEngine;
 
@@ -22,6 +23,8 @@ namespace TYU.Script.Virtual_OS.GgaturiTok
                 IndividualEventBus<GgaturiTokEvent>.Publish(MyData.MyEvent);
                 return;
             }
+            if (MyData.NextMessage != null && (Controller == null || !Controller.SuppressReceiveSound))
+                SoundManager.Play(SoundType.ChatReceive);
             Controller.PushNewMessage(MyData.NextMessage);
         }
     }

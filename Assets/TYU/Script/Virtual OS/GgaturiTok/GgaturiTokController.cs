@@ -19,6 +19,7 @@ public class GgaturiTokController : AbstractWindow
     private List<TokMessage> _messagesList = new();
     private float _defaultHeight;
     private RectTransform _areaRtTrm;
+    internal bool SuppressReceiveSound { get; private set; }
     protected override bool CanDrag => isMain;
 
     protected override void Setting()
@@ -34,7 +35,15 @@ public class GgaturiTokController : AbstractWindow
 
     private void Start()
     {
-        PushNewMessage(firstMessage);
+        try
+        {
+            SuppressReceiveSound = true;
+            PushNewMessage(firstMessage);
+        }
+        finally
+        {
+            SuppressReceiveSound = false;
+        }
         eventChannel.AddListener<MessageChoosesData>(GetSenderMessage);
     }
     public void PushNewMessage(MessageSO data)
@@ -73,6 +82,16 @@ public class GgaturiTokController : AbstractWindow
             sender.ClearOptions();
 
         if (firstMessage != null)
-            PushNewMessage(firstMessage);
+        {
+            try
+            {
+                SuppressReceiveSound = true;
+                PushNewMessage(firstMessage);
+            }
+            finally
+            {
+                SuppressReceiveSound = false;
+            }
+        }
     }
 }

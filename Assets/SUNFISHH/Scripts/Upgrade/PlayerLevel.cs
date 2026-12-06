@@ -1,5 +1,6 @@
 using SUNFISHH.Scripts.Feedback;
 using SUNFISHH.Scripts.Player;
+using SUNFISHH.Scripts.Sound;
 using TYU.Script;
 using UnityEngine;
 
@@ -54,6 +55,7 @@ namespace SUNFISHH.Scripts.Upgrade
         {
             if (_player != null && _player.Stability != null) _player.Stability.Heal(settings.LevelUpHeal);
             if (levelText != null) levelText.ShowText(string.Format(settings.VersionFormat, Level), levelTextColor);
+            SoundManager.Play(SoundType.LevelUp);
             EventBus<LevelUpEvent>.Publish(new LevelUpEvent(Level));
         }
 

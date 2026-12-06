@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using Latte_Lover.LHS_PackageImport._03._Scripts;
 using SUNFISHH.Scripts.Enemy;
+using SUNFISHH.Scripts.Sound;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -14,6 +15,8 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
         [SerializeField, Min(0.05f)] private float destroyFxScale = 0.45f;
 
         private readonly List<EffectPlayer> _attachedFx = new();
+
+        protected override SoundType KillSound => SoundType.BubblePop;
 
         public void AttachTrackedFx(EffectPlayer fx)
         {

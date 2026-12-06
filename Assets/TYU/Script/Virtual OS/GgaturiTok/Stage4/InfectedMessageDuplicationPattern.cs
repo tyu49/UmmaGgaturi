@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using Latte_Lover.LHS_PackageImport._03._Scripts;
+using SUNFISHH.Scripts.Sound;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -68,6 +69,7 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
                 bubbles.Add((bubble, bubble.GetComponent<Image>(), position, warnFx, bubble.transform));
             }
 
+            SoundManager.Play(SoundType.Warning);
             float startedAt = Time.time;
             float explodeAt = startedAt + warningTime;
             while (Time.time < explodeAt)
@@ -115,6 +117,7 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
                 ILoveYouFxPlayer.ReleaseImmediate(warnFx, owner);
                 Vector2 center = bubble.transform.position;
                 effects.PlayBurst(explodeFx, center, Random.Range(0f, 360f), effects.ProjectileFx(explodeFxScale));
+                SoundManager.Play(SoundType.BubblePop);
 
                 int effectiveHeartsPerBubble = heartsPerBubble + boss.BonusProjectileCount;
                 for (int i = 0; i < effectiveHeartsPerBubble; i++)

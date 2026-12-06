@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using SUNFISHH.Scripts.Enemy;
 using SUNFISHH.Scripts.Player;
+using SUNFISHH.Scripts.Sound;
 using UnityEngine;
 
 namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
@@ -335,7 +336,8 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
                 return;
 
             Sprite cursorSprite = Player.transform.Find("Image")?.GetComponent<UnityEngine.UI.Image>()?.sprite;
-            ILoveYouCorruptedClone.Spawn(this, position, cloneMaxHp, cursorSprite);
+            if (ILoveYouCorruptedClone.Spawn(this, position, cloneMaxHp, cursorSprite) != null)
+                SoundManager.Play(SoundType.CloneCorrupt);
         }
 
         private void EnsureTriggerColliders()

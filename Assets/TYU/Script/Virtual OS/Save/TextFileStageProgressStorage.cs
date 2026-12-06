@@ -56,7 +56,7 @@ namespace TYU.Script.Virtual_OS.Save
                     return progress;
                 }
 
-                Debug.LogWarning($"[StageProgressStorage] 잘못된 저장 값 '{raw}'이(가) 감지되어 0(ClearedOrNew)으로 폴백합니다. 경로: {FilePath}");
+                Debug.LogWarning("[StageProgressStorage] 잘못된 저장 값을 0(ClearedOrNew)으로 처리합니다.");
                 return StageProgress.ClearedOrNew;
             }
             catch (DirectoryNotFoundException)
@@ -69,19 +69,19 @@ namespace TYU.Script.Virtual_OS.Save
                 // 저장 파일이 아직 없는 최초 실행 상태
                 return StageProgress.ClearedOrNew;
             }
-            catch (UnauthorizedAccessException ex)
+            catch (UnauthorizedAccessException)
             {
-                Debug.LogError($"[StageProgressStorage] 저장 파일 읽기 권한이 없습니다 ({FilePath}): {ex.Message}");
+                Debug.LogError("[StageProgressStorage] 저장 파일 읽기 권한이 없습니다.");
                 return StageProgress.ClearedOrNew;
             }
-            catch (IOException ex)
+            catch (IOException)
             {
-                Debug.LogError($"[StageProgressStorage] 파일 읽기 오류 ({FilePath}): {ex.Message}");
+                Debug.LogError("[StageProgressStorage] 파일 읽기 오류입니다.");
                 return StageProgress.ClearedOrNew;
             }
             catch (Exception ex)
             {
-                Debug.LogError($"[StageProgressStorage] 진행도 파일 로드 실패 ({FilePath}): {ex.Message}");
+                Debug.LogError($"[StageProgressStorage] 진행도 파일 로드 실패 ({ex.GetType().Name})");
                 return StageProgress.ClearedOrNew;
             }
         }
@@ -112,24 +112,30 @@ namespace TYU.Script.Virtual_OS.Save
                 }
                 catch (Exception retryEx)
                 {
-                    Debug.LogError($"[StageProgressStorage] 저장 경로 생성 후 재시도 실패 ({FilePath}): {retryEx.Message}");
+                    Debug.LogError($"[StageProgressStorage] 저장 경로 생성 후 재시도 실패 ({retryEx.GetType().Name})");
                 }
             }
-            catch (UnauthorizedAccessException ex)
+            catch (UnauthorizedAccessException)
             {
-                Debug.LogError($"[StageProgressStorage] 저장 경로 접근 권한이 없습니다 ({FilePath}): {ex.Message}");
+                Debug.LogError("[StageProgressStorage] 저장 경로 접근 권한이 없습니다.");
             }
-            catch (IOException ex)
+            catch (IOException)
             {
-                Debug.LogError($"[StageProgressStorage] 파일 쓰기 오류 ({FilePath}): {ex.Message}");
+                Debug.LogError("[StageProgressStorage] 파일 쓰기 오류입니다.");
             }
             catch (Exception ex)
             {
-                Debug.LogError($"[StageProgressStorage] 진행도 파일 저장 실패 ({FilePath}): {ex.Message}");
+                Debug.LogError($"[StageProgressStorage] 진행도 파일 저장 실패 ({ex.GetType().Name})");
             }
         }
 
         public void ResetToNew() => Save(StageProgress.ClearedOrNew);
+
+        internal void CreateNew()
+        {
+            WriteWithStreamWriter(FilePath, ((int)StageProgress.ClearedOrNew).ToString(CultureInfo.InvariantCulture),
+                createNew: true);
+        }
 
         private void EnsureDirectoryExists()
         {
@@ -138,19 +144,28 @@ namespace TYU.Script.Virtual_OS.Save
                 Directory.CreateDirectory(dir);
         }
 
-        private static void WriteWithStreamWriter(string targetPath, string content)
+        private static void WriteWithStreamWriter(string targetPath, string content, bool createNew = false)
         {
-            // 임시 파일에 StreamWriter로 기록한 뒤 교체해 쓰기 도중 파일 손상을 방지합니다.
-            string tempPath = targetPath + ".tmp";
-            using (var writer = new StreamWriter(tempPath, append: false, Utf8NoBom))
+            string tempPath = Path.Combine(Path.GetDirectoryName(targetPath) ?? string.Empty, Path.GetRandomFileName());
+            try
             {
-                writer.Write(content);
-                writer.Flush();
-            }
+                using (var writer = new StreamWriter(tempPath, append: false, Utf8NoBom))
+                    writer.Write(content);
 
-            if (File.Exists(targetPath))
-                File.Delete(targetPath);
-            File.Move(tempPath, targetPath);
+                try
+                {
+                    File.Move(tempPath, targetPath);
+                }
+                catch (IOException) when (!createNew && File.Exists(targetPath))
+                {
+                    File.Replace(tempPath, targetPath, null);
+                }
+            }
+            finally
+            {
+                if (File.Exists(tempPath))
+                    File.Delete(tempPath);
+            }
         }
     }
 }

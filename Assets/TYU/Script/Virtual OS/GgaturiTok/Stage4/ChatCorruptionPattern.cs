@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using Latte_Lover.LHS_PackageImport._03._Scripts;
 using SUNFISHH.Scripts.Feedback;
+using SUNFISHH.Scripts.Sound;
 using UnityEngine;
 
 namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
@@ -46,8 +47,10 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
                 zones.Add((new Rect(center - size * 0.5f, size), anchor, warnFx));
             }
 
+            SoundManager.Play(SoundType.GlitchShort);
             yield return new WaitForSeconds(warningTime);
 
+            SoundManager.Play(SoundType.CorruptionActivate);
             foreach (var (area, anchor, warnFx) in zones)
             {
                 ILoveYouFxPlayer.ReleaseImmediate(warnFx, anchor);

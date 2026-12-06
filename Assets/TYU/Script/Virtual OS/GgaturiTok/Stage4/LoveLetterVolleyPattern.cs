@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Reflection;
 using Latte_Lover.LHS_PackageImport._03._Scripts;
 using SUNFISHH.Scripts.Player;
+using SUNFISHH.Scripts.Sound;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
@@ -55,6 +56,7 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
             var shots = new List<ILoveYouPatternEffects.Shot>(shotCount);
             var reflected = new HashSet<ILoveYouPatternEffects.Shot>();
             float nextShot = Time.time + aimTime * Random.Range(0.82f, 1.08f);
+            SoundManager.Play(SoundType.LoveLetterAim);
             float parryUntil = float.NegativeInfinity;
             float nextParry = float.NegativeInfinity;
             int fired = 0;
@@ -111,6 +113,7 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
 
                         float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
                         effects.PlayBurst(muzzleBurstFx, origin, angle, effects.ProjectileFx(impactFxScale * 0.72f));
+                        SoundManager.Play(SoundType.LoveLetterFire);
 
                         // 매 발사마다 빠르고 변칙적인 탄속을 무작위로 선택합니다 (전투 공간 비율에 맞춰 스케일링).
                         float shotSpeed = Random.Range(minShotSpeed, Mathf.Max(minShotSpeed, maxShotSpeed));
@@ -148,6 +151,7 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
                     if (!returning && now < parryUntil && ILoveYouPatternEffects.Crosses(from, shot.Position, target, effects.ProjectileUnits(32f)))
                     {
                         shot.Reflect(origin, shot.Position, reflectedTrailFx, parryImpactFx, effects.ProjectileFx(impactFxScale * 1.15f));
+                        SoundManager.Play(SoundType.LoveLetterParry);
                         reflected.Add(shot);
                         parried++;
                         parryUntil = float.NegativeInfinity;
@@ -195,7 +199,7 @@ namespace TYU.Script.Virtual_OS.GgaturiTok.Stage4
             if (parried == shotCount)
             {
                 effects.PlayBurst(parryImpactFx, boss.transform.position, 0f, effects.ScaledFx(impactFxScale * 1.5f));
-                boss.TakeDamage(allParriedBonusDamage, boss.Player.transform.position, interrupt: false);
+                boss.TakeDamage(allParriedBonusDamage, boss.Player.transform.position, interrupt: false, isCritical: true);
             }
         }
 

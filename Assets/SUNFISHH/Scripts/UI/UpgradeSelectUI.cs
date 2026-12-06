@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using PrimeTween;
 using SUNFISHH.Scripts.Player;
+using SUNFISHH.Scripts.Sound;
 using SUNFISHH.Scripts.System;
 using SUNFISHH.Scripts.Upgrade;
 using TYU.Script;
@@ -86,7 +87,11 @@ namespace SUNFISHH.Scripts.UI
                 return;
             }
 
-            if (!_isOpen) Lock(true);
+            if (!_isOpen)
+            {
+                Lock(true);
+                SoundManager.Play(SoundType.UpgradeOpen);
+            }
             _isOpen = true;
             _inputTime = Time.unscaledTime + manager.Settings.SelectInputLock;
             BuildCards();
@@ -110,6 +115,7 @@ namespace SUNFISHH.Scripts.UI
         {
             if (!_isOpen || Time.unscaledTime < _inputTime || index < 0 || index >= _choices.Count) return;
 
+            SoundManager.Play(SoundType.UpgradeSelect);
             manager.Apply(_choices[index]);
             _level.ConsumePending();
 

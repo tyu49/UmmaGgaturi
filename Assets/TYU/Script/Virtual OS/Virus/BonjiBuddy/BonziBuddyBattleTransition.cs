@@ -1,4 +1,5 @@
 using System.Collections;
+using SUNFISHH.Scripts.Sound;
 using TYU.Script._LumenLib.CoreSystem.EventChannelSystem.Runtime;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -26,6 +27,7 @@ namespace TYU.Script.Virtual_OS.Virus.BonjiBuddy
         {
             _previousWeight = redVolume.weight;
             redVolume.weight = 1f;
+            SoundManager.Play(SoundType.Fear);
             yield return new WaitForSecondsRealtime(0.8f);
 
             RestoreTint();
