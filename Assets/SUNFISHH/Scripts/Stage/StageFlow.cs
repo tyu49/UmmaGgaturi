@@ -45,6 +45,7 @@ namespace SUNFISHH.Scripts.Stage
         public StageContext Context { get; private set; }
         public AbstractEnemy Boss => _boss;
         public float StartDanger { get; private set; }
+        public VirusEnum DangerSource => dangerSource;
 
         private void Awake()
         {

@@ -16,6 +16,7 @@ namespace SUNFISHH.Scripts.Stage
         private readonly List<(CanvasGroup Group, float Alpha, bool Blocks)> _hidden = new();
         private PlayerAgent _player;
         private bool _cursorVisible;
+        private BonziPresenter _presenter;
 
         private void OnEnable()
         {
@@ -46,6 +47,7 @@ namespace SUNFISHH.Scripts.Stage
             if (_player != null) _player.InputLocked = true;
             _cursorVisible = Cursor.visible;
             Cursor.visible = true;
+            _presenter = BonziPresenter.Attach();
             sequence.PlaySequence();
         }
 
@@ -61,6 +63,7 @@ namespace SUNFISHH.Scripts.Stage
 
             if (_player != null) _player.InputLocked = false;
             Cursor.visible = _cursorVisible;
+            if (_presenter != null) _presenter.Hide();
             flow.StartBattle();
         }
     }
