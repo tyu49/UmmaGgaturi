@@ -4,19 +4,22 @@ namespace TYU.Script.Virtual_OS.Combat
 {
     /// <summary>
     /// 1·2스테이지 전투(MemezGameBattle, BonziGameBattle) 중 Virtaul OS의 CanvasGroup이 투명화되더라도
-    /// 하단 작업표시줄(TaskBarCvs)은 계속 표시하고, 전투 중 오클릭만 차단한 뒤 종료 시 복원합니다.
+    /// 바탕화면 배경(Application/BackGround)과 하단 작업표시줄(TaskBarCvs)은 계속 표시하고,
+    /// 전투 중 오클릭만 차단한 뒤 종료 시 복원합니다.
     /// </summary>
     public sealed class BattleDesktopPreserver : MonoBehaviour
     {
         [SerializeField] private CanvasGroup desktopGroup;
         [SerializeField] private GameObject taskBarRoot;
+        [SerializeField] private GameObject wallpaperRoot;
 
         private CanvasGroup _taskBarGroup;
+        private CanvasGroup _wallpaperGroup;
         private bool _wasBattleHidden;
 
         private void Awake()
         {
-            EnsureTaskBarGroup();
+            EnsurePreservedGroups();
         }
 
         private void LateUpdate()
@@ -24,7 +27,7 @@ namespace TYU.Script.Virtual_OS.Combat
             if (desktopGroup == null || taskBarRoot == null)
                 return;
 
-            EnsureTaskBarGroup();
+            EnsurePreservedGroups();
             if (_taskBarGroup == null)
                 return;
 
@@ -33,10 +36,25 @@ namespace TYU.Script.Virtual_OS.Combat
                 return;
 
             _wasBattleHidden = battleHidden;
-            _taskBarGroup.ignoreParentGroups = true;
-            _taskBarGroup.alpha = 1f;
-            _taskBarGroup.interactable = !battleHidden;
-            _taskBarGroup.blocksRaycasts = !battleHidden;
+            ApplyGroupState(_taskBarGroup, battleHidden);
+            ApplyGroupState(_wallpaperGroup, battleHidden);
+        }
+
+        private static void ApplyGroupState(CanvasGroup group, bool battleHidden)
+        {
+            if (group == null)
+                return;
+
+            group.ignoreParentGroups = true;
+            group.alpha = 1f;
+            group.interactable = !battleHidden;
+            group.blocksRaycasts = !battleHidden;
+        }
+
+        private void EnsurePreservedGroups()
+        {
+            EnsureTaskBarGroup();
+            EnsureWallpaperGroup();
         }
 
         private void EnsureTaskBarGroup()
@@ -59,6 +77,32 @@ namespace TYU.Script.Virtual_OS.Combat
                 if (Mathf.Abs(lp.z) > 0.01f)
                     child.localPosition = new Vector3(lp.x, lp.y, 0f);
             }
+        }
+
+        private void EnsureWallpaperGroup()
+        {
+            if (_wallpaperGroup != null)
+                return;
+
+            if (wallpaperRoot == null && desktopGroup != null)
+            {
+                var found = desktopGroup.transform.Find("Application/BackGround");
+                if (found != null)
+                    wallpaperRoot = found.gameObject;
+            }
+
+            if (wallpaperRoot == null)
+                return;
+
+            if (!wallpaperRoot.TryGetComponent(out _wallpaperGroup))
+                _wallpaperGroup = wallpaperRoot.AddComponent<CanvasGroup>();
+
+            _wallpaperGroup.ignoreParentGroups = true;
+            _wallpaperGroup.alpha = 1f;
+
+            var lp = wallpaperRoot.transform.localPosition;
+            if (Mathf.Abs(lp.z) > 0.01f)
+                wallpaperRoot.transform.localPosition = new Vector3(lp.x, lp.y, 0f);
         }
     }
 }

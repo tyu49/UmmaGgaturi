@@ -1,4 +1,5 @@
-﻿using UnityEditor;
+﻿#if UNITY_EDITOR
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -49,3 +50,4 @@ namespace Latte_Lover.LHS_PackageImport._03._Scripts
         }
     }
 }
+#endif

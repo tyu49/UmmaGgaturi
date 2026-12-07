@@ -752,7 +752,7 @@ Camera:
   m_Enabled: 1
   serializedVersion: 2
   m_ClearFlags: 2
-  m_BackGroundColor: {r: 0.29874206, g: 0.544571, b: 1, a: 0}
+  m_BackGroundColor: {r: 0, g: 0, b: 0, a: 1}
   m_projectionMatrixMode: 1
   m_GateFitMode: 2
   m_FOVAxisMode: 0
@@ -4672,6 +4672,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TYU.Script.Virtual_OS.Combat.BattleDesktopPreserver
   desktopGroup: {fileID: 2065061508}
   taskBarRoot: {fileID: 784541141}
+  wallpaperRoot: {fileID: 0}
 --- !u!4 &1735731781
 Transform:
   m_ObjectHideFlags: 0
