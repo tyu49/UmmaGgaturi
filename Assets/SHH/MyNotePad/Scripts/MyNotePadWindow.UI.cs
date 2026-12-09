@@ -1,3 +1,5 @@
+
+using System;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.InputSystem;
@@ -10,6 +12,7 @@ namespace UnityMyNotePad
     {
         [FormerlySerializedAs("memo")]
         [SerializeField] private MemoInputField txtMemo;
+
         [SerializeField] private Text title;
         [SerializeField] private Text status;
         [SerializeField] private GameObject fileMenu;
@@ -18,11 +21,24 @@ namespace UnityMyNotePad
         [SerializeField] private GameObject confirmPanel;
         [SerializeField] private UnityEvent onClosed = new UnityEvent();
 
+        [SerializeField] private GameObject menuBar;
+        [SerializeField] private GameObject statusBar;
+
         private Font font;
+        private bool minimized;
+        private bool maximized;
+
+        private WindowLayout beforeMinimize;
+        private WindowLayout beforeMaximize;
+
+        private Action<string> statusMessage;
 
         private void Awake()
         {
+            statusMessage = message => status.text = message;
+
             font = Font.CreateDynamicFontFromOSFont("Malgun Gothic", 16);
+
             if (font != null)
             {
                 foreach (Text label in GetComponentsInChildren<Text>(true))
@@ -30,6 +46,12 @@ namespace UnityMyNotePad
             }
 
             UpdateTitle();
+        }
+
+        private void SetStatusMessage(string message)
+        {
+            if (statusMessage != null)
+                statusMessage(message);
         }
 
         private void OnDestroy()
@@ -76,6 +98,7 @@ namespace UnityMyNotePad
         private void ToggleMenu(GameObject menu)
         {
             bool open = !menu.activeSelf;
+
             CloseMenus();
             menu.SetActive(open);
             menuDismiss.SetActive(open);
@@ -91,19 +114,13 @@ namespace UnityMyNotePad
             menuDismiss.SetActive(false);
         }
 
-        [SerializeField] private GameObject menuBar;
-        [SerializeField] private GameObject statusBar;
-        private bool minimized;
-        private bool maximized;
-        private WindowLayout beforeMinimize;
-        private WindowLayout beforeMaximize;
-
         public void ToggleMinimize()
         {
             if (confirmPanel.activeSelf)
                 return;
 
             CloseMenus();
+
             if (minimized)
             {
                 RestoreMinimized();
@@ -113,16 +130,24 @@ namespace UnityMyNotePad
 
             RectTransform window = (RectTransform)transform;
             beforeMinimize = new WindowLayout(window);
+
             float top = window.offsetMax.y;
             const float titleHeight = 28;
-            window.anchorMin = new Vector2(window.anchorMin.x, window.anchorMax.y);
-            window.sizeDelta = new Vector2(window.sizeDelta.x, titleHeight);
-            window.anchoredPosition = new Vector2(window.anchoredPosition.x,
+
+            window.anchorMin = new Vector2(
+                window.anchorMin.x, window.anchorMax.y);
+
+            window.sizeDelta = new Vector2(
+                window.sizeDelta.x, titleHeight);
+
+            window.anchoredPosition = new Vector2(
+                window.anchoredPosition.x,
                 top - titleHeight * (1 - window.pivot.y));
 
             menuBar.SetActive(false);
             txtMemo.gameObject.SetActive(false);
             statusBar.SetActive(false);
+
             minimized = true;
         }
 
@@ -133,7 +158,9 @@ namespace UnityMyNotePad
 
             CloseMenus();
             RestoreMinimized();
+
             RectTransform window = (RectTransform)transform;
+
             if (maximized)
             {
                 beforeMaximize.Apply(window);
@@ -141,8 +168,10 @@ namespace UnityMyNotePad
             else
             {
                 beforeMaximize = new WindowLayout(window);
+
                 window.anchorMin = Vector2.zero;
                 window.anchorMax = Vector2.one;
+
                 window.offsetMin = new Vector2(8, 8);
                 window.offsetMax = new Vector2(-8, -8);
             }
@@ -166,9 +195,11 @@ namespace UnityMyNotePad
                 return;
 
             beforeMinimize.Apply((RectTransform)transform);
+
             menuBar.SetActive(true);
             txtMemo.gameObject.SetActive(true);
             statusBar.SetActive(true);
+
             minimized = false;
         }
 
@@ -199,24 +230,31 @@ namespace UnityMyNotePad
         private void Update()
         {
             Keyboard keyboard = Keyboard.current;
+
             if (keyboard == null || confirmPanel.activeSelf)
                 return;
 
-            if (menuDismiss.activeSelf && keyboard.escapeKey.wasPressedThisFrame)
+            if (menuDismiss.activeSelf &&
+                keyboard.escapeKey.wasPressedThisFrame)
+            {
                 DismissMenusAndFocus();
+            }
 
             if (!txtMemo.isFocused && !menuDismiss.activeSelf)
                 return;
 
-            if (!keyboard.leftCtrlKey.isPressed && !keyboard.rightCtrlKey.isPressed)
+            if (!keyboard.leftCtrlKey.isPressed &&
+                !keyboard.rightCtrlKey.isPressed)
                 return;
 
+            IMemoActions memoActions = this;
+
             if (keyboard.nKey.wasPressedThisFrame)
-                새로만들기ToolStripMenuItem_Click();
+                memoActions.NewMemo();
             else if (keyboard.oKey.wasPressedThisFrame)
-                열기ToolStripMenuItem_Click();
+                memoActions.OpenMemoFile();
             else if (keyboard.sKey.wasPressedThisFrame)
-                저장ToolStripMenuItem_Click();
+                memoActions.SaveMemoFile();
         }
     }
 }
